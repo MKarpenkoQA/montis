@@ -1,0 +1,69 @@
+# Автодеплой MONTIS, шаг 1 из 2: сборка на GitHub.
+#
+# После каждого push в master GitHub собирает сайт (как `node scripts/prepare-server.mjs`)
+# и кладёт готовый пакет в ветку `deploy` — одним коммитом, без истории.
+# Шаг 2 — на хостинге: cron раз в 5 минут запускает ~/montis-deploy/update.sh,
+# который забирает ветку `deploy`, обновляет ~/montis и перезапускает приложение
+# (скрипт лежит в репозитории: scripts/server-update.sh).
+#
+# Запустить вручную: GitHub → Actions → «Build & publish deploy» → Run workflow.
+
+name: Build & publish deploy
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Type check
+        run: npm run lint
+
+      - name: Build server package
+        run: node scripts/prepare-server.mjs
+
+      - name: Smoke test
+        run: |
+          cd server-deploy
+          npm ci --omit=dev --no-audit --no-fund
+          ADMIN_PASSWORD=ci-smoke-test-password PORT=3123 NODE_ENV=production node dist-server/index.cjs &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:3123/api/health && break; sleep 1; done
+          curl -fsS -o /dev/null -w "home %{http_code}\n" http://127.0.0.1:3123/
+          curl -fsS -o /dev/null -w "catalog %{http_code}\n" http://127.0.0.1:3123/products/
+          kill %1
+          rm -rf node_modules content/site.json content/backups
+
+      - name: Publish to the deploy branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd server-deploy
+          echo "${GITHUB_SHA}" > REVISION
+          git init -q -b deploy
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Build ${GITHUB_SHA::7} from master"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" deploy
+          echo "Опубликовано в ветку deploy: ${GITHUB_SHA::7}"
