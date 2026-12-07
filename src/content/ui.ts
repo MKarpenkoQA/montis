@@ -37,6 +37,9 @@ export type UiText = {
     whereToBuy: string;
     other: string;
     packaging: { pet: string; can: string; glass: string };
+    prevFlavor: string;
+    nextFlavor: string;
+    swipeHint: string;
   };
   where: {
     eyebrow: string;
@@ -124,6 +127,9 @@ export const UI: Record<Language, UiText> = {
       whereToBuy: "Где купить",
       other: "Другая продукция",
       packaging: { pet: "ПЭТ-бутылка", can: "Банка", glass: "Стекло" },
+      prevFlavor: "Предыдущий вкус",
+      nextFlavor: "Следующий вкус",
+      swipeHint: "← Листайте, чтобы сменить вкус →",
     },
     where: {
       eyebrow: "✦ Где купить",
@@ -246,6 +252,9 @@ export const UI: Record<Language, UiText> = {
       whereToBuy: "Qayerdan sotib olish",
       other: "Boshqa mahsulotlar",
       packaging: { pet: "PET idish", can: "Banka", glass: "Shisha" },
+      prevFlavor: "Oldingi ta’m",
+      nextFlavor: "Keyingi ta’m",
+      swipeHint: "← Ta’mni almashtirish uchun suring →",
     },
     where: {
       eyebrow: "✦ Qayerdan sotib olish",
@@ -368,6 +377,9 @@ export const UI: Record<Language, UiText> = {
       whereToBuy: "Where to buy",
       other: "Other products",
       packaging: { pet: "PET bottle", can: "Can", glass: "Glass" },
+      prevFlavor: "Previous flavour",
+      nextFlavor: "Next flavour",
+      swipeHint: "← Swipe to change flavour →",
     },
     where: {
       eyebrow: "✦ Where to buy",

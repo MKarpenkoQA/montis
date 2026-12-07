@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ArrowPillButton } from "../components/ui/ArrowPillButton";
 import { ResponsiveImage } from "../components/ui/ResponsiveImage";
 import { LineCard } from "../components/pages/LineCard";
+import { FlavorCarousel, flavorSurface } from "../components/pages/FlavorCarousel";
 import { NotFoundPage } from "./NotFoundPage";
 import { visibleLines } from "./CatalogPage";
 import { findLine } from "../content/pageSeo";
@@ -43,10 +44,17 @@ export const ProductPage = ({ content, lang, slug, preview }: ProductPageProps) 
   const isWater = line.category === "water";
   const waterProfile = content.translations[lang].composition.list ?? [];
   const isStillSparklingPair = line.items.length === 2 && line.items.some((i) => i.carbonated) && line.items.some((i) => !i.carbonated);
+  // Линейка со вкусами (лимонады и т.п.): карусель, фон блока перетекает в цвет вкуса.
+  const isFlavorLine = line.items.length > 1 && !isStillSparklingPair;
+  const activeIndex = Math.max(0, line.items.findIndex((candidate) => candidate.id === item?.id));
+  const heroBackground = isFlavorLine ? flavorSurface(accent) : line.surface;
 
   return (
     <>
-      <section className="relative overflow-hidden pt-[clamp(6.5rem,15vh,9rem)] pb-16 md:pb-24" style={{ backgroundColor: line.surface }}>
+      <section
+        className="relative overflow-hidden pt-[clamp(6.5rem,15vh,9rem)] pb-16 md:pb-24 transition-colors duration-700 ease-out"
+        style={{ backgroundColor: heroBackground }}
+      >
         <div
           className="absolute -right-[15%] top-[10%] h-[70%] w-[55%] rounded-full blur-3xl opacity-40 transition-colors duration-700"
           style={{ backgroundColor: accent }}
@@ -63,7 +71,38 @@ export const ProductPage = ({ content, lang, slug, preview }: ProductPageProps) 
             <p className="mt-4 text-xl text-montis-ink/80">{text.tagline}</p>
             <p className="mt-5 text-montis-ink/70 leading-relaxed max-w-xl">{text.description}</p>
 
-            {line.items.length > 1 && (
+            {isFlavorLine && item && (
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={item.id}
+                  initial={{ opacity: 0, x: 16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -16 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="mt-8 rounded-3xl bg-white/55 backdrop-blur-sm border border-white/60 p-5 md:p-6 max-w-xl"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="h-3 w-3 rounded-full border-2 border-white" style={{ backgroundColor: item.accent }} />
+                    <span className="font-sans text-2xl md:text-3xl" style={{ color: line.accent }}>{item.text[lang].name}</span>
+                  </div>
+                  <p className="mt-2 text-montis-ink/75">{item.text[lang].description}</p>
+                  <div className="mt-4 flex flex-wrap gap-2 text-sm">
+                    {variant?.volume && (
+                      <span className="rounded-full bg-white/80 px-3 py-1.5 text-montis-ink">
+                        {ui.product.packaging[line.packaging]} · {variant.volume}
+                      </span>
+                    )}
+                    {item.sugar && (
+                      <span className="rounded-full bg-white/80 px-3 py-1.5 text-montis-ink">
+                        {ui.product.sugar}: {item.sugar}
+                      </span>
+                    )}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            )}
+
+            {line.items.length > 1 && !isFlavorLine && (
               <div className="mt-8">
                 <div
                   className={isStillSparklingPair ? "inline-flex rounded-full bg-white/70 p-1 border border-montis-ink/10" : "flex flex-wrap gap-2"}
@@ -129,6 +168,21 @@ export const ProductPage = ({ content, lang, slug, preview }: ProductPageProps) 
           </div>
 
           <div className="md:col-span-6 order-1 md:order-2 flex justify-center">
+            {isFlavorLine ? (
+              <FlavorCarousel
+                items={line.items}
+                activeIndex={activeIndex}
+                onChange={(index) => {
+                  setItemId(line.items[index].id);
+                  setVariantIndex(0);
+                }}
+                lang={lang}
+                lineName={text.name}
+                badgeLabel={(candidate) => (candidate.badge ? ui.badges[candidate.badge] : null)}
+                badgeColor={line.accent}
+                labels={{ prev: ui.product.prevFlavor, next: ui.product.nextFlavor, hint: ui.product.swipeHint }}
+              />
+            ) : (
             <AnimatePresence mode="wait">
               <motion.div
                 key={`${item?.id}-${variantIndex}`}
@@ -153,6 +207,7 @@ export const ProductPage = ({ content, lang, slug, preview }: ProductPageProps) 
                 />
               </motion.div>
             </AnimatePresence>
+            )}
           </div>
         </div>
       </section>

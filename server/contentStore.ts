@@ -181,6 +181,8 @@ const MIGRATIONS: Migration[] = [
       for (const item of lemonades.items) {
         const sourceItem = source.items.find((candidate) => candidate.id === item.id);
         if (sourceItem?.gallery && !item.gallery?.length) item.gallery = structuredClone(sourceItem.gallery);
+        // Объём банки — 450 мл (если в админке ещё не вписан)
+        for (const variant of item.variants) if (!variant.volume) variant.volume = "450 мл";
       }
     },
   },
