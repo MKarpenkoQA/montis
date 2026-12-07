@@ -181,8 +181,13 @@ const MIGRATIONS: Migration[] = [
       for (const item of lemonades.items) {
         const sourceItem = source.items.find((candidate) => candidate.id === item.id);
         if (sourceItem?.gallery && !item.gallery?.length) item.gallery = structuredClone(sourceItem.gallery);
-        // Объём банки — 450 мл (если в админке ещё не вписан)
-        for (const variant of item.variants) if (!variant.volume) variant.volume = "450 мл";
+        for (const variant of item.variants) {
+          // Объём банки — 450 мл (если в админке ещё не вписан)
+          if (!variant.volume) variant.volume = "450 мл";
+          // Банки, заново вырезанные из презентации без остатков фона
+          const recut = variant.image.match(/^\/media\/products\/montis-lemonade-(anor|lychee|lemon|strawberry)\.webp$/);
+          if (recut) variant.image = `/media/products/montis-lemonade-${recut[1]}-v2.webp`;
+        }
       }
     },
   },
