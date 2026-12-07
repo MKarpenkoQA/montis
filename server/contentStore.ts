@@ -169,6 +169,21 @@ const MIGRATIONS: Migration[] = [
       }
     },
   },
+  {
+    // Лимонады (черновик): общий кадр банок из презентации — обложка линейки и галерея вкусов.
+    id: "2026-12-lemonades-photo",
+    apply: (content) => {
+      const defaults = defaultSiteContent as SiteContent;
+      const lemonades = content.catalog?.find((line) => line.slug === "lemonades");
+      const source = defaults.catalog.find((line) => line.slug === "lemonades");
+      if (!lemonades || !source) return;
+      replaceIf(lemonades, "cover", ["/media/products/montis-lemonade-lemon.webp"], source.cover);
+      for (const item of lemonades.items) {
+        const sourceItem = source.items.find((candidate) => candidate.id === item.id);
+        if (sourceItem?.gallery && !item.gallery?.length) item.gallery = structuredClone(sourceItem.gallery);
+      }
+    },
+  },
 ];
 
 export const applyContentMigrations = async (): Promise<void> => {

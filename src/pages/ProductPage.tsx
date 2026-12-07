@@ -46,10 +46,6 @@ export const ProductPage = ({ content, lang, slug, preview }: ProductPageProps) 
 
   return (
     <>
-      {!line.published && (
-        <div className="fixed top-[72px] inset-x-0 z-40 bg-amber-100 text-amber-900 text-center text-xs py-1.5">{ui.common.draft}</div>
-      )}
-
       <section className="relative overflow-hidden pt-[clamp(6.5rem,15vh,9rem)] pb-16 md:pb-24" style={{ backgroundColor: line.surface }}>
         <div
           className="absolute -right-[15%] top-[10%] h-[70%] w-[55%] rounded-full blur-3xl opacity-40 transition-colors duration-700"
@@ -143,7 +139,7 @@ export const ProductPage = ({ content, lang, slug, preview }: ProductPageProps) 
                 className="relative"
               >
                 {item?.badge && (
-                  <span className="absolute left-0 top-4 z-10 eyebrow-s rounded-full px-3 py-1.5 text-white" style={{ backgroundColor: line.accent }}>
+                  <span className="absolute left-0 top-4 z-10 eyebrow-s whitespace-nowrap rounded-full px-3 py-1.5 text-white" style={{ backgroundColor: line.accent }}>
                     {ui.badges[item.badge]}
                   </span>
                 )}
@@ -153,7 +149,7 @@ export const ProductPage = ({ content, lang, slug, preview }: ProductPageProps) 
                   loading="eager"
                   fetchPriority="high"
                   sizes="(max-width: 768px) 80vw, 480px"
-                  className="h-[min(56vh,520px)] w-auto object-contain rounded-[24px] drop-shadow-[0_24px_50px_rgba(10,18,45,0.28)]"
+                  className="h-[min(40vh,360px)] md:h-[min(56vh,520px)] w-auto object-contain rounded-[24px] drop-shadow-[0_24px_50px_rgba(10,18,45,0.28)]"
                 />
               </motion.div>
             </AnimatePresence>
@@ -241,9 +237,9 @@ export const ProductPage = ({ content, lang, slug, preview }: ProductPageProps) 
         <section className="bg-montis-cream py-[clamp(4rem,10vh,6rem)]">
           <div className="site-container">
             <h2 className="font-sans not-italic text-3xl md:text-4xl text-montis-navy mb-8">{ui.product.other}</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className={`grid grid-cols-1 gap-5 ${others.length > 1 ? "md:grid-cols-2" : ""}`}>
               {others.map((other, index) => (
-                <LineCard key={other.slug} line={other} lang={lang} index={index} />
+                <LineCard key={other.slug} line={other} lang={lang} index={index} wide={others.length === 1} />
               ))}
             </div>
           </div>

@@ -768,7 +768,7 @@
       "published": false,
       "accent": "#730b12",
       "surface": "#fbefc9",
-      "cover": "/media/products/montis-lemonade-lemon.webp",
+      "cover": "/media/photos/montis-lemonades-lineup.jpg",
       "packaging": "can",
       "text": {
         "ru": {
@@ -816,7 +816,10 @@
               "description": "A refreshing blend of lemon and lime.",
               "ingredients": "Sparkling lemonade with lemon and lime juice."
             }
-          }
+          },
+          "gallery": [
+            "/media/photos/montis-lemonades-lineup.jpg"
+          ]
         },
         {
           "id": "strawberry-tangerine",
@@ -846,7 +849,10 @@
               "description": "A bright lemonade with strawberry and tangerine juice.",
               "ingredients": "Sparkling lemonade with strawberry and tangerine juice."
             }
-          }
+          },
+          "gallery": [
+            "/media/photos/montis-lemonades-lineup.jpg"
+          ]
         },
         {
           "id": "anor",
@@ -876,7 +882,10 @@
               "description": "A classic pomegranate drink.",
               "ingredients": "Sparkling lemonade with pomegranate juice."
             }
-          }
+          },
+          "gallery": [
+            "/media/photos/montis-lemonades-lineup.jpg"
+          ]
         },
         {
           "id": "lychee",
@@ -906,7 +915,10 @@
               "description": "A lemonade with juice of the exotic lychee fruit.",
               "ingredients": "Sparkling lemonade with lychee juice."
             }
-          }
+          },
+          "gallery": [
+            "/media/photos/montis-lemonades-lineup.jpg"
+          ]
         }
       ]
     }

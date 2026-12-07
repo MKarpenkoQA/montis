@@ -23,6 +23,7 @@ export const RESPONSIVE_VARIANTS: Record<string, ResponsiveVariant> = {
   "media/photos/montis-sparkling.jpg": { widths: [960, 1600] },
   "media/photos/montis-label-sparkling.jpg": { widths: [960, 1600] },
   "media/photos/montis-label-still.jpg": { widths: [640, 900] },
+  "media/photos/montis-lemonades-lineup.jpg": { widths: [960, 1600] },
 };
 
 export const normalizeMediaPath = (src: string): string | null => {

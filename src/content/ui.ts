@@ -22,9 +22,9 @@ export type UiText = {
     call: string;
     telegram: string;
   };
-  common: { more: string; allProducts: string; skip: string; back: string; draft: string };
+  common: { more: string; allProducts: string; skip: string; back: string; draft: string; demo: string; demoExit: string };
   badges: { new: string; soon: string; limited: string };
-  catalog: { eyebrow: string; title: string; text: string; all: string; water: string; drinks: string };
+  catalog: { eyebrow: string; title: string; text: string; all: string; water: string; drinks: string; drinksTitle: string; drinksText: string };
   product: {
     still: string;
     sparkling: string;
@@ -100,7 +100,7 @@ export const UI: Record<Language, UiText> = {
       call: "Позвонить",
       telegram: "Telegram",
     },
-    common: { more: "Подробнее", allProducts: "Вся продукция", skip: "Пропустить", back: "Назад", draft: "Черновик — страница видна только по ссылке" },
+    common: { more: "Подробнее", allProducts: "Вся продукция", skip: "Пропустить", back: "Назад", draft: "Черновик — страница видна только по ссылке", demo: "Демо: видны неопубликованные линейки", demoExit: "Выйти" },
     badges: { new: "Новинка", soon: "Скоро в продаже", limited: "Лимитированная серия" },
     catalog: {
       eyebrow: "✦ Продукция",
@@ -109,6 +109,8 @@ export const UI: Record<Language, UiText> = {
       all: "Все",
       water: "Вода",
       drinks: "Напитки",
+      drinksTitle: "Не только вода",
+      drinksText: "MONTIS — бренд питьевой воды и безалкогольных напитков. Напитки готовятся на основе натурального компаунда и сока фруктов.",
     },
     product: {
       still: "Без газа",
@@ -220,7 +222,7 @@ export const UI: Record<Language, UiText> = {
       call: "Qo‘ng‘iroq",
       telegram: "Telegram",
     },
-    common: { more: "Batafsil", allProducts: "Barcha mahsulotlar", skip: "O‘tkazib yuborish", back: "Orqaga", draft: "Qoralama — sahifa faqat havola orqali ko‘rinadi" },
+    common: { more: "Batafsil", allProducts: "Barcha mahsulotlar", skip: "O‘tkazib yuborish", back: "Orqaga", draft: "Qoralama — sahifa faqat havola orqali ko‘rinadi", demo: "Demo: e’lon qilinmagan liniyalar ko‘rinadi", demoExit: "Chiqish" },
     badges: { new: "Yangi", soon: "Tez orada sotuvda", limited: "Cheklangan seriya" },
     catalog: {
       eyebrow: "✦ Mahsulotlar",
@@ -229,6 +231,8 @@ export const UI: Record<Language, UiText> = {
       all: "Barchasi",
       water: "Suv",
       drinks: "Ichimliklar",
+      drinksTitle: "Nafaqat suv",
+      drinksText: "MONTIS — ichimlik suvi va alkogolsiz ichimliklar brendi. Ichimliklar tabiiy kompaund va meva sharbati asosida tayyorlanadi.",
     },
     product: {
       still: "Gazsiz",
@@ -340,7 +344,7 @@ export const UI: Record<Language, UiText> = {
       call: "Call",
       telegram: "Telegram",
     },
-    common: { more: "Learn more", allProducts: "All products", skip: "Skip", back: "Back", draft: "Draft — this page is only visible via the link" },
+    common: { more: "Learn more", allProducts: "All products", skip: "Skip", back: "Back", draft: "Draft — this page is only visible via the link", demo: "Demo: unpublished lines are visible", demoExit: "Exit" },
     badges: { new: "New", soon: "Coming soon", limited: "Limited edition" },
     catalog: {
       eyebrow: "✦ Products",
@@ -349,6 +353,8 @@ export const UI: Record<Language, UiText> = {
       all: "All",
       water: "Water",
       drinks: "Drinks",
+      drinksTitle: "More than water",
+      drinksText: "MONTIS is a brand of drinking water and soft drinks. The drinks are made with a natural compound and fruit juice.",
     },
     product: {
       still: "Still",

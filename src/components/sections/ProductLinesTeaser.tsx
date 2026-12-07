@@ -16,15 +16,15 @@ export const ProductLinesTeaser = ({ content, lang, preview }: { content: SiteCo
       <div className="site-container">
         <SectionIntro
           eyebrow={`✦ ${ui.catalog.drinks}`}
-          title={lines[0].text[lang].name}
-          description={lines[0].text[lang].tagline}
+          title={ui.catalog.drinksTitle}
+          description={ui.catalog.drinksText}
           eyebrowClassName="mb-5"
           titleClassName="font-sans not-italic text-section-display-lg"
           descriptionClassName="text-montis-ink/70 max-w-md"
         />
         <div className={`grid gap-5 mt-12 ${lines.length > 1 ? "md:grid-cols-2" : ""}`}>
           {lines.map((line, index) => (
-            <LineCard key={line.slug} line={line} lang={lang} index={index} />
+            <LineCard key={line.slug} line={line} lang={lang} index={index} wide={lines.length === 1} />
           ))}
         </div>
       </div>

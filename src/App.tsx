@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { UI } from "./content/ui";
+import { AppLink } from "./lib/navigation";
 import { AnimatePresence } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Header } from "./components/Header";
@@ -73,6 +75,10 @@ export default function App() {
 
   const navigate = useCallback((href: string) => {
     const url = new URL(href, window.location.href);
+    // Демо-режим (?preview) сохраняется при переходах по сайту, пока его не выключат ссылкой «Выйти» (?preview=off).
+    const wasPreview = new URLSearchParams(window.location.search).has("preview");
+    if (url.searchParams.get("preview") === "off") url.searchParams.delete("preview");
+    else if (wasPreview && !url.searchParams.has("preview")) url.search = url.search ? `${url.search}&preview` : "?preview";
     const samePage = url.pathname === window.location.pathname && url.search === window.location.search;
     if (samePage && url.hash) {
       window.history.replaceState(window.history.state, "", url.pathname + url.search);
@@ -209,6 +215,14 @@ export default function App() {
             </main>
             <Footer t={t} settings={content.settings} media={content.media} lang={lang} setLang={setLang} route={route} />
             <MobileBar lang={lang} settings={content.settings} isWherePage={route.page === "where"} />
+            {location.preview && (
+              <div className="fixed z-[60] left-1/2 -translate-x-1/2 top-[calc(4.5rem+var(--safe-top,0px))] md:translate-x-0 md:left-4 md:top-auto md:bottom-4 flex items-center gap-3 whitespace-nowrap rounded-full bg-amber-100 text-amber-900 border border-amber-300 shadow-lg pl-4 pr-1.5 py-1.5 text-xs">
+                <span>{UI[lang].common.demo}</span>
+                <AppLink href={`${window.location.pathname}?preview=off`} className="rounded-full bg-amber-900 text-amber-50 px-3 py-1.5 font-semibold">
+                  {UI[lang].common.demoExit}
+                </AppLink>
+              </div>
+            )}
           </>
         )}
       </div>

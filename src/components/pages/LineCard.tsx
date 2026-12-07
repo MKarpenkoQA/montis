@@ -23,8 +23,9 @@ export const LineCard = ({ line, lang, index = 0, wide = false }: LineCardProps)
   const ui = UI[lang];
   const badge = line.items.find((item) => item.badge)?.badge;
   // Обложка-фотография (JPG) заполняет свою часть карточки; вырезанные PNG/WebP стоят «на полу».
-  const isPhoto = /\.jpe?g(\?|$)/i.test(line.cover);
   const covers = line.items.length > 1 && line.packaging === "can" ? line.items.slice(0, 4) : [];
+  // Банки (несколько вкусов) показываем рядком, даже если обложка — фото: так карточка сразу говорит «вкусы».
+  const isPhoto = !covers.length && /\.jpe?g(\?|$)/i.test(line.cover);
 
   return (
     <motion.div
@@ -38,7 +39,7 @@ export const LineCard = ({ line, lang, index = 0, wide = false }: LineCardProps)
         className={`group relative flex h-full min-h-[440px] md:min-h-[520px] flex-col overflow-hidden ${wide ? "md:flex-row md:min-h-[460px]" : ""} rounded-[28px] border border-montis-ink/10 shadow-[0_12px_40px_rgba(15,29,61,0.08)] transition-shadow hover:shadow-[0_18px_60px_rgba(15,29,61,0.14)]`}
         style={{ backgroundColor: line.surface }}
       >
-        <div className={`relative z-10 p-6 md:p-8 ${wide ? "md:w-1/2 md:p-12 lg:p-16 md:self-center md:pb-28" : ""}`}>
+        <div className={`relative z-10 p-6 md:p-8 ${wide ? "md:w-1/2 md:p-12 lg:p-16 md:self-center md:pb-28 lg:pb-32" : ""}`}>
           <div className="flex items-center gap-2 flex-wrap">
             <span className="eyebrow-s" style={{ color: line.accent }}>
               {line.category === "water" ? ui.catalog.water : ui.catalog.drinks}
@@ -77,7 +78,7 @@ export const LineCard = ({ line, lang, index = 0, wide = false }: LineCardProps)
                   key={item.id}
                   src={resolveMediaUrl(item.variants[0]?.image ?? line.cover)}
                   alt={`${text.name} ${item.text[lang].name}`}
-                  className="h-[200px] sm:h-[260px] w-auto object-contain drop-shadow-[0_18px_30px_rgba(10,18,45,0.25)] transition-transform duration-700 group-hover:-translate-y-2"
+                  className={`h-[200px] sm:h-[260px] ${wide ? "md:h-[330px] lg:h-[380px]" : ""} w-auto object-contain drop-shadow-[0_18px_30px_rgba(10,18,45,0.25)] transition-transform duration-700 group-hover:-translate-y-2`}
                   sizes="160px"
                   width={420}
                   height={1100}
