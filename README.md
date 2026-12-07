@@ -323,3 +323,23 @@ npm run generate:images
 ## Лицензия
 
 Apache-2.0 (см. заголовки в исходниках).
+
+## Автодеплой
+
+Выкладка на хостинг полностью автоматическая — достаточно `git push origin master`.
+
+1. **GitHub Actions** (`.github/workflows/deploy.yml`) собирает сайт, проверяет типы, коротко запускает собранный сервер
+   (главная и каталог должны открываться) и кладёт готовый пакет в ветку `deploy`. Если что-то упало — на сайт ничего не уходит.
+2. **Хостинг** (aHOST, аккаунт `montisbe`): cron раз в 5 минут запускает `~/montis-deploy/update.sh`
+   (копия `scripts/server-update.sh`). Он забирает ветку `deploy`, обновляет `~/montis`, ставит зависимости при
+   изменении `package-lock.json` и перезапускает приложение.
+   Не трогает: `content/site.json` (контент из админки), `content/backups/`, `content/admin-auth.json`,
+   `public/media/uploads/`, `node_modules`, `.htaccess`. Перед каждым обновлением сохраняет копию контента в
+   `~/montis-deploy/content-backups/` (5 последних).
+
+- Журнал выкладок: `~/montis-deploy/deploy.log` (cPanel → Terminal: `tail ~/montis-deploy/deploy.log`).
+- Выкатить сразу, не дожидаясь cron: `bash ~/montis-deploy/update.sh`.
+- Откат: GitHub → Actions → открыть прошлый успешный запуск → Re-run all jobs (через ≤5 минут он окажется на сайте).
+- Если меняете `scripts/server-update.sh` — обновите и серверную копию:
+  `curl -fsSL https://raw.githubusercontent.com/MKarpenkoQA/montis/master/scripts/server-update.sh -o ~/montis-deploy/update.sh`.
+- Ручной выпуск по SSH (`npm run ship`) остаётся запасным вариантом.
