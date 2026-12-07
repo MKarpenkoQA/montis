@@ -77,10 +77,21 @@ const parseSettings = (value: Record<string, unknown>): SiteSettings => {
     throw new Error("ID Google Analytics 4 должен выглядеть как G-XXXXXXXXXX");
   }
 
+  // Коды подтверждения: принимаем и сам код, и целиком вставленный мета-тег.
+  const verification = (key: string, label: string): string => {
+    const raw = typeof value[key] === "string" ? (value[key] as string).trim() : "";
+    const code = (raw.match(/content=["']([^"']+)["']/i)?.[1] ?? raw).trim();
+    if (code && !/^[A-Za-z0-9_\-]{6,120}$/.test(code)) throw new Error(`Код подтверждения ${label}: вставьте значение content из мета-тега`);
+    return code;
+  };
+
   return {
     phones,
     yandexMetrikaId,
     ga4Id,
+    googleVerification: verification("googleVerification", "Google"),
+    yandexVerification: verification("yandexVerification", "Яндекса"),
+    bingVerification: verification("bingVerification", "Bing"),
     address: typeof value.address === "string" ? value.address : "",
     mapEmbedUrl: typeof value.mapEmbedUrl === "string" ? value.mapEmbedUrl : "",
     mapExternalUrl: typeof value.mapExternalUrl === "string" ? value.mapExternalUrl : "",

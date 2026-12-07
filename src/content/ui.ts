@@ -191,11 +191,11 @@ export const UI: Record<Language, UiText> = {
     },
     seo: {
       catalog: {
-        title: "Продукция MONTIS — артезианская вода и напитки",
+        title: "Вода MONTIS 0,5, 1 и 1,5 л — без газа и с газом | Продукция",
         description: "Вода MONTIS без газа и с газом в форматах 0,5 / 1 / 1,5 л и напитки на её основе. Состав, форматы упаковки и где купить.",
       },
       where: {
-        title: "Где купить воду MONTIS — магазины и доставка",
+        title: "Где купить воду MONTIS в Ташкенте — магазины и доставка",
         description: "Супермаркеты, рестораны, кофейни и онлайн-площадки, где можно купить воду MONTIS в Узбекистане.",
       },
       quality: {
@@ -203,8 +203,8 @@ export const UI: Record<Language, UiText> = {
         description: "Артезианская скважина глубиной более 210 м, 4 ступени очистки, собственная лаборатория, сертификат HALAL и санитарное заключение.",
       },
       partners: {
-        title: "MONTIS для бизнеса — поставки воды и напитков",
-        description: "Поставки воды и напитков MONTIS для магазинов, офисов, HoReCa и дистрибьюторов. Производство до 1 млн единиц в месяц, работа по СТМ.",
+        title: "Вода оптом для бизнеса и HoReCa — поставки MONTIS | Ташкент",
+        description: "Питьевая вода MONTIS оптом: поставки для магазинов, офисов, HoReCa и дистрибьюторов в Ташкенте и Узбекистане. До 1 млн единиц в месяц, работа по СТМ.",
       },
       faq: {
         title: "Вопросы о воде MONTIS — источник, состав, хранение",
@@ -316,11 +316,11 @@ export const UI: Record<Language, UiText> = {
     },
     seo: {
       catalog: {
-        title: "MONTIS mahsulotlari — artezian suvi va ichimliklar",
+        title: "MONTIS suvi 0,5, 1 va 1,5 l — gazsiz va gazli | Mahsulotlar",
         description: "Gazsiz va gazli MONTIS suvi 0,5 / 1 / 1,5 l formatlarda va uning asosidagi ichimliklar. Tarkibi, qadoqlash va qayerdan sotib olish.",
       },
       where: {
-        title: "MONTIS suvini qayerdan sotib olish — do‘konlar va yetkazib berish",
+        title: "MONTIS suvini Toshkentda qayerdan sotib olish — do‘konlar",
         description: "O‘zbekistonda MONTIS suvini sotib olish mumkin bo‘lgan supermarketlar, restoranlar, kafelar va onlayn platformalar.",
       },
       quality: {
@@ -328,7 +328,7 @@ export const UI: Record<Language, UiText> = {
         description: "210 metrdan chuqur artezian quduq, 4 bosqichli tozalash, o‘z laboratoriyamiz, HALAL sertifikati va sanitariya xulosasi.",
       },
       partners: {
-        title: "Biznes uchun MONTIS — suv va ichimliklar yetkazib berish",
+        title: "Ulgurji ichimlik suvi biznes va HoReCa uchun — MONTIS",
         description: "Do‘konlar, ofislar, HoReCa va distribyutorlar uchun MONTIS suvi va ichimliklari. Oyiga 1 mln donagacha ishlab chiqarish, STM.",
       },
       faq: {
@@ -441,11 +441,11 @@ export const UI: Record<Language, UiText> = {
     },
     seo: {
       catalog: {
-        title: "MONTIS products — artesian water and drinks",
+        title: "MONTIS Water 0.5, 1 & 1.5 L — Still and Sparkling | Products",
         description: "MONTIS still and sparkling water in 0.5 / 1 / 1.5 L and drinks made with it. Ingredients, packs and where to buy.",
       },
       where: {
-        title: "Where to buy MONTIS water — shops and delivery",
+        title: "Where to Buy MONTIS Water in Tashkent — Shops and Delivery",
         description: "Supermarkets, restaurants, cafés and online platforms selling MONTIS water in Uzbekistan.",
       },
       quality: {
@@ -453,7 +453,7 @@ export const UI: Record<Language, UiText> = {
         description: "An artesian well over 210 m deep, 4-stage purification, an in-house laboratory, HALAL certificate and sanitary conclusion.",
       },
       partners: {
-        title: "MONTIS for business — water and drinks supply",
+        title: "Wholesale Bottled Water for Business & HoReCa — MONTIS",
         description: "MONTIS water and drinks for shops, offices, HoReCa and distributors. Up to 1 million units a month, private label available.",
       },
       faq: {

@@ -8,7 +8,8 @@ import path from "node:path";
 import { assertSecureAdminPassword } from "./auth.js";
 import { createApiRouter } from "./routes.js";
 import { applyContentMigrations, ensureUploadsDir, readSiteContent } from "./contentStore.js";
-import { LANGUAGE_PATHS, renderPage, renderRobots, renderSitemap } from "./seo.js";
+import { LANGUAGE_PATHS, renderLlms, renderPage, renderRobots, renderSitemap } from "./seo.js";
+import { getIndexNowKey, notifyIndexNowOnNewRevision } from "./indexNow.js";
 import { parseRoute, routePath } from "../src/lib/routes.js";
 import { privacyLanguageFromPath, renderPrivacyPage } from "./privacy.js";
 
@@ -84,6 +85,26 @@ const startServer = async (): Promise<void> => {
 
   app.get("/robots.txt", (req, res) => {
     res.type("text/plain").set("Cache-Control", "public, max-age=3600").send(renderRobots(getSiteUrl(req)));
+  });
+
+  app.get("/llms.txt", async (req, res, next) => {
+    try {
+      const content = await readSiteContent();
+      res.type("text/plain; charset=utf-8").set("Cache-Control", "public, max-age=3600").send(renderLlms(content, getSiteUrl(req)));
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  // Ключ IndexNow: поисковик проверяет, что уведомления шлёт владелец сайта.
+  app.get(/^\/([a-f0-9]{32})\.txt$/, async (req, res, next) => {
+    try {
+      const key = await getIndexNowKey();
+      if (req.params[0] !== key) return next();
+      res.type("text/plain").set("Cache-Control", "public, max-age=86400").send(key);
+    } catch (error) {
+      next(error);
+    }
   });
 
   app.get("/sitemap.xml", async (req, res, next) => {
@@ -232,6 +253,13 @@ const startServer = async (): Promise<void> => {
   server.listen(PORT, "0.0.0.0", () => {
     console.log(`MONTIS running at http://localhost:${PORT}`);
     console.log(`Languages: ${Object.values(LANGUAGE_PATHS).join(", ")} · Admin: /admin`);
+    // После новой сборки сообщаем Яндексу и Bing о страницах (IndexNow), один раз на сборку.
+    const publicUrl = process.env.SITE_URL?.trim().replace(/\/+$/, "") || "https://montis-beverages.uz";
+    setTimeout(() => {
+      notifyIndexNowOnNewRevision(publicUrl, async () => renderSitemap(await readSiteContent(), publicUrl)).catch((error) =>
+        console.error("[indexnow]", error),
+      );
+    }, 5000);
   });
 
   server.on("error", (err: NodeJS.ErrnoException) => {

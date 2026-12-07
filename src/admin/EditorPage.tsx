@@ -475,6 +475,10 @@ export const EditorPage = ({
               <div className="eyebrow-s text-montis-navy">Аналитика</div>
               <Field label="Яндекс.Метрика — номер счётчика" value={content.settings.yandexMetrikaId ?? ""} onChange={(v) => updateSettings(setContent, (st) => { st.yandexMetrikaId = v.trim(); })} hint="Только цифры, например 98765432. Пусто — Метрика не подключается" />
               <Field label="Google Analytics 4 — ID потока" value={content.settings.ga4Id ?? ""} onChange={(v) => updateSettings(setContent, (st) => { st.ga4Id = v.trim(); })} hint="Вида G-XXXXXXXXXX. Пусто — GA4 не подключается" />
+              <div className="eyebrow-s text-montis-navy mt-2">Поисковики — подтверждение сайта</div>
+              <Field label="Google Search Console" value={content.settings.googleVerification ?? ""} onChange={(v) => updateSettings(setContent, (st) => { st.googleVerification = v.trim(); })} hint="Способ «HTML-тег»: вставьте мета-тег целиком или только значение content" />
+              <Field label="Яндекс Вебмастер" value={content.settings.yandexVerification ?? ""} onChange={(v) => updateSettings(setContent, (st) => { st.yandexVerification = v.trim(); })} hint="Способ «Мета-тег»: вставьте тег целиком или только значение content" />
+              <Field label="Bing Webmaster Tools" value={content.settings.bingVerification ?? ""} onChange={(v) => updateSettings(setContent, (st) => { st.bingVerification = v.trim(); })} hint="Мета-тег msvalidate.01. Bing также питает поиск ChatGPT и Copilot" />
               <p className="text-xs text-montis-ink/50">
                 Цели отправляются автоматически: phone_click, map_open, instagram, telegram, uzum_click, delivery_click,
                 cta_partner, header_where_to_buy. В Метрике создайте их как «JavaScript-событие» с этими идентификаторами.

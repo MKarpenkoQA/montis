@@ -96,6 +96,10 @@ export type SiteSettings = {
   yandexMetrikaId?: string;
   /** Идентификатор Google Analytics 4 (G-XXXXXXX). Пусто — GA4 не подключается. */
   ga4Id?: string;
+  /** Коды подтверждения сайта для вебмастерских сервисов (content из мета-тега). */
+  googleVerification?: string;
+  yandexVerification?: string;
+  bingVerification?: string;
 };
 
 export type SiteMedia = {

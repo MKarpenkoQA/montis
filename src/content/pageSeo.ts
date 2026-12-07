@@ -18,7 +18,8 @@ export const getPageSeo = (content: SiteContent, route: Route): SeoMeta => {
     const line = findLine(content, route.slug);
     if (line) {
       const text = line.text[route.lang];
-      return { title: `${text.name} — ${text.tagline} | MONTIS`, description: clip(text.description) };
+      const brand = /montis/i.test(text.name) ? "" : " | MONTIS";
+      return { title: `${text.name} — ${text.tagline}${brand}`, description: clip(text.description) };
     }
     return UI[route.lang].seo.catalog;
   }

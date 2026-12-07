@@ -1,5 +1,5 @@
 import type { Language, SiteContent } from "../src/content/types.js";
-import { LANGUAGE_PATHS, LANGUAGES, languageFromPath, PRIVACY_PATHS } from "../src/content/seo.js";
+import { DEFAULT_SEO, LANGUAGE_PATHS, LANGUAGES, languageFromPath, PRIVACY_PATHS } from "../src/content/seo.js";
 import { findLine, getPageSeo } from "../src/content/pageSeo.js";
 import { UI } from "../src/content/ui.js";
 import { pagePath, routePath, type Route } from "../src/lib/routes.js";
@@ -31,6 +31,7 @@ const OG_LOCALES: Record<Language, string> = {
 const SEO_BLOCK = /<!--\s*seo:start[\s\S]*?-->[\s\S]*?<!--\s*seo:end\s*-->/;
 
 export const OG_IMAGE_PATH = "/media/og-image.jpg";
+const DEFAULT_SEO_LINE = DEFAULT_SEO.ru.description;
 
 export const resolveLanguageFromPath = languageFromPath;
 
@@ -89,9 +90,17 @@ const buildHead = (content: SiteContent, route: Route, siteUrl: string, noindex:
             })),
           }
         : {}),
+      alternateName: ["Монтис", "Montis", "MONTIS water", "MONTIS suv"],
+      foundingDate: "2025",
+      slogan: stripStar(content.translations[lang].hero.subtitle ?? ""),
+      brand: { "@type": "Brand", name: "MONTIS", logo: absolute(siteUrl, content.media.logo) },
+      knowsAbout: ["artesian water", "drinking water", "bottled water", "sparkling water", "lemonade"],
+      areaServed: { "@type": "Country", name: "Uzbekistan" },
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Tashkent",
+        streetAddress: "МСГ Мирабад, 27",
+        addressLocality: "пос. Бордонкуль",
+        addressRegion: "Ташкентская область, Юкоричирчикский район",
         addressCountry: "UZ",
       },
       ...(sameAs.length ? { sameAs } : {}),
@@ -145,8 +154,17 @@ const buildHead = (content: SiteContent, route: Route, siteUrl: string, noindex:
     .map((code) => `<meta property="og:locale:alternate" content="${OG_LOCALES[code]}" />`)
     .join("\n    ");
 
+  const verification = [
+    settings.googleVerification && `<meta name="google-site-verification" content="${escapeHtml(settings.googleVerification)}" />`,
+    settings.yandexVerification && `<meta name="yandex-verification" content="${escapeHtml(settings.yandexVerification)}" />`,
+    settings.bingVerification && `<meta name="msvalidate.01" content="${escapeHtml(settings.bingVerification)}" />`,
+  ]
+    .filter(Boolean)
+    .join("\n    ");
+
   return `<title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}" />
+    ${verification}
     ${noindex ? '<meta name="robots" content="noindex, follow" />' : '<meta name="robots" content="index, follow, max-image-preview:large" />'}
     <link rel="canonical" href="${canonical}" />
     ${alternates}
@@ -326,8 +344,85 @@ export const renderPage = ({ template, content, route, siteUrl, noindex = false 
   return html;
 };
 
+/** Поисковые и ИИ-роботы, которым явно разрешаем читать сайт (ответы ChatGPT, Perplexity, Claude, Gemini, Алисы). */
+const AI_CRAWLERS = [
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "GPTBot",
+  "PerplexityBot",
+  "Perplexity-User",
+  "ClaudeBot",
+  "Claude-SearchBot",
+  "Claude-User",
+  "Google-Extended",
+  "Applebot-Extended",
+  "YandexAdditional",
+  "Bingbot",
+];
+
 export const renderRobots = (siteUrl: string): string =>
-  ["User-agent: *", "Allow: /", "Disallow: /admin", "Disallow: /api/", "", `Sitemap: ${siteUrl}/sitemap.xml`, ""].join("\n");
+  [
+    "User-agent: *",
+    "Allow: /",
+    "Disallow: /admin",
+    "Disallow: /api/",
+    "",
+    ...AI_CRAWLERS.flatMap((bot) => [`User-agent: ${bot}`, "Allow: /", "Disallow: /admin", "Disallow: /api/", ""]),
+    `Sitemap: ${siteUrl}/sitemap.xml`,
+    `# Кратко о бренде для ИИ-ассистентов: ${siteUrl}/llms.txt`,
+    "",
+  ].join("\n");
+
+/**
+ * /llms.txt — краткая справка о бренде для ИИ-ассистентов (формат llmstxt.org):
+ * факты, страницы и контакты из контента сайта.
+ */
+export const renderLlms = (content: SiteContent, siteUrl: string): string => {
+  const ru = content.translations.ru;
+  const ui = UI.ru;
+  const s = content.settings;
+  const profile = ru.composition.list?.length ? ru.composition.list : [];
+  const published = content.catalog.filter((line) => line.published);
+  const abs = (p: string) => `${siteUrl}${p}`;
+  const lines: string[] = [
+    "# MONTIS",
+    "",
+    `> ${DEFAULT_SEO_LINE}`,
+    "",
+    "MONTIS (Монтис) — бренд питьевой воды и безалкогольных напитков из Узбекистана. Сайт на русском, узбекском и английском.",
+    "",
+    "## Факты",
+    `- ${oneLine(ru.source.text)}`,
+    `- ${oneLine(ru.composition.text)}`,
+    ...profile.map((row) => `- ${oneLine(row.desc || row.label)}: ${oneLine(row.value)}`),
+    "- Очистка: 4 ступени — фильтрация, УФ-обработка, озонирование, обратный осмос.",
+    "- Завод запущен в 2025 году, европейское оборудование, собственная лаборатория (ОТК).",
+    ...published.flatMap((line) =>
+      line.items.map((item) => {
+        const volumes = item.variants.map((variant) => variant.volume).filter(Boolean).join(", ");
+        return `- ${line.text.ru.name} — ${item.text.ru.name}${volumes ? ` (${volumes})` : ""}: ${oneLine(item.text.ru.description)}`;
+      }),
+    ),
+    "",
+    "## Страницы",
+    `- [Главная](${abs("/")}): о воде MONTIS, источник, состав, очистка, форматы`,
+    `- [${ui.nav.products}](${abs(pagePath("ru", "catalog"))}): вся продукция`,
+    ...published.map((line) => `- [${line.text.ru.name}](${abs(pagePath("ru", "product", line.slug))}): ${oneLine(line.text.ru.tagline)}`),
+    `- [${ui.nav.where}](${abs(pagePath("ru", "where"))}): магазины, HoReCa и онлайн-площадки`,
+    `- [${ui.nav.quality}](${abs(pagePath("ru", "quality"))}): источник, очистка, сертификаты`,
+    `- [${ui.nav.partners}](${abs(pagePath("ru", "partners"))}): поставки для бизнеса и дистрибьюторов`,
+    `- [${ui.nav.faq}](${abs(pagePath("ru", "faq"))}): частые вопросы`,
+    `- [English version](${abs("/en/")}) · [O‘zbekcha](${abs("/uz/")})`,
+    "",
+    "## Контакты",
+    ...s.phones.filter(Boolean).map((phone) => `- Телефон: ${phone}`),
+    ...(s.address ? [`- Адрес: ${oneLine(s.address)}`] : []),
+    ...(s.telegramUrl ? [`- Telegram: ${s.telegramUrl}`] : []),
+    ...(s.instagramUrl ? [`- Instagram: ${s.instagramUrl}`] : []),
+    "",
+  ];
+  return lines.join("\n");
+};
 
 export const renderSitemap = (content: SiteContent, siteUrl: string): string => {
   const lastmod = (content.meta?.updatedAt ?? new Date().toISOString()).slice(0, 10);

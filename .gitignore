@@ -17,3 +17,7 @@ tmp/
 
 # Исходники дизайна (большие файлы, на сайт идут только обработанные копии)
 design-assets/
+
+# IndexNow (создаются на сервере)
+content/indexnow-key.txt
+content/indexnow-sent.txt

@@ -19,19 +19,19 @@ export const PRIVACY_PATHS: Record<Language, string> = {
 /** Тексты по умолчанию; в админке (раздел SEO) их можно переопределить. */
 export const DEFAULT_SEO: Record<Language, SeoMeta> = {
   ru: {
-    title: "MONTIS — артезианская вода с глубины 210 м | Ташкент",
+    title: "Питьевая вода MONTIS — артезианская вода 210 м | Ташкент",
     description:
-      "Столовая природная вода MONTIS из артезианской скважины глубиной более 210 м в пойме реки Чирчик. 4 ступени очистки, минерализация менее 90 мг/л, без газа и с газом, 0,5 / 1 / 1,5 л.",
+      "Питьевая столовая вода MONTIS из артезианской скважины глубиной более 210 м (пойма реки Чирчик, Ташкентская область). Без газа и с газом, 0,5 / 1 / 1,5 л, 4 ступени очистки, минерализация менее 90 мг/л.",
   },
   uz: {
-    title: "MONTIS — 210 m chuqurlikdan artezian suvi | Toshkent",
+    title: "MONTIS ichimlik suvi — 210 m artezian suv | Toshkent",
     description:
-      "Chirchiq daryosi qayiridagi 210 metrdan chuqur artezian quduqdan olingan MONTIS tabiiy osh suvi. 4 bosqichli tozalash, minerallashuv 90 mg/l dan kam, gazsiz va gazli, 0,5 / 1 / 1,5 l.",
+      "MONTIS ichimlik suvi — Chirchiq daryosi qayiridagi (Toshkent viloyati) 210 metrdan chuqur artezian quduqdan. Gazsiz va gazli, 0,5 / 1 / 1,5 l, 4 bosqichli tozalash, minerallashuv 90 mg/l dan kam.",
   },
   en: {
-    title: "MONTIS — Artesian Water from 210 m Deep | Uzbekistan",
+    title: "MONTIS Drinking Water — Artesian Water from 210 m | Tashkent",
     description:
-      "MONTIS natural table water from an artesian well over 210 m deep in the Chirchik River floodplain. 4-stage purification, mineralization under 90 mg/L, still and sparkling, 0.5 / 1 / 1.5 L.",
+      "MONTIS drinking water from an artesian well over 210 m deep in the Chirchik River floodplain near Tashkent, Uzbekistan. Still and sparkling, 0.5 / 1 / 1.5 L, 4-stage purification, mineralization under 90 mg/L.",
   },
 };
 
