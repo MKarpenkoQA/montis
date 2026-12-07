@@ -2,6 +2,7 @@ import { motion, useMotionValue, useTransform, type MotionValue } from "motion/r
 import type { CSSProperties } from "react";
 import { resolveMediaUrl } from "../lib/mediaUrl";
 import { defaultSiteMedia } from "../content/defaults";
+import { AppLink } from "../lib/navigation";
 
 type MontisLogoProps = {
   className?: string;
@@ -57,11 +58,11 @@ export const MontisLogoLink = ({
   style,
   logoSrc,
 }: MontisLogoLinkProps) => (
-  <a
+  <AppLink
     href={href}
-    aria-label="MONTIS — на главную"
+    aria-label="MONTIS"
     className={`inline-flex shrink-0 transition-opacity hover:opacity-80 ${className}`}
   >
     <MontisLogo iconSize={iconSize} fillProgress={fillProgress} style={style} logoSrc={logoSrc} />
-  </a>
+  </AppLink>
 );

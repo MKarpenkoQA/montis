@@ -32,10 +32,12 @@ type ImageFieldProps = {
   value: string;
   onChange: (value: string) => void;
   onUpload: (file: File) => Promise<void>;
+  accept?: string;
 };
 
-export const ImageField = ({ label, value, onChange, onUpload }: ImageFieldProps) => {
+export const ImageField = ({ label, value, onChange, onUpload, accept = "image/*,video/mp4,video/webm" }: ImageFieldProps) => {
   const isVideo = /\.(mp4|webm)(\?|$)/i.test(value);
+  const isPdf = /\.pdf(\?|$)/i.test(value);
 
   return (
   <div className="block">
@@ -50,7 +52,7 @@ export const ImageField = ({ label, value, onChange, onUpload }: ImageFieldProps
         Загрузить
         <input
           type="file"
-          accept="image/*,video/mp4,video/webm"
+          accept={accept}
           className="hidden"
           onChange={(e) => {
             const file = e.target.files?.[0];
@@ -60,7 +62,12 @@ export const ImageField = ({ label, value, onChange, onUpload }: ImageFieldProps
         />
       </label>
     </div>
-    {value && (
+    {value && isPdf && (
+      <a href={value} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm text-montis-blue underline">
+        PDF ↗
+      </a>
+    )}
+    {value && !isPdf && (
       isVideo ? (
         <video
           src={value}

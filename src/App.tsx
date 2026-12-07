@@ -4,25 +4,35 @@
  */
 
 import { AnimatePresence } from "motion/react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
+import { MobileBar } from "./components/MobileBar";
 import { Preloader } from "./components/Preloader";
 import { Hero } from "./components/sections/Hero";
 import { SecondScreenVideo } from "./components/sections/SecondScreenVideo";
 import { Composition } from "./components/sections/Composition";
 import { Purification } from "./components/sections/Purification";
 import { Formats } from "./components/sections/Formats";
+import { ProductLinesTeaser } from "./components/sections/ProductLinesTeaser";
 import { Distributors } from "./components/sections/Distributors";
 import { CtaSection } from "./components/sections/CtaSection";
+import { CatalogPage } from "./pages/CatalogPage";
+import { ProductPage } from "./pages/ProductPage";
+import { WhereToBuyPage } from "./pages/WhereToBuyPage";
+import { QualityPage } from "./pages/QualityPage";
+import { PartnersPage } from "./pages/PartnersPage";
+import { FaqPage } from "./pages/FaqPage";
+import { NotFoundPage } from "./pages/NotFoundPage";
 import { prefetchSecondaryContent } from "./preloadContent";
 import { initSectionPrefetch } from "./mediaManifest";
 import { registerServiceWorker } from "./serviceWorkerRegistration";
 import type { Language } from "./content/types";
-import { getSeo, LANGUAGE_PATHS, languageFromPath } from "./content/seo";
+import { getPageSeo } from "./content/pageSeo";
 import { useSiteContent } from "./hooks/useSiteContent";
 import { getInitialLanguage } from "./lib/bootstrap";
-import { scrollToSection } from "./lib/scrollToSection";
+import { NavigationContext } from "./lib/navigation";
+import { parseRoute, routePath, type Route } from "./lib/routes";
 import { initAnalytics, trackGoal, trackPageView } from "./lib/analytics";
 
 const SKIP_LINK: Record<Language, string> = {
@@ -35,55 +45,87 @@ const setMeta = (selector: string, value: string) => {
   document.querySelector(selector)?.setAttribute("content", value);
 };
 
-export default function App() {
-  const [lang, setLangState] = useState<Language>(getInitialLanguage);
-  const [loading, setLoading] = useState(true);
-  const { content } = useSiteContent();
+const readLocation = (): { route: Route | null; preview: boolean } => ({
+  route: parseRoute(window.location.pathname),
+  preview: new URLSearchParams(window.location.search).has("preview"),
+});
 
+const scrollToHash = (hash: string) => {
+  const id = decodeURIComponent(hash.replace(/^#/, ""));
+  if (!id) return false;
+  const element = document.getElementById(id);
+  if (!element) return false;
+  element.scrollIntoView({ behavior: "smooth" });
+  return true;
+};
+
+export default function App() {
+  const initial = useMemo(readLocation, []);
+  const [location, setLocation] = useState(initial);
+  const route: Route = location.route ?? { lang: getInitialLanguage(), page: "home" };
+  const notFound = location.route === null;
+  const lang = route.lang;
+  // Заставка — только при открытии главной; внутренние страницы открываются сразу.
+  const [loading, setLoading] = useState(initial.route?.page === "home");
+  const { content } = useSiteContent();
   const t = content.translations[lang];
 
-  // Язык живёт в адресе (/, /uz/, /en/) — у каждого языка своя страница в поиске.
-  const setLang = useCallback((next: Language) => {
-    setLangState(next);
-    trackGoal(`language_${next}`);
-    const target = LANGUAGE_PATHS[next];
-    if (window.location.pathname !== target) {
-      window.history.pushState({ lang: next }, "", `${target}${window.location.search}`);
+  const navigate = useCallback((href: string) => {
+    const url = new URL(href, window.location.href);
+    const samePage = url.pathname === window.location.pathname && url.search === window.location.search;
+    if (samePage && url.hash) {
+      window.history.replaceState(window.history.state, "", url.pathname + url.search);
+      scrollToHash(url.hash);
+      return;
     }
+    window.history.pushState({}, "", url.pathname + url.search + url.hash);
+    setLocation({ route: parseRoute(url.pathname), preview: url.searchParams.has("preview") });
+    window.requestAnimationFrame(() => {
+      if (!url.hash || !scrollToHash(url.hash)) window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      else window.history.replaceState(window.history.state, "", url.pathname + url.search);
+    });
   }, []);
 
+  // Язык живёт в адресе (/, /uz/, /en/): смена языка открывает ту же страницу на другом языке.
+  const setLang = useCallback(
+    (next: Language) => {
+      trackGoal(`language_${next}`);
+      navigate(routePath({ ...route, lang: next }) + window.location.search);
+    },
+    [navigate, route],
+  );
+
   useEffect(() => {
-    const onPopState = () => setLangState(languageFromPath(window.location.pathname) ?? "ru");
+    const onPopState = () => setLocation(readLocation());
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
   useEffect(() => {
-    const { title, description } = getSeo(content, lang);
+    const { title, description } = getPageSeo(content, route);
     document.documentElement.lang = lang;
     document.title = title;
     setMeta('meta[name="description"]', description);
     setMeta('meta[property="og:title"]', title);
     setMeta('meta[property="og:description"]', description);
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (canonical) canonical.href = `${window.location.origin}${LANGUAGE_PATHS[lang]}`;
-  }, [content, lang]);
+    if (canonical) canonical.href = `${window.location.origin}${routePath(route)}`;
+  }, [content, route, lang]);
 
-  // Новый адрес после смены языка — отдельный просмотр страницы в аналитике.
-  const firstLangRender = useRef(true);
+  // Каждый переход — отдельный просмотр страницы в аналитике.
+  const firstRender = useRef(true);
   useEffect(() => {
-    if (firstLangRender.current) {
-      firstLangRender.current = false;
+    if (firstRender.current) {
+      firstRender.current = false;
       return;
     }
     trackPageView();
-  }, [lang]);
+  }, [route.page, route.slug, route.lang]);
 
   const settingsRef = useRef(content.settings);
   settingsRef.current = content.settings;
 
-  const handlePreloaderDone = useCallback(() => {
-    setLoading(false);
+  const startBackgroundWork = useCallback(() => {
     prefetchSecondaryContent();
     registerServiceWorker();
     initSectionPrefetch();
@@ -92,10 +134,18 @@ export default function App() {
     else setTimeout(startAnalytics, 1500);
   }, []);
 
+  const handlePreloaderDone = useCallback(() => {
+    setLoading(false);
+    startBackgroundWork();
+  }, [startBackgroundWork]);
+
+  useEffect(() => {
+    if (!initial.route || initial.route.page !== "home") startBackgroundWork();
+  }, [initial.route, startBackgroundWork]);
+
   useEffect(() => {
     if (loading) return;
-    const id = window.location.hash.slice(1);
-    if (id) window.requestAnimationFrame(() => scrollToSection(id));
+    if (window.location.hash) window.requestAnimationFrame(() => scrollToHash(window.location.hash));
   }, [loading]);
 
   useEffect(() => {
@@ -105,33 +155,61 @@ export default function App() {
     };
   }, [loading]);
 
-  return (
-    <div className="relative min-h-screen">
-      <a href="#main-content" className="skip-link">
-        {SKIP_LINK[lang]}
-      </a>
+  const navigation = useMemo(() => ({ route, navigate }), [route, navigate]);
 
-      <AnimatePresence>
-        {loading && <Preloader key="preloader" onDone={handlePreloaderDone} media={content.media} />}
-      </AnimatePresence>
-
-      {!loading && (
-        <>
-          <Header t={t} lang={lang} setLang={setLang} media={content.media} />
-
-          <main id="main-content">
+  const page = (() => {
+    if (notFound) return <NotFoundPage lang={lang} />;
+    switch (route.page) {
+      case "catalog":
+        return <CatalogPage content={content} lang={lang} preview={location.preview} />;
+      case "product":
+        return <ProductPage content={content} lang={lang} slug={route.slug} preview={location.preview} />;
+      case "where":
+        return <WhereToBuyPage content={content} lang={lang} />;
+      case "quality":
+        return <QualityPage content={content} lang={lang} />;
+      case "partners":
+        return <PartnersPage content={content} lang={lang} />;
+      case "faq":
+        return <FaqPage content={content} lang={lang} />;
+      default:
+        return (
+          <>
             <Hero t={t} media={content.media} />
-            <SecondScreenVideo t={t} media={content.media} />
+            <SecondScreenVideo t={t} media={content.media} lang={lang} />
             <Composition t={t} />
             <Purification t={t} media={content.media} />
-            <Formats t={t} />
-            <Distributors t={t} settings={content.settings} />
+            <Formats t={t} lang={lang} />
+            <ProductLinesTeaser content={content} lang={lang} preview={location.preview} />
+            <Distributors t={t} settings={content.settings} lang={lang} />
             <CtaSection t={t} media={content.media} settings={content.settings} />
-          </main>
+          </>
+        );
+    }
+  })();
 
-          <Footer t={t} settings={content.settings} media={content.media} lang={lang} setLang={setLang} />
-        </>
-      )}
-    </div>
+  return (
+    <NavigationContext.Provider value={navigation}>
+      <div className="relative min-h-screen">
+        <a href="#main-content" className="skip-link">
+          {SKIP_LINK[lang]}
+        </a>
+
+        <AnimatePresence>
+          {loading && <Preloader key="preloader" onDone={handlePreloaderDone} media={content.media} />}
+        </AnimatePresence>
+
+        {!loading && (
+          <>
+            <Header t={t} lang={lang} setLang={setLang} media={content.media} settings={content.settings} />
+            <main id="main-content" key={`${route.page}-${route.slug ?? ""}`}>
+              {page}
+            </main>
+            <Footer t={t} settings={content.settings} media={content.media} lang={lang} setLang={setLang} route={route} />
+            <MobileBar lang={lang} settings={content.settings} isWherePage={route.page === "where"} />
+          </>
+        )}
+      </div>
+    </NavigationContext.Provider>
   );
 }

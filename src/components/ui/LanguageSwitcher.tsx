@@ -11,9 +11,11 @@ type LanguageSwitcherProps = {
   setLang: (language: Language) => void;
   dropUp?: boolean;
   className?: string;
+  /** Адрес текущей страницы на другом языке (для ссылок). */
+  hrefFor?: (language: Language) => string;
 };
 
-export const LanguageSwitcher = ({ lang, setLang, dropUp = false, className = "" }: LanguageSwitcherProps) => {
+export const LanguageSwitcher = ({ lang, setLang, dropUp = false, className = "", hrefFor }: LanguageSwitcherProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
@@ -52,7 +54,7 @@ export const LanguageSwitcher = ({ lang, setLang, dropUp = false, className = ""
             {LANGUAGES.map((language) => (
               <a
                 key={language}
-                href={LANGUAGE_PATHS[language]}
+                href={hrefFor ? hrefFor(language) : LANGUAGE_PATHS[language]}
                 hrefLang={language}
                 role="option"
                 aria-selected={lang === language}

@@ -1,9 +1,11 @@
 import { Instagram, MapPin, Phone, Send } from "lucide-react";
 import { MontisLogoLink } from "./MontisLogo";
 import { LanguageSwitcher } from "./ui/LanguageSwitcher";
-import { PRIMARY_NAV_ITEMS } from "../constants/navigation";
-import { scrollToSection } from "../lib/scrollToSection";
 import { PRIVACY_PATHS } from "../content/seo";
+import { UI } from "../content/ui";
+import { AppLink } from "../lib/navigation";
+import { homeAnchor, pagePath, routePath } from "../lib/routes";
+import type { Route } from "../lib/routes";
 import type { Language, SiteContent, SiteMedia, TranslationBundle } from "../content/types";
 
 type FooterProps = {
@@ -12,16 +14,19 @@ type FooterProps = {
   media?: SiteMedia;
   lang: Language;
   setLang: (language: Language) => void;
+  route: Route;
 };
 
 const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 
-export const Footer = ({ t, settings, media, lang, setLang }: FooterProps) => (
+export const Footer = ({ t, settings, media, lang, setLang, route }: FooterProps) => {
+  const ui = UI[lang];
+  return (
   <footer id="contact" className="relative bg-montis-cream border-t border-montis-ink/10 pb-safe">
     <div className="site-container py-16 sm:py-20 md:py-28">
       <div className="grid md:grid-cols-12 gap-10">
         <div className="md:col-span-5">
-          <MontisLogoLink iconSize={56} className="mb-6" logoSrc={media?.logo} />
+          <MontisLogoLink href={routePath({ lang, page: "home" })} iconSize={56} className="mb-6" logoSrc={media?.logo} />
           <p className="text-montis-ink/70 max-w-md">{t.footer.desc}</p>
           {(settings.instagramUrl || settings.telegramUrl) && (
             <div className="flex gap-3 mt-8">
@@ -88,35 +93,23 @@ export const Footer = ({ t, settings, media, lang, setLang }: FooterProps) => (
         <div className="md:col-span-4">
           <div className="eyebrow text-montis-ink/60 mb-6">{t.footer.nav}</div>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-6 text-montis-navy">
-            {PRIMARY_NAV_ITEMS.map((item) => (
+            {[
+              { href: pagePath(lang, "catalog"), label: ui.nav.products },
+              { href: homeAnchor(lang, "video"), label: ui.nav.source },
+              { href: pagePath(lang, "quality"), label: ui.nav.quality },
+              { href: pagePath(lang, "where"), label: ui.nav.where },
+              { href: pagePath(lang, "partners"), label: ui.nav.partners },
+              { href: pagePath(lang, "faq"), label: ui.nav.faq },
+            ].map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="hover:text-montis-blue transition-colors">
-                  {t.nav[item.labelKey]}
-                </a>
+                <AppLink href={item.href} className="hover:text-montis-blue transition-colors">
+                  {item.label}
+                </AppLink>
               </li>
             ))}
-            <li>
-              <a href="#formats" className="hover:text-montis-blue transition-colors">
-                {t.formats.eyebrow.replace("✦ ", "")}
-              </a>
-            </li>
-            <li>
-              <a href="#distributors" className="hover:text-montis-blue transition-colors">
-                {t.footer.brand}
-              </a>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => scrollToSection("contact")}
-                className="hover:text-montis-blue transition-colors text-left"
-              >
-                {t.nav.contact}
-              </button>
-            </li>
           </ul>
           <div className="mt-6">
-            <LanguageSwitcher lang={lang} setLang={setLang} />
+            <LanguageSwitcher lang={lang} setLang={setLang} hrefFor={(language) => routePath({ ...route, lang: language })} dropUp />
           </div>
         </div>
       </div>
@@ -132,3 +125,4 @@ export const Footer = ({ t, settings, media, lang, setLang }: FooterProps) => (
     </div>
   </footer>
 );
+};

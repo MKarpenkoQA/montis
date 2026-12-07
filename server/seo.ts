@@ -1,5 +1,8 @@
 import type { Language, SiteContent } from "../src/content/types.js";
-import { getSeo, LANGUAGE_PATHS, LANGUAGES, languageFromPath, PRIVACY_PATHS } from "../src/content/seo.js";
+import { LANGUAGE_PATHS, LANGUAGES, languageFromPath, PRIVACY_PATHS } from "../src/content/seo.js";
+import { findLine, getPageSeo } from "../src/content/pageSeo.js";
+import { UI } from "../src/content/ui.js";
+import { pagePath, routePath, type Route } from "../src/lib/routes.js";
 
 /**
  * Серверный SEO-рендер главной страницы.
@@ -55,14 +58,16 @@ const telHref = (phone: string): string => `tel:${phone.replace(/[^\d+]/g, "")}`
 const absolute = (siteUrl: string, pathOrUrl: string): string =>
   /^https?:\/\//i.test(pathOrUrl) ? pathOrUrl : `${siteUrl}${pathOrUrl.startsWith("/") ? "" : "/"}${pathOrUrl}`;
 
-const buildHead = (content: SiteContent, lang: Language, siteUrl: string, noindex: boolean): string => {
-  const { title, description } = getSeo(content, lang);
-  const canonical = `${siteUrl}${LANGUAGE_PATHS[lang]}`;
-  const ogImage = absolute(siteUrl, OG_IMAGE_PATH);
+const buildHead = (content: SiteContent, route: Route, siteUrl: string, noindex: boolean): string => {
+  const lang = route.lang;
+  const { title, description } = getPageSeo(content, route);
+  const canonical = `${siteUrl}${routePath(route)}`;
+  const productLine = route.page === "product" ? findLine(content, route.slug) : undefined;
+  const ogImage = absolute(siteUrl, productLine?.cover || OG_IMAGE_PATH);
   const settings = content.settings;
   const sameAs = [settings.instagramUrl, settings.telegramUrl].filter(Boolean);
 
-  const jsonLd = [
+  const jsonLd: Record<string, unknown>[] = [
     {
       "@context": "https://schema.org",
       "@type": "Organization",
@@ -102,8 +107,38 @@ const buildHead = (content: SiteContent, lang: Language, siteUrl: string, noinde
     },
   ];
 
+  const ui = UI[lang];
+  if (route.page !== "home") {
+    const crumbs: { name: string; path: string }[] = [{ name: ui.nav.home, path: LANGUAGE_PATHS[lang] }];
+    if (route.page === "product") crumbs.push({ name: ui.nav.products, path: pagePath(lang, "catalog") });
+    crumbs.push({ name: title.split(" — ")[0].split(" | ")[0], path: routePath(route) });
+    jsonLd.push({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: crumbs.map((crumb, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: crumb.name,
+        item: `${siteUrl}${crumb.path}`,
+      })),
+    });
+  }
+  if (route.page === "faq") {
+    jsonLd.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: content.faq
+        .filter((item) => item.text[lang].q.trim())
+        .map((item) => ({
+          "@type": "Question",
+          name: item.text[lang].q,
+          acceptedAnswer: { "@type": "Answer", text: item.text[lang].a },
+        })),
+    });
+  }
+
   const alternates = LANGUAGES.map(
-    (code) => `<link rel="alternate" hreflang="${code}" href="${siteUrl}${LANGUAGE_PATHS[code]}" />`,
+    (code) => `<link rel="alternate" hreflang="${code}" href="${siteUrl}${routePath({ ...route, lang: code })}" />`,
   ).join("\n    ");
 
   const ogAlternates = LANGUAGES.filter((code) => code !== lang)
@@ -115,15 +150,14 @@ const buildHead = (content: SiteContent, lang: Language, siteUrl: string, noinde
     ${noindex ? '<meta name="robots" content="noindex, follow" />' : '<meta name="robots" content="index, follow, max-image-preview:large" />'}
     <link rel="canonical" href="${canonical}" />
     ${alternates}
-    <link rel="alternate" hreflang="x-default" href="${siteUrl}/" />
+    <link rel="alternate" hreflang="x-default" href="${siteUrl}${routePath({ ...route, lang: "ru" })}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MONTIS" />
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(description)}" />
     <meta property="og:url" content="${canonical}" />
     <meta property="og:image" content="${ogImage}" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    ${productLine ? "" : '<meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />'}
     <meta property="og:image:alt" content="MONTIS" />
     <meta property="og:locale" content="${OG_LOCALES[lang]}" />
     ${ogAlternates}
@@ -135,26 +169,85 @@ const buildHead = (content: SiteContent, lang: Language, siteUrl: string, noinde
 };
 
 /** Семантический текст страницы для роботов. Визуально скрыт, React заменяет его при старте. */
-const buildSnapshot = (content: SiteContent, lang: Language): string => {
+const buildSnapshot = (content: SiteContent, route: Route): string => {
+  const lang = route.lang;
   const t = content.translations[lang];
   const s = content.settings;
+  const ui = UI[lang];
   const e = (value: string) => escapeHtml(oneLine(value));
-  const partners = Array.from(new Set(s.distributorMarquee.flat()));
-  const minerals = Object.values(t.composition.items);
+  const profile = t.composition.list?.length ? t.composition.list : Object.values(t.composition.items);
+  const lines = content.catalog.filter((line) => line.published);
 
-  return `<div class="seo-snapshot">
-      <header>
+  const header = `<header>
         <a href="${LANGUAGE_PATHS[lang]}">MONTIS</a>
         <nav>
-          <a href="#video">${e(t.nav.source)}</a>
-          <a href="#composition">${e(t.nav.composition)}</a>
-          <a href="#purification">${e(t.nav.purification)}</a>
-          <a href="#contact">${e(t.nav.contact)}</a>
+          <a href="${pagePath(lang, "catalog")}">${e(ui.nav.products)}</a>
+          <a href="${pagePath(lang, "quality")}">${e(ui.nav.quality)}</a>
+          <a href="${pagePath(lang, "where")}">${e(ui.nav.where)}</a>
+          <a href="${pagePath(lang, "partners")}">${e(ui.nav.partners)}</a>
+          <a href="${pagePath(lang, "faq")}">${e(ui.nav.faq)}</a>
         </nav>
-        <nav>${LANGUAGES.map((code) => `<a href="${LANGUAGE_PATHS[code]}" hreflang="${code}">${code.toUpperCase()}</a>`).join(" ")}</nav>
-      </header>
-      <main>
-        <section>
+        <nav>${LANGUAGES.map((code) => `<a href="${routePath({ ...route, lang: code })}" hreflang="${code}">${code.toUpperCase()}</a>`).join(" ")}</nav>
+      </header>`;
+  const footer = `<footer id="contact">
+        <p>${e(t.footer.desc)}</p>
+        <h2>${e(t.footer.contacts)}</h2>
+        <ul>
+          ${s.phones.filter(Boolean).map((phone) => `<li><a href="${telHref(phone)}">${e(phone)}</a></li>`).join("")}
+          <li>${e(s.address)}</li>
+        </ul>
+        <a href="${PRIVACY_PATHS[lang]}">${e(t.footer.privacy)}</a>
+      </footer>`;
+  const lineList = (items: typeof lines) =>
+    `<ul>${items.map((line) => `<li><a href="${pagePath(lang, "product", line.slug)}">${e(line.text[lang].name)}</a> — ${e(line.text[lang].tagline)}</li>`).join("")}</ul>`;
+
+  let main = "";
+  switch (route.page) {
+    case "catalog":
+      main = `<h1>${e(ui.catalog.title)}</h1><p>${e(ui.catalog.text)}</p>${lineList(lines)}`;
+      break;
+    case "product": {
+      const line = findLine(content, route.slug);
+      if (line) {
+        const text = line.text[lang];
+        main = `<h1>${e(text.name)}</h1><p>${e(text.tagline)}</p><p>${e(text.description)}</p>
+          <ul>${line.items
+            .map((item) => {
+              const vols = item.variants.map((v) => v.volume).filter(Boolean).join(", ");
+              return `<li><strong>${e(item.text[lang].name)}</strong> — ${e(item.text[lang].description)} ${e(item.text[lang].ingredients)}${vols ? ` (${e(vols)})` : ""}${item.sugar ? `. ${e(ui.product.sugar)}: ${e(item.sugar)}` : ""}</li>`;
+            })
+            .join("")}</ul>
+          ${line.category === "water" ? `<h2>${e(ui.product.composition)}</h2><ul>${profile.map((m) => `<li>${e(m.desc)}: ${e(m.value)}</li>`).join("")}</ul>` : ""}
+          <a href="${pagePath(lang, "where")}">${e(ui.product.whereToBuy)}</a>`;
+      }
+      break;
+    }
+    case "where":
+      main = `<h1>${e(ui.where.title)}</h1><p>${e(ui.where.text)}</p>
+        <ul>${content.stores.filter((st) => st.name).map((st) => `<li>${e(st.name)} — ${e(ui.where[st.type])}${st.address ? `, ${e(st.address)}` : ""}</li>`).join("")}</ul>`;
+      break;
+    case "quality":
+      main = `<h1>${e(ui.quality.title)}</h1><p>${e(ui.quality.text)}</p>
+        <h2>${e(ui.quality.sourceTitle)}</h2><p>${e(t.source.text)}</p>
+        <h2>${e(ui.quality.plantTitle)}</h2><p>${e(ui.quality.plantText)}</p>
+        <h2>${e(ui.quality.purificationTitle)}</h2><ol>${t.purification.steps.map((step) => `<li><strong>${e(step.title)}</strong> — ${e(step.desc)}</li>`).join("")}</ol>
+        <h2>${e(ui.quality.compositionTitle)}</h2><ul>${profile.map((m) => `<li>${e(m.desc)}: ${e(m.value)}</li>`).join("")}</ul>
+        <h2>${e(ui.quality.standardsTitle)}</h2><p>${e(ui.quality.standardsText)}</p>
+        <h2>${e(ui.quality.documentsTitle)}</h2><ul>${content.documents.map((doc) => `<li>${e(doc.text[lang].title)} — ${e(doc.text[lang].note)}</li>`).join("")}</ul>`;
+      break;
+    case "partners":
+      main = `<h1>${e(ui.partners.title)}</h1><p>${e(ui.partners.text)}</p>
+        <h2>${e(ui.partners.advantagesTitle)}</h2><ol>${ui.partners.advantages.map((a) => `<li>${e(a)}</li>`).join("")}</ol>
+        <h2>${e(ui.partners.capacityTitle)}</h2><ul>${ui.partners.capacity.map((row) => `<li>${e(row.label)}: ${e(row.value)}</li>`).join("")}</ul>`;
+      break;
+    case "faq":
+      main = `<h1>${e(ui.faq.title)}</h1>${content.faq
+        .filter((item) => item.text[lang].q)
+        .map((item) => `<h2>${e(item.text[lang].q)}</h2><p>${e(item.text[lang].a)}</p>`)
+        .join("")}`;
+      break;
+    default:
+      main = `<section>
           <p>${e(stripStar(t.hero.eyebrow))}</p>
           <h1>${e(t.hero.title)}</h1>
           <p>${e(t.hero.subtitle)}</p>
@@ -168,8 +261,7 @@ const buildSnapshot = (content: SiteContent, lang: Language): string => {
         <section id="composition">
           <h2>${e(t.composition.title)}</h2>
           <p>${e(t.composition.text)}</p>
-          <ul>${minerals.map((m) => `<li>${e(m.label)}: ${e(m.value)} — ${e(m.desc)}</li>`).join("")}</ul>
-          <p>${e(t.composition.tableTitle)}: ${e(t.composition.mineralizationValue)} ${e(t.composition.mineralizationUnit)}. ${e(t.composition.mineralization)}. ${e(t.composition.mineralizationDesc)}</p>
+          <ul>${profile.map((m) => `<li>${e(m.desc)}: ${e(m.value)}</li>`).join("")}</ul>
         </section>
         <section id="purification">
           <h2>${e(t.purification.title)}</h2>
@@ -179,39 +271,33 @@ const buildSnapshot = (content: SiteContent, lang: Language): string => {
         <section id="formats">
           <h2>${e(t.formats.title)}</h2>
           <p>${e(t.formats.text)}</p>
-          <ul>${t.formats.cards.map((card) => `<li>MONTIS ${e(card.volume)} — ${e(card.desc)} (${e(t.formats.stillLabel)} / ${e(card.sparkLabel)})</li>`).join("")}</ul>
+          ${lineList(lines)}
         </section>
         <section id="distributors">
           <h2>${e(t.distributors.title)}</h2>
           <p>${e(t.distributors.text)}</p>
-          ${partners.length ? `<p>${partners.map(e).join(", ")}</p>` : ""}
-          ${s.mapExternalUrl ? `<a href="${escapeHtml(s.mapExternalUrl)}">${e(t.distributors.mapLink)}</a>` : ""}
-        </section>
-        <section id="cta">
-          <h2>${e(t.cta.title)}</h2>
-        </section>
-      </main>
-      <footer id="contact">
-        <p>${e(t.footer.desc)}</p>
-        <h2>${e(t.footer.contacts)}</h2>
-        <ul>
-          ${s.phones.map((phone) => `<li><a href="${telHref(phone)}">${e(phone)}</a></li>`).join("")}
-          <li>${e(s.address)}</li>
-        </ul>
-      </footer>
+          <a href="${pagePath(lang, "where")}">${e(ui.nav.where)}</a>
+        </section>`;
+  }
+
+  return `<div class="seo-snapshot">
+      ${header}
+      <main>${main}</main>
+      ${footer}
     </div>`;
 };
 
 export type RenderOptions = {
   template: string;
   content: SiteContent;
-  lang: Language;
+  route: Route;
   siteUrl: string;
   noindex?: boolean;
 };
 
-export const renderPage = ({ template, content, lang, siteUrl, noindex = false }: RenderOptions): string => {
-  const head = buildHead(content, lang, siteUrl, noindex);
+export const renderPage = ({ template, content, route, siteUrl, noindex = false }: RenderOptions): string => {
+  const lang = route.lang;
+  const head = buildHead(content, route, siteUrl, noindex);
   const contentScript = `<script>window.__MONTIS_CONTENT__=${safeJson(content)};window.__MONTIS_LANG__=${safeJson(lang)};</script>`;
 
   let html = template.replace(/<html([^>]*)\slang="[^"]*"/i, `<html$1 lang="${lang}"`);
@@ -230,7 +316,9 @@ export const renderPage = ({ template, content, lang, siteUrl, noindex = false }
   }
 
   html = html.replace(/<\/head>/i, () => `  ${contentScript}\n  </head>`);
-  const snapshot = buildSnapshot(content, lang);
+  // На внутренних страницах экран загрузки не нужен — убираем его из шаблона.
+  if (route.page !== "home") html = html.replace(/<div class="boot"[^>]*>[\s\S]*?<\/div>/, "");
+  const snapshot = buildSnapshot(content, route);
   html = html.includes("<!--app-snapshot-->")
     ? html.replace("<!--app-snapshot-->", () => snapshot)
     : html.replace(/<div id="root">/i, () => `<div id="root">${snapshot}`);
@@ -243,19 +331,35 @@ export const renderRobots = (siteUrl: string): string =>
 
 export const renderSitemap = (content: SiteContent, siteUrl: string): string => {
   const lastmod = (content.meta?.updatedAt ?? new Date().toISOString()).slice(0, 10);
-  const alternates = LANGUAGES.map(
-    (code) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${siteUrl}${LANGUAGE_PATHS[code]}"/>`,
-  ).join("\n");
-  const urls = LANGUAGES.map(
-    (code) => `  <url>
-    <loc>${siteUrl}${LANGUAGE_PATHS[code]}</loc>
+  const routes: { route: Omit<Route, "lang">; priority: string; freq: string }[] = [
+    { route: { page: "home" }, priority: "1.0", freq: "monthly" },
+    { route: { page: "catalog" }, priority: "0.9", freq: "monthly" },
+    ...content.catalog
+      .filter((line) => line.published)
+      .map((line) => ({ route: { page: "product" as const, slug: line.slug }, priority: "0.9", freq: "monthly" })),
+    { route: { page: "where" }, priority: "0.8", freq: "weekly" },
+    { route: { page: "quality" }, priority: "0.7", freq: "monthly" },
+    { route: { page: "partners" }, priority: "0.7", freq: "monthly" },
+    { route: { page: "faq" }, priority: "0.6", freq: "monthly" },
+  ];
+
+  const urls = routes
+    .flatMap(({ route, priority, freq }) =>
+      LANGUAGES.map((lang) => {
+        const alternates = LANGUAGES.map(
+          (code) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${siteUrl}${routePath({ ...route, lang: code })}"/>`,
+        ).join("\n");
+        return `  <url>
+    <loc>${siteUrl}${routePath({ ...route, lang })}</loc>
     <lastmod>${lastmod}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>${code === "ru" ? "1.0" : "0.8"}</priority>
+    <changefreq>${freq}</changefreq>
+    <priority>${lang === "ru" ? priority : (Number(priority) - 0.1).toFixed(1)}</priority>
 ${alternates}
-    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}/"/>
-  </url>`,
-  ).join("\n");
+    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${routePath({ ...route, lang: "ru" })}"/>
+  </url>`;
+      }),
+    )
+    .join("\n");
 
   const privacyUrls = LANGUAGES.map(
     (code) => `  <url>

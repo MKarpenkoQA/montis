@@ -20,14 +20,16 @@ type MineralKey = keyof typeof MINERAL_ICONS;
 const LEFT_MINERALS: MineralKey[] = ["ca", "mg", "na"];
 const RIGHT_MINERALS: MineralKey[] = ["k", "hco3", "so4"];
 
+const LIST_ICONS = [Droplets, ShieldCheck, Leaf, Sparkles, Heart, Zap] as const;
+
 type MineralCardProps = {
   item: TranslationBundle["composition"]["items"][MineralKey];
-  mineralKey: MineralKey;
+  mineralKey?: MineralKey;
   index: number;
 };
 
 const MineralCard = ({ item, mineralKey, index }: MineralCardProps) => {
-  const Icon = MINERAL_ICONS[mineralKey];
+  const Icon = mineralKey ? MINERAL_ICONS[mineralKey] : LIST_ICONS[index % LIST_ICONS.length];
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
@@ -56,6 +58,17 @@ type CompositionProps = {
 
 export const Composition = ({ t }: CompositionProps) => {
   const bottleSrc = resolveMediaUrl(t.composition.bottleImage);
+  // Показатели из протокола (список) — если заданы, иначе прежние 6 карточек.
+  const list = t.composition.list?.length ? t.composition.list : null;
+  const half = list ? Math.ceil(list.length / 2) : 0;
+  const leftCards = list
+    ? list.slice(0, half).map((item, index) => <MineralCard key={item.label} item={item} index={index} />)
+    : LEFT_MINERALS.map((key, index) => <MineralCard key={key} mineralKey={key} item={t.composition.items[key]} index={index} />);
+  const rightCards = list
+    ? list.slice(half).map((item, index) => <MineralCard key={item.label} item={item} index={index + half} />)
+    : RIGHT_MINERALS.map((key, index) => (
+        <MineralCard key={key} mineralKey={key} item={t.composition.items[key]} index={index + 3} />
+      ));
 
   return (
     <section id="composition" className="relative py-[clamp(5rem,12vh,7.5rem)] bg-white overflow-hidden">
@@ -72,9 +85,7 @@ export const Composition = ({ t }: CompositionProps) => {
 
         <div className="relative flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-0">
           <div className="w-full lg:w-1/3 space-y-6 md:space-y-8 z-20">
-            {LEFT_MINERALS.map((key, index) => (
-              <MineralCard key={key} mineralKey={key} item={t.composition.items[key]} index={index} />
-            ))}
+            {leftCards}
           </div>
 
           <div className="w-full lg:w-1/3 relative flex justify-center items-center py-8 lg:py-0">
@@ -98,9 +109,7 @@ export const Composition = ({ t }: CompositionProps) => {
           </div>
 
           <div className="w-full lg:w-1/3 space-y-6 md:space-y-8 z-20">
-            {RIGHT_MINERALS.map((key, index) => (
-              <MineralCard key={key} mineralKey={key} item={t.composition.items[key]} index={index + 3} />
-            ))}
+            {rightCards}
           </div>
         </div>
 

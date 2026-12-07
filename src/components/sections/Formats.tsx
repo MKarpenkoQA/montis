@@ -1,26 +1,23 @@
 import { motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { FlipCard } from "../FlipCard";
 import { SectionIntro } from "../ui/SectionIntro";
 import { ResponsiveImage } from "../ui/ResponsiveImage";
-import type { TranslationBundle } from "../../content/types";
+import { ArrowPillButton } from "../ui/ArrowPillButton";
+import { UI } from "../../content/ui";
+import { pagePath } from "../../lib/routes";
+import type { Language, TranslationBundle } from "../../content/types";
 
 type FormatProductCardProps = {
   card: TranslationBundle["formats"]["cards"][number];
   index: number;
   stillLabel: string;
+  /** Показывать газированную версию (управляется переключателем над карточками). */
+  flipped: boolean;
+  onFlip: () => void;
 };
 
-const FormatProductCard = ({ card, index, stillLabel }: FormatProductCardProps) => {
-  const [flipped, setFlipped] = useState(false);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (paused) return;
-    const intervalId = window.setInterval(() => setFlipped((value) => !value), 5000);
-    return () => window.clearInterval(intervalId);
-  }, [paused]);
-
+const FormatProductCard = ({ card, index, stillLabel, flipped, onFlip }: FormatProductCardProps) => {
   const renderCardFace = (
     volume: string,
     description: string,
@@ -55,15 +52,11 @@ const FormatProductCard = ({ card, index, stillLabel }: FormatProductCardProps) 
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-10% 0px" }}
       transition={{ duration: 0.7, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
       className="rounded-[24px] md:rounded-[28px] border border-white/30 shadow-[0_12px_40px_rgba(15,29,61,0.12)]"
     >
       <FlipCard
         flipped={flipped}
-        onFlip={() => setFlipped((value) => !value)}
+        onFlip={onFlip}
         heightClass="h-[440px] sm:h-[520px] md:h-[620px]"
         className="overflow-hidden rounded-[24px] md:rounded-[28px]"
         ariaLabel={`MONTIS ${card.volume}`}
@@ -76,9 +69,14 @@ const FormatProductCard = ({ card, index, stillLabel }: FormatProductCardProps) 
 
 type FormatsProps = {
   t: TranslationBundle;
+  lang: Language;
 };
 
-export const Formats = ({ t }: FormatsProps) => (
+export const Formats = ({ t, lang }: FormatsProps) => {
+  // Раньше карточки сами переворачивались раз в 5 с — теперь явный переключатель «без газа / с газом».
+  const [sparkling, setSparkling] = useState(false);
+  const sparkLabel = t.formats.cards[0]?.sparkLabel ?? "";
+  return (
   <section id="formats" className="relative py-[clamp(5rem,12vh,9rem)] bg-montis-cream overflow-hidden">
     <div className="site-container">
       <SectionIntro
@@ -90,11 +88,47 @@ export const Formats = ({ t }: FormatsProps) => (
         descriptionClassName="text-montis-ink/70 max-w-md"
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 mt-12 md:mt-14">
+      <div className="mt-10 md:mt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="inline-flex self-start rounded-full bg-white/80 p-1 border border-montis-ink/10" role="tablist">
+          {[
+            { value: false, label: t.formats.stillLabel },
+            { value: true, label: sparkLabel },
+          ].map((option) => (
+            <button
+              key={String(option.value)}
+              type="button"
+              role="tab"
+              aria-selected={sparkling === option.value}
+              onClick={() => setSparkling(option.value)}
+              className={`min-h-[44px] rounded-full px-5 eyebrow-s transition-colors ${
+                sparkling === option.value ? "bg-montis-navy text-white" : "text-montis-navy hover:bg-white"
+              }`}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+        <ArrowPillButton
+          href={pagePath(lang, "catalog")}
+          label={UI[lang].common.allProducts}
+          variant="outline"
+          className="self-start pl-5 pr-4 py-3"
+        />
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 mt-6">
         {t.formats.cards.map((card, index) => (
-          <FormatProductCard key={card.volume} card={card} index={index} stillLabel={t.formats.stillLabel} />
+          <FormatProductCard
+            key={card.volume}
+            card={card}
+            index={index}
+            stillLabel={t.formats.stillLabel}
+            flipped={sparkling}
+            onFlip={() => setSparkling((value) => !value)}
+          />
         ))}
       </div>
     </div>
   </section>
-);
+  );
+};

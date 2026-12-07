@@ -6,7 +6,8 @@ import { ResponsiveImage } from "../ui/ResponsiveImage";
 import { useAdvantageOpacities } from "../../hooks/useAdvantageOpacities";
 import { useIsMobile } from "../../hooks/useIsMobile";
 import { resolveMediaUrl } from "../../lib/mediaUrl";
-import type { Advantage, SiteMedia, TranslationBundle } from "../../content/types";
+import { UI } from "../../content/ui";
+import type { Advantage, Language, SiteMedia, TranslationBundle } from "../../content/types";
 
 const ADVANTAGE_ICONS = [Mountain, Droplets, ShieldCheck, Sparkles] as const;
 
@@ -24,6 +25,7 @@ const INTRO_FADE_END = 0.12;
 type SecondScreenVideoProps = {
   t: TranslationBundle;
   media: SiteMedia;
+  lang?: Language;
 };
 
 const MobileAdvantages = ({
@@ -112,7 +114,7 @@ const DesktopAdvantages = ({
   </div>
 );
 
-export const SecondScreenVideo = ({ t, media }: SecondScreenVideoProps) => {
+export const SecondScreenVideo = ({ t, media, lang = "ru" }: SecondScreenVideoProps) => {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const hasStartedRef = useRef(false);
@@ -241,6 +243,16 @@ export const SecondScreenVideo = ({ t, media }: SecondScreenVideoProps) => {
             </>
           )}
         </div>
+
+        {!isMobile && (
+          <button
+            type="button"
+            onClick={() => document.getElementById("composition")?.scrollIntoView({ behavior: "smooth" })}
+            className="absolute right-[var(--spacing-site-x)] bottom-6 z-50 inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/30 backdrop-blur-sm px-4 py-2 eyebrow-s text-white/80 hover:text-white hover:border-white/60 transition-colors"
+          >
+            {UI[lang].common.skip} ↓
+          </button>
+        )}
 
         {isMobile ? (
           <MobileAdvantages

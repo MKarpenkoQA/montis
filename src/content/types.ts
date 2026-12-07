@@ -11,6 +11,8 @@ export type FormatCard = {
 };
 export type MineralItem = { label: string; value: string; desc: string };
 
+export type Localized<T> = Record<Language, T>;
+
 export type SeoMeta = {
   /** Заголовок вкладки и сниппета в поиске (до ~60 символов). */
   title: string;
@@ -45,6 +47,8 @@ export type TranslationBundle = {
     mineralizationUnit: string;
     tableTitle: string;
     bottleImage: string;
+    /** Показатели воды списком (из протокола/КП). Если задан — используется вместо items. */
+    list?: MineralItem[];
     items: Record<"ca" | "mg" | "na" | "hco3" | "k" | "so4", MineralItem>;
   };
   purification: {
@@ -108,9 +112,68 @@ export type SiteMedia = {
   ctaBackground: string;
 };
 
+/* ---------- Каталог ---------- */
+
+export type CatalogCategory = "water" | "drinks";
+export type CatalogBadge = "" | "new" | "soon" | "limited";
+export type CatalogPackaging = "pet" | "can" | "glass";
+
+export type CatalogVariant = {
+  /** Объём, например «0,5 л». Пусто — объём не показывается. */
+  volume: string;
+  image: string;
+  /** Штук в блоке (упаковке). */
+  packCount?: number;
+};
+
+export type CatalogItem = {
+  id: string;
+  /** Цвет вкуса/вида (hex) — акценты на странице продукта. */
+  accent: string;
+  carbonated: boolean;
+  badge: CatalogBadge;
+  /** Сахар на 100 мл, например «4 г». Пусто — не показывается (для воды). */
+  sugar: string;
+  variants: CatalogVariant[];
+  text: Localized<{ name: string; description: string; ingredients: string }>;
+};
+
+export type CatalogLine = {
+  slug: string;
+  category: CatalogCategory;
+  /** Неопубликованная линейка видна только по ссылке с ?preview */
+  published: boolean;
+  /** Основной цвет линейки (hex). */
+  accent: string;
+  /** Светлый фон карточки и страницы линейки (hex). */
+  surface: string;
+  cover: string;
+  packaging: CatalogPackaging;
+  text: Localized<{ name: string; tagline: string; description: string }>;
+  items: CatalogItem[];
+};
+
+export type FaqItem = { id: string; text: Localized<{ q: string; a: string }> };
+
+export type StoreType = "online" | "retail" | "horeca";
+export type Store = { id: string; name: string; type: StoreType; url: string; address: string };
+
+export type QualityDocument = {
+  id: string;
+  /** Превью документа (картинка). */
+  image: string;
+  /** Файл для скачивания (PDF или картинка). Пусто — открывается превью. */
+  file: string;
+  text: Localized<{ title: string; note: string }>;
+};
+
 export type SiteContent = {
   meta: { updatedAt: string; migrations?: string[] };
   settings: SiteSettings;
   media: SiteMedia;
   translations: Record<Language, TranslationBundle>;
+  catalog: CatalogLine[];
+  faq: FaqItem[];
+  stores: Store[];
+  documents: QualityDocument[];
 };

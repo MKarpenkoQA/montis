@@ -19,9 +19,15 @@ export const defaultSiteMedia: SiteMedia = {
   ctaBackground: "/media/back.png",
 };
 
+const bundled = siteJson as unknown as SiteContent;
+
 export const defaultSiteContent: SiteContent = {
-  ...(siteJson as Omit<SiteContent, "media">),
-  media: { ...defaultSiteMedia, ...(siteJson as SiteContent).media },
+  ...bundled,
+  catalog: bundled.catalog ?? [],
+  faq: bundled.faq ?? [],
+  stores: bundled.stores ?? [],
+  documents: bundled.documents ?? [],
+  media: { ...defaultSiteMedia, ...bundled.media },
 };
 
 export type { Language, TranslationBundle, SiteSettings, SiteMedia, SiteContent } from "./types";

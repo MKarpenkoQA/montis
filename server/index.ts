@@ -8,7 +8,8 @@ import path from "node:path";
 import { assertSecureAdminPassword } from "./auth.js";
 import { createApiRouter } from "./routes.js";
 import { applyContentMigrations, ensureUploadsDir, readSiteContent } from "./contentStore.js";
-import { LANGUAGE_PATHS, renderPage, renderRobots, renderSitemap, resolveLanguageFromPath } from "./seo.js";
+import { LANGUAGE_PATHS, renderPage, renderRobots, renderSitemap } from "./seo.js";
+import { parseRoute, routePath } from "../src/lib/routes.js";
 import { privacyLanguageFromPath, renderPrivacyPage } from "./privacy.js";
 
 const ROOT = process.cwd();
@@ -191,23 +192,31 @@ const startServer = async (): Promise<void> => {
       return;
     }
 
-    const lang = resolveLanguageFromPath(req.path);
+    const parsed = parseRoute(req.path);
+    // Один канонический адрес у страницы: /products → /products/, /ru/faq/ → /faq/
+    if (parsed && routePath(parsed) !== req.path) {
+      res.redirect(301, `${routePath(parsed)}${query}`);
+      return;
+    }
 
     try {
       const [template, content] = await Promise.all([loadTemplate(req.originalUrl, "index"), readSiteContent()]);
-      const html = renderPage({
-        template,
-        content,
-        lang: lang ?? "ru",
-        siteUrl: getSiteUrl(req),
-        noindex: lang === null,
-      });
+      let status = parsed ? 200 : 404;
+      let noindex = !parsed;
+      if (parsed?.page === "product") {
+        const line = content.catalog.find((candidate) => candidate.slug === parsed.slug);
+        const preview = "preview" in req.query;
+        if (!line || (!line.published && !preview)) status = 404;
+        if (!line || !line.published) noindex = true;
+      }
+      const route = parsed ?? { lang: "ru" as const, page: "home" as const };
+      const html = renderPage({ template, content, route, siteUrl: getSiteUrl(req), noindex });
       res
-        .status(lang === null ? 404 : 200)
+        .status(status)
         .set({
           "Content-Type": "text/html; charset=utf-8",
           "Cache-Control": "no-cache",
-          "Content-Language": lang ?? "ru",
+          "Content-Language": route.lang,
         })
         .send(html);
     } catch (error) {

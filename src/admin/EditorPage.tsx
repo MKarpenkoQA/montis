@@ -4,6 +4,7 @@ import { Field, ImageField } from "./fields";
 import { changePassword, logout, saveContent, uploadFile } from "./api";
 import { updateAllTranslations, updateSettings, updateTranslation } from "./updateContent";
 import { compressImage, formatBytes } from "./compressImage";
+import { CatalogEditor, CompositionListEditor, DocumentsEditor, FaqEditor, StoresEditor } from "./ModuleEditors";
 import { DEFAULT_SEO } from "../content/seo";
 
 const LANGS: { id: Language; label: string }[] = [
@@ -19,10 +20,14 @@ const SECTIONS = [
   "Состав",
   "Очистка",
   "Форматы",
+  "Каталог",
   "Где купить",
+  "Точки продаж",
   "CTA",
   "Футер",
-  "Партнёры",
+  "FAQ",
+  "Документы",
+  "Логотипы партнёров",
   "Медиа",
   "Настройки",
   "Доступ",
@@ -208,6 +213,7 @@ export const EditorPage = ({
             <Field label="Минерализация" value={t.composition.mineralization} onChange={(v) => updateTranslation(content, setContent, lang, (b) => { b.composition.mineralization = v; })} />
             <Field label="Описание минерализации" value={t.composition.mineralizationDesc} onChange={(v) => updateTranslation(content, setContent, lang, (b) => { b.composition.mineralizationDesc = v; })} multiline />
             <Field label="Значение" value={t.composition.mineralizationValue} onChange={(v) => updateTranslation(content, setContent, lang, (b) => { b.composition.mineralizationValue = v; })} />
+            <CompositionListEditor content={content} setContent={setContent} lang={lang} />
             <ImageField
               label="Изображение бутылки"
               value={t.composition.bottleImage}
@@ -287,6 +293,14 @@ export const EditorPage = ({
             <Field label="Кнопка" value={t.distributors.offline} onChange={(v) => updateTranslation(content, setContent, lang, (b) => { b.distributors.offline = v; })} />
           </div>
         );
+      case "Каталог":
+        return <CatalogEditor content={content} setContent={setContent} lang={lang} upload={handleUpload} />;
+      case "Точки продаж":
+        return <StoresEditor content={content} setContent={setContent} />;
+      case "FAQ":
+        return <FaqEditor content={content} setContent={setContent} lang={lang} />;
+      case "Документы":
+        return <DocumentsEditor content={content} setContent={setContent} lang={lang} upload={handleUpload} />;
       case "CTA":
         return (
           <div className="grid gap-4">
@@ -452,7 +466,7 @@ export const EditorPage = ({
           </div>
         );
       }
-      case "Партнёры":
+      case "Логотипы партнёров":
         return (
           <div className="grid gap-4">
             <p className="text-sm text-montis-ink/60">

@@ -3,6 +3,7 @@ import path from "node:path";
 import type { SiteContent } from "../src/content/types.js";
 import { defaultSiteContent } from "../src/content/defaults.js";
 import { parseSiteContent } from "./contentValidation.js";
+import { KP_FACTS_OLD_VALUES } from "./migrationData.js";
 
 const ROOT = process.cwd();
 export const CONTENT_PATH = path.join(ROOT, "content/site.json");
@@ -103,6 +104,18 @@ const replaceIf = <T extends Record<string, unknown>>(target: T | undefined, key
   if (target && from.includes(target[key])) (target as Record<string, unknown>)[key as string] = to;
 };
 
+const getPath = (obj: unknown, path: string): unknown =>
+  path.split(".").reduce<unknown>((acc, key) => (acc && typeof acc === "object" ? (acc as Record<string, unknown>)[key] : undefined), obj);
+
+const setPath = (obj: unknown, path: string, value: unknown) => {
+  const keys = path.split(".");
+  const last = keys.pop()!;
+  const parent = keys.reduce<unknown>((acc, key) => (acc && typeof acc === "object" ? (acc as Record<string, unknown>)[key] : undefined), obj);
+  if (parent && typeof parent === "object") (parent as Record<string, unknown>)[last] = structuredClone(value);
+};
+
+const sameJson = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
 const MIGRATIONS: Migration[] = [
   {
     id: "2026-12-cta-footer-instagram",
@@ -113,6 +126,26 @@ const MIGRATIONS: Migration[] = [
       replaceIf(uz?.footer, "brand", ["Brend haqida"], "Qayerdan sotib olish");
       replaceIf(en?.footer, "brand", ["About brand"], "Where to buy");
       replaceIf(content.settings, "instagramUrl", ["", undefined], "https://www.instagram.com/montis_uz/");
+    },
+  },
+  {
+    // Факты из презентации бренда (КП): 210 м, пойма Чирчика, минерализация < 90 мг/л,
+    // Telegram, адрес; плюс новые модули — каталог (вода + лимонады), FAQ, точки продаж, документы.
+    id: "2026-12-kp-facts-catalog",
+    apply: (content) => {
+      const defaults = defaultSiteContent as SiteContent;
+      for (const [path, oldValue] of Object.entries(KP_FACTS_OLD_VALUES)) {
+        if (sameJson(getPath(content, path), oldValue)) setPath(content, path, getPath(defaults, path));
+      }
+      for (const lang of ["ru", "uz", "en"] as const) {
+        const composition = content.translations[lang]?.composition;
+        if (composition && !composition.list) composition.list = structuredClone(defaults.translations[lang].composition.list);
+      }
+      replaceIf(content.settings, "telegramUrl", ["", undefined], defaults.settings.telegramUrl);
+      if (!Array.isArray(content.catalog) || !content.catalog.length) content.catalog = structuredClone(defaults.catalog);
+      if (!Array.isArray(content.faq) || !content.faq.length) content.faq = structuredClone(defaults.faq);
+      if (!Array.isArray(content.stores) || !content.stores.length) content.stores = structuredClone(defaults.stores);
+      if (!Array.isArray(content.documents) || !content.documents.length) content.documents = structuredClone(defaults.documents);
     },
   },
 ];

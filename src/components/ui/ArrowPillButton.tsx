@@ -1,6 +1,7 @@
 import type { CSSProperties, MouseEvent } from "react";
 import { ArrowGlyph } from "./ArrowGlyph";
 import { scrollToSection } from "../../lib/scrollToSection";
+import { AppLink } from "../../lib/navigation";
 
 type ArrowPillVariant = "filled" | "outline" | "light";
 
@@ -57,8 +58,8 @@ export const ArrowPillButton = ({
   };
 
   return (
-    <a
-      href={scrollToId ? "#" : href}
+    <AppLink
+      href={scrollToId ? "#" : (href ?? "#")}
       onClick={handleClick}
       target={target}
       rel={rel}
@@ -75,6 +76,6 @@ export const ArrowPillButton = ({
       <span
         className={`absolute inset-0 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${styles.hover}`}
       />
-    </a>
+    </AppLink>
   );
 };

@@ -19,19 +19,19 @@ export const PRIVACY_PATHS: Record<Language, string> = {
 /** Тексты по умолчанию; в админке (раздел SEO) их можно переопределить. */
 export const DEFAULT_SEO: Record<Language, SeoMeta> = {
   ru: {
-    title: "MONTIS — натуральная артезианская вода с глубины 430 м | Ташкент",
+    title: "MONTIS — артезианская вода с глубины 210 м | Ташкент",
     description:
-      "Артезианская питьевая вода MONTIS из защищённого источника с глубины 430 метров. Слабоминерализованная (до 0,2 г/л), газированная и негазированная, 0,5 / 1 / 1,5 л. Где купить в Ташкенте.",
+      "Столовая природная вода MONTIS из артезианской скважины глубиной более 210 м в пойме реки Чирчик. 4 ступени очистки, минерализация менее 90 мг/л, без газа и с газом, 0,5 / 1 / 1,5 л.",
   },
   uz: {
-    title: "MONTIS — 430 m chuqurlikdan tabiiy artezian suvi | Toshkent",
+    title: "MONTIS — 210 m chuqurlikdan artezian suvi | Toshkent",
     description:
-      "MONTIS artezian ichimlik suvi 430 metr chuqurlikdagi himoyalangan manbadan. Kam minerallashgan (0,2 g/l gacha), gazli va gazsiz, 0,5 / 1 / 1,5 l. Toshkentda qayerdan sotib olish mumkin.",
+      "Chirchiq daryosi qayiridagi 210 metrdan chuqur artezian quduqdan olingan MONTIS tabiiy osh suvi. 4 bosqichli tozalash, minerallashuv 90 mg/l dan kam, gazsiz va gazli, 0,5 / 1 / 1,5 l.",
   },
   en: {
-    title: "MONTIS — Natural Artesian Water from 430 m Deep | Uzbekistan",
+    title: "MONTIS — Artesian Water from 210 m Deep | Uzbekistan",
     description:
-      "MONTIS artesian drinking water from a protected spring 430 meters underground. Low mineralization (up to 0.2 g/L), still and sparkling, 0.5 / 1 / 1.5 L. Where to buy in Tashkent.",
+      "MONTIS natural table water from an artesian well over 210 m deep in the Chirchik River floodplain. 4-stage purification, mineralization under 90 mg/L, still and sparkling, 0.5 / 1 / 1.5 L.",
   },
 };
 

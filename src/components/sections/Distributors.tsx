@@ -1,7 +1,9 @@
 import { Eyebrow } from "../ui/Eyebrow";
 import { ArrowPillButton } from "../ui/ArrowPillButton";
 import { SectionIntro } from "../ui/SectionIntro";
-import type { SiteContent, TranslationBundle } from "../../content/types";
+import { UI } from "../../content/ui";
+import { pagePath } from "../../lib/routes";
+import type { Language, SiteContent, TranslationBundle } from "../../content/types";
 
 const DistributorCell = ({ name }: { name: string }) => (
   <div className="h-24 md:h-32 flex items-center justify-center px-6 border-b border-montis-ink/10">
@@ -14,9 +16,10 @@ const DistributorCell = ({ name }: { name: string }) => (
 type DistributorsProps = {
   t: TranslationBundle;
   settings: SiteContent["settings"];
+  lang?: Language;
 };
 
-export const Distributors = ({ t, settings }: DistributorsProps) => (
+export const Distributors = ({ t, settings, lang = "ru" }: DistributorsProps) => (
   <section id="distributors" className="relative py-[clamp(5rem,12vh,9rem)] bg-montis-cream overflow-hidden">
     <div className="site-container mb-14 md:mb-16">
       <SectionIntro
@@ -77,6 +80,11 @@ export const Distributors = ({ t, settings }: DistributorsProps) => (
     </div>
 
     <div className="site-container mt-12 md:mt-14 flex flex-wrap gap-3 sm:gap-4">
+      <ArrowPillButton
+        href={pagePath(lang, "where")}
+        label={UI[lang].nav.where}
+        className="pl-5 sm:pl-6 pr-4 sm:pr-5 py-3 sm:py-4"
+      />
       <ArrowPillButton
         href={settings.mapExternalUrl}
         label={t.distributors.offline}

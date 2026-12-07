@@ -30,6 +30,7 @@ const ALLOWED_UPLOADS: Record<string, RegExp> = {
   ".gif": /^image\/gif$/,
   ".mp4": /^video\/mp4$/,
   ".webm": /^video\/webm$/,
+  ".pdf": /^application\/pdf$/,
 };
 
 const upload = multer({
@@ -168,7 +169,7 @@ export const createApiRouter = () => {
     },
     (req, res) => {
       if (!req.file) {
-        res.status(400).json({ error: "Файл не выбран или формат не поддерживается (PNG, JPG, WebP, AVIF, GIF, MP4, WebM)" });
+        res.status(400).json({ error: "Файл не выбран или формат не поддерживается (PNG, JPG, WebP, AVIF, GIF, MP4, WebM, PDF)" });
         return;
       }
       res.json({ url: `/media/uploads/${req.file.filename}` });

@@ -1,5 +1,15 @@
-import type { Language, SiteContent, SiteMedia, SiteSettings } from "../src/content/types.js";
-import { defaultSiteMedia } from "../src/content/defaults.js";
+import type {
+  CatalogItem,
+  CatalogLine,
+  FaqItem,
+  Language,
+  QualityDocument,
+  SiteContent,
+  SiteMedia,
+  SiteSettings,
+  Store,
+} from "../src/content/types.js";
+import { defaultSiteContent, defaultSiteMedia } from "../src/content/defaults.js";
 
 const LANGUAGES: Language[] = ["ru", "uz", "en"];
 
@@ -78,6 +88,102 @@ const parseSettings = (value: Record<string, unknown>): SiteSettings => {
   };
 };
 
+/* ---------- Каталог, FAQ, точки продаж, документы ---------- */
+
+const str = (value: unknown, max = 4000): string => (typeof value === "string" ? value.slice(0, max) : "");
+const color = (value: unknown, fallback: string): string =>
+  typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value.trim()) ? value.trim() : fallback;
+const media = (value: unknown): string => (isSafeMediaUrl(value) ? value : "");
+const slugify = (value: unknown, fallback: string): string => {
+  const slug = str(value, 80).toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
+  return slug || fallback;
+};
+
+const localized = <T extends Record<string, string>>(value: unknown, keys: (keyof T)[]): Record<Language, T> => {
+  const source = isRecord(value) ? value : {};
+  return Object.fromEntries(
+    LANGUAGES.map((lang) => {
+      const entry = isRecord(source[lang]) ? (source[lang] as Record<string, unknown>) : {};
+      return [lang, Object.fromEntries(keys.map((key) => [key, str(entry[key as string])])) as T];
+    }),
+  ) as Record<Language, T>;
+};
+
+const parseItem = (value: unknown, index: number): CatalogItem => {
+  const item = isRecord(value) ? value : {};
+  const variants = Array.isArray(item.variants) ? item.variants.filter(isRecord) : [];
+  const badge = ["new", "soon", "limited"].includes(item.badge as string) ? (item.badge as CatalogItem["badge"]) : "";
+  return {
+    id: slugify(item.id, `item-${index + 1}`),
+    accent: color(item.accent, "#2a9fc4"),
+    carbonated: Boolean(item.carbonated),
+    badge,
+    sugar: str(item.sugar, 40),
+    variants: variants.slice(0, 12).map((variant) => ({
+      volume: str(variant.volume, 40),
+      image: media(variant.image),
+      ...(Number.isFinite(Number(variant.packCount)) && Number(variant.packCount) > 0
+        ? { packCount: Math.round(Number(variant.packCount)) }
+        : {}),
+    })),
+    text: localized<{ name: string; description: string; ingredients: string }>(item.text, ["name", "description", "ingredients"]),
+  };
+};
+
+const parseCatalog = (value: unknown): CatalogLine[] => {
+  if (!Array.isArray(value)) return defaultSiteContent.catalog;
+  const seen = new Set<string>();
+  return value.filter(isRecord).slice(0, 40).map((line, index) => {
+    let slug = slugify(line.slug, `line-${index + 1}`);
+    while (seen.has(slug)) slug = `${slug}-${index + 1}`;
+    seen.add(slug);
+    return {
+      slug,
+      category: line.category === "drinks" ? "drinks" : "water",
+      published: Boolean(line.published),
+      accent: color(line.accent, "#1A2B56"),
+      surface: color(line.surface, "#f4f1ec"),
+      cover: media(line.cover),
+      packaging: line.packaging === "can" || line.packaging === "glass" ? line.packaging : "pet",
+      text: localized<{ name: string; tagline: string; description: string }>(line.text, ["name", "tagline", "description"]),
+      items: (Array.isArray(line.items) ? line.items : []).slice(0, 40).map(parseItem),
+    };
+  });
+};
+
+const parseFaq = (value: unknown): FaqItem[] =>
+  Array.isArray(value)
+    ? value.filter(isRecord).slice(0, 100).map((item, index) => ({
+        id: slugify(item.id, `q-${index + 1}`),
+        text: localized<{ q: string; a: string }>(item.text, ["q", "a"]),
+      }))
+    : defaultSiteContent.faq;
+
+const parseStores = (value: unknown): Store[] =>
+  Array.isArray(value)
+    ? value.filter(isRecord).slice(0, 300).map((store, index) => {
+        const url = str(store.url, 500).trim();
+        if (url && !/^https:\/\//i.test(url)) throw new Error(`Ссылка точки продаж «${str(store.name, 60)}» должна начинаться с https://`);
+        return {
+          id: slugify(store.id, `store-${index + 1}`),
+          name: str(store.name, 120),
+          type: store.type === "online" || store.type === "horeca" ? store.type : "retail",
+          url,
+          address: str(store.address, 300),
+        };
+      })
+    : defaultSiteContent.stores;
+
+const parseDocuments = (value: unknown): QualityDocument[] =>
+  Array.isArray(value)
+    ? value.filter(isRecord).slice(0, 50).map((doc, index) => ({
+        id: slugify(doc.id, `doc-${index + 1}`),
+        image: media(doc.image),
+        file: media(doc.file),
+        text: localized<{ title: string; note: string }>(doc.text, ["title", "note"]),
+      }))
+    : defaultSiteContent.documents;
+
 /** Validate and narrow an untrusted payload to SiteContent. */
 export const parseSiteContent = (value: unknown): SiteContent => {
   if (!isRecord(value)) {
@@ -116,5 +222,9 @@ export const parseSiteContent = (value: unknown): SiteContent => {
     },
     media: mergeMedia(value.media),
     settings: parseSettings(value.settings),
+    catalog: parseCatalog(value.catalog),
+    faq: parseFaq(value.faq),
+    stores: parseStores(value.stores),
+    documents: parseDocuments(value.documents),
   };
 };

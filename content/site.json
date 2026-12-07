@@ -12,11 +12,11 @@
     ],
     "yandexMetrikaId": "",
     "ga4Id": "",
-    "address": "Ташкент, Узбекистан",
+    "address": "Ташкентская обл., Юкоричирчикский р-н, Бордонкуль, Мирабад, 27",
     "mapEmbedUrl": "https://umap.openstreetmap.de/ru/map/map_124569?scaleControl=false&miniMap=false&scrollWheelZoom=false&zoomControl=true&editMode=disabled&moreControl=true&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=true&onLoadPanel=none&captionBar=false",
     "mapExternalUrl": "https://umap.openstreetmap.de/ru/map/map_124569",
     "instagramUrl": "https://www.instagram.com/montis_uz/",
-    "telegramUrl": "",
+    "telegramUrl": "https://t.me/montis_uz",
     "distributorMarquee": [
       [
         "Korzinka",
@@ -86,48 +86,48 @@
       "source": {
         "eyebrow": "✦ Уникальность",
         "title": "Сила, добытая\nс глубины",
-        "text": "Мы берём воду там, где ничто не влияет на её состав — из защищённого артезианского горизонта под толщей горных пород.",
+        "text": "Источник находится на глубине более 210 метров под землёй, в экологически чистом регионе поймы реки Чирчик. Артезианская скважина расположена прямо на территории завода.",
         "introLine": "Вода добывается из подземного источника",
         "scrollHint": "листайте вниз",
         "depthLabel": "Точка забора воды\nнаходится на глубине",
         "depthUnit": "метров",
-        "depthMax": 430,
+        "depthMax": 210,
         "depthScale": [
           0,
-          85,
+          50,
+          90,
+          130,
           170,
-          250,
-          340,
-          400,
-          430
+          195,
+          210
         ],
         "advantages": [
           {
             "title": "Артезианский источник",
-            "text": "Вода добывается с глубины 430 м из защищённого горизонта."
+            "text": "Глубина скважины — более 210 м, пойма реки Чирчик."
           },
           {
-            "title": "Ультралёгкая минерализация",
-            "text": "До 0,2 г/л — идеальна для ежедневного употребления."
+            "title": "Низкая минерализация",
+            "text": "Менее 90 мг/л и низкая жёсткость — для ежедневного употребления."
           },
           {
-            "title": "Природный баланс",
-            "text": "Оптимальное содержание микроэлементов без искусственных добавок."
+            "title": "Собственная лаборатория",
+            "text": "ОТК контролирует качество и микробиологию на всех этапах."
           },
           {
             "title": "4 ступени очистки",
-            "text": "Современные технологии сохраняют природные свойства воды."
+            "text": "Фильтрация, УФ-обработка, озонирование и осмос."
           }
         ]
       },
       "composition": {
         "eyebrow": "Минеральный состав",
         "title": "Природный баланс элементов",
-        "text": "MONTIS обладает лёгкой минерализацией и оптимальным содержанием макроэлементов для ежедневного употребления.",
-        "mineralization": "Слабоминерализованная вода",
+        "text": "Столовая питьевая вода с низкой жёсткостью и минимальным количеством примесей — благодаря многоступенчатой очистке и осмосу. Подходит для ежедневного употребления.",
+        "mineralization": "Низкая минерализация",
         "mineralizationDesc": "Идеально подходит для приготовления пищи и чая, не меняя вкус продуктов.",
-        "mineralizationValue": "до 0,2",
-        "mineralizationUnit": "г/л",
+        "mineralizationValue": "< 90",
+        "mineralizationUnit": "мг/л",
         "tableTitle": "Общая минерализация",
         "bottleImage": "/media/1.5l.png",
         "items": {
@@ -161,7 +161,29 @@
             "value": "5—20 мг/л",
             "desc": "Сульфаты — способствуют очищению организма"
           }
-        }
+        },
+        "list": [
+          {
+            "label": "Минерализация",
+            "value": "< 90 мг/л",
+            "desc": "Общая минерализация"
+          },
+          {
+            "label": "Жёсткость",
+            "value": "0,1 мг-экв/л",
+            "desc": "Общая жёсткость"
+          },
+          {
+            "label": "Ca",
+            "value": "20–25 мг/л",
+            "desc": "Кальций"
+          },
+          {
+            "label": "Cl",
+            "value": "20–30 мг/л",
+            "desc": "Хлориды"
+          }
+        ]
       },
       "purification": {
         "eyebrow": "✦ Технологии",
@@ -254,48 +276,48 @@
       "source": {
         "eyebrow": "✦ Noyoblik",
         "title": "Chuqurlikdan\nolingan kuch",
-        "text": "Biz suvni uning tarkibiga hech narsa ta'sir qilmaydigan joyda — himoyalangan artezian gorizontidan olamiz.",
+        "text": "Manba yer ostida 210 metrdan ortiq chuqurlikda, Chirchiq daryosi qayirining ekologik toza hududida joylashgan. Artezian quduq to‘g‘ridan-to‘g‘ri zavod hududida.",
         "introLine": "Suv yer osti manbasidan olinadi",
         "scrollHint": "pastga aylantiring",
         "depthLabel": "Suv olish nuqtasi\nchuqurlikda joylashgan",
         "depthUnit": "metr",
-        "depthMax": 430,
+        "depthMax": 210,
         "depthScale": [
           0,
-          85,
+          50,
+          90,
+          130,
           170,
-          250,
-          340,
-          400,
-          430
+          195,
+          210
         ],
         "advantages": [
           {
             "title": "Artezian manba",
-            "text": "Suv 430 m chuqurlikdan himoyalangan gorizontdan olinadi."
+            "text": "Quduq chuqurligi — 210 m dan ortiq, Chirchiq daryosi qayiri."
           },
           {
-            "title": "Ultra-yengil minerallashuv",
-            "text": "0,2 g/l gacha — kundalik iste'mol uchun ideal."
+            "title": "Past minerallashuv",
+            "text": "90 mg/l dan kam va past qattiqlik — kundalik iste’mol uchun."
           },
           {
-            "title": "Tabiiy muvozanat",
-            "text": "Mikroelementlarning optimal tarkibi."
+            "title": "O‘z laboratoriyamiz",
+            "text": "Sifat va mikrobiologiya har bosqichda nazorat qilinadi."
           },
           {
             "title": "4 bosqichli tozalash",
-            "text": "Zamonaviy texnologiyalar tabiiy xossalarni saqlaydi."
+            "text": "Filtrlash, UB-ishlov, ozonlash va osmos."
           }
         ]
       },
       "composition": {
         "eyebrow": "Mineral tarkib",
         "title": "Elementlarning tabiiy muvozanati",
-        "text": "MONTIS yengil minerallashuv va kundalik iste'mol uchun makroelementlarning optimal tarkibiga ega.",
-        "mineralization": "Kam mineralizatsiyalangan suv",
+        "text": "Past qattiqlikka ega va aralashmalari juda kam bo‘lgan osh ichimlik suvi — ko‘p bosqichli tozalash va osmos tufayli. Kundalik iste’mol uchun mos.",
+        "mineralization": "Past minerallashuv",
         "mineralizationDesc": "Ovqat va choy tayyorlash uchun ideal — mahsulotlarning ta'mini o'zgartirmaydi.",
-        "mineralizationValue": "0,2 gacha",
-        "mineralizationUnit": "g/l",
+        "mineralizationValue": "< 90",
+        "mineralizationUnit": "mg/l",
         "tableTitle": "Umumiy minerallashuv",
         "bottleImage": "/media/1.5l.png",
         "items": {
@@ -329,7 +351,29 @@
             "value": "5—20 mg/l",
             "desc": "Sulfatlar — organizmni tozalashga yordam beradi"
           }
-        }
+        },
+        "list": [
+          {
+            "label": "Minerallashuv",
+            "value": "< 90 mg/l",
+            "desc": "Umumiy minerallashuv"
+          },
+          {
+            "label": "Qattiqlik",
+            "value": "0,1 mg-ekv/l",
+            "desc": "Umumiy qattiqlik"
+          },
+          {
+            "label": "Ca",
+            "value": "20–25 mg/l",
+            "desc": "Kalsiy"
+          },
+          {
+            "label": "Cl",
+            "value": "20–30 mg/l",
+            "desc": "Xloridlar"
+          }
+        ]
       },
       "purification": {
         "eyebrow": "✦ Texnologiyalar",
@@ -422,48 +466,48 @@
       "source": {
         "eyebrow": "✦ Uniqueness",
         "title": "Strength\nfrom the depths",
-        "text": "We draw water where nothing can touch its composition — from a protected artesian horizon deep beneath the mountain rock.",
+        "text": "The source lies more than 210 metres underground, in the ecologically clean floodplain of the Chirchik River. The artesian well is located right on the plant’s grounds.",
         "introLine": "Water is drawn from an underground source",
         "scrollHint": "scroll down",
         "depthLabel": "The intake point\nsits at a depth of",
         "depthUnit": "meters",
-        "depthMax": 430,
+        "depthMax": 210,
         "depthScale": [
           0,
-          85,
+          50,
+          90,
+          130,
           170,
-          250,
-          340,
-          400,
-          430
+          195,
+          210
         ],
         "advantages": [
           {
             "title": "Artesian source",
-            "text": "Water is drawn from 430 m deep in a protected horizon."
+            "text": "The well is over 210 m deep, in the Chirchik River floodplain."
           },
           {
-            "title": "Ultra-light mineralization",
-            "text": "Up to 0.2 g/L — ideal for daily drinking."
+            "title": "Low mineralization",
+            "text": "Under 90 mg/L and low hardness — for everyday drinking."
           },
           {
-            "title": "Natural balance",
-            "text": "Optimal trace elements with no artificial additives."
+            "title": "In-house laboratory",
+            "text": "Quality and microbiology are checked at every stage."
           },
           {
             "title": "4-stage purification",
-            "text": "Modern technology preserves the water's natural properties."
+            "text": "Filtration, UV treatment, ozonation and osmosis."
           }
         ]
       },
       "composition": {
         "eyebrow": "Mineral composition",
         "title": "Natural balance of elements",
-        "text": "MONTIS has light mineralization and an optimal amount of macroelements for everyday drinking.",
-        "mineralization": "Low-mineralized water",
+        "text": "Table drinking water with low hardness and minimal impurities, thanks to multi-stage purification and osmosis. Suitable for everyday drinking.",
+        "mineralization": "Low mineralization",
         "mineralizationDesc": "Perfect for cooking and tea without altering the taste of food.",
-        "mineralizationValue": "up to 0.2",
-        "mineralizationUnit": "g/l",
+        "mineralizationValue": "< 90",
+        "mineralizationUnit": "mg/L",
         "tableTitle": "Total mineralization",
         "bottleImage": "/media/1.5l.png",
         "items": {
@@ -497,7 +541,29 @@
             "value": "5—20 mg/l",
             "desc": "Sulfates — help cleanse the body"
           }
-        }
+        },
+        "list": [
+          {
+            "label": "Mineralization",
+            "value": "< 90 mg/L",
+            "desc": "Total mineralization"
+          },
+          {
+            "label": "Hardness",
+            "value": "0.1 mEq/L",
+            "desc": "Total hardness"
+          },
+          {
+            "label": "Ca",
+            "value": "20–25 mg/L",
+            "desc": "Calcium"
+          },
+          {
+            "label": "Cl",
+            "value": "20–30 mg/L",
+            "desc": "Chlorides"
+          }
+        ]
       },
       "purification": {
         "eyebrow": "✦ Technologies",
@@ -574,5 +640,582 @@
         "terms": "Terms of use"
       }
     }
-  }
+  },
+  "catalog": [
+    {
+      "slug": "water",
+      "category": "water",
+      "published": true,
+      "accent": "#1A2B56",
+      "surface": "#e8f1f7",
+      "cover": "/media/1.5l.png",
+      "packaging": "pet",
+      "text": {
+        "ru": {
+          "name": "Питьевая вода MONTIS",
+          "tagline": "Столовая природная вода",
+          "description": "MONTIS — столовая природная вода из артезианского источника глубиной более 210 м. Проходит 4 ступени очистки и контроль собственной лаборатории. Выпускается без газа и с газом."
+        },
+        "uz": {
+          "name": "MONTIS ichimlik suvi",
+          "tagline": "Tabiiy osh suvi",
+          "description": "MONTIS — 210 m dan ortiq chuqurlikdagi artezian manbadan olingan tabiiy osh suvi. 4 bosqichli tozalash va o‘z laboratoriyamiz nazoratidan o‘tadi. Gazsiz va gazli turlarda."
+        },
+        "en": {
+          "name": "MONTIS drinking water",
+          "tagline": "Natural table water",
+          "description": "MONTIS is natural table water from an artesian source over 210 m deep. It goes through 4 purification stages and in-house laboratory control. Available still and sparkling."
+        }
+      },
+      "items": [
+        {
+          "id": "still",
+          "accent": "#2a9fc4",
+          "carbonated": false,
+          "badge": "",
+          "sugar": "",
+          "variants": [
+            {
+              "volume": "0,5 л",
+              "image": "/media/0,5.png",
+              "packCount": 12
+            },
+            {
+              "volume": "1 л",
+              "image": "/media/1l.png",
+              "packCount": 8
+            },
+            {
+              "volume": "1,5 л",
+              "image": "/media/1.5l.png",
+              "packCount": 6
+            }
+          ],
+          "text": {
+            "ru": {
+              "name": "Негазированная",
+              "description": "Мягкий чистый вкус на каждый день — дома, в офисе и в дороге.",
+              "ingredients": "Вода питьевая столовая природная, негазированная."
+            },
+            "uz": {
+              "name": "Gazsiz",
+              "description": "Har kun uchun yumshoq va toza ta’m — uyda, ofisda va yo‘lda.",
+              "ingredients": "Tabiiy osh ichimlik suvi, gazsiz."
+            },
+            "en": {
+              "name": "Still",
+              "description": "A soft, clean taste for every day — at home, in the office and on the go.",
+              "ingredients": "Natural table drinking water, still."
+            }
+          }
+        },
+        {
+          "id": "sparkling",
+          "accent": "#1A2B56",
+          "carbonated": true,
+          "badge": "",
+          "sugar": "",
+          "variants": [
+            {
+              "volume": "0,5 л",
+              "image": "/media/gaz-0.5.png",
+              "packCount": 12
+            },
+            {
+              "volume": "1 л",
+              "image": "/media/gaz-1l.png",
+              "packCount": 8
+            },
+            {
+              "volume": "1,5 л",
+              "image": "/media/gaz-1.5l.png",
+              "packCount": 6
+            }
+          ],
+          "text": {
+            "ru": {
+              "name": "Газированная",
+              "description": "Бодрящие пузырьки и та же чистая артезианская основа.",
+              "ingredients": "Вода питьевая столовая природная, газированная."
+            },
+            "uz": {
+              "name": "Gazli",
+              "description": "Tetiklashtiruvchi pufakchalar va o‘sha toza artezian asos.",
+              "ingredients": "Tabiiy osh ichimlik suvi, gazlangan."
+            },
+            "en": {
+              "name": "Sparkling",
+              "description": "Refreshing bubbles on the same clean artesian base.",
+              "ingredients": "Natural table drinking water, sparkling."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "lemonades",
+      "category": "drinks",
+      "published": false,
+      "accent": "#730b12",
+      "surface": "#fbefc9",
+      "cover": "/media/products/montis-lemonade-lemon.webp",
+      "packaging": "can",
+      "text": {
+        "ru": {
+          "name": "MONTIS Lemonades",
+          "tagline": "Газированные лимонады с соком фруктов",
+          "description": "MONTIS Lemonades — современная линейка лимонадов с яркими фруктовыми вкусами, вдохновлёнными сочетаниями натуральных фруктов и ягод. Напитки готовятся на основе натурального компаунда и сока фруктов, без искусственных подсластителей."
+        },
+        "uz": {
+          "name": "MONTIS Lemonades",
+          "tagline": "Meva sharbatli gazlangan limonadlar",
+          "description": "MONTIS Lemonades — tabiiy meva va rezavorlar uyg‘unligidan ilhomlangan yorqin ta’mli zamonaviy limonadlar. Ichimliklar tabiiy kompaund va meva sharbati asosida, sun’iy shirinlashtiruvchilarsiz tayyorlanadi."
+        },
+        "en": {
+          "name": "MONTIS Lemonades",
+          "tagline": "Sparkling lemonades with fruit juice",
+          "description": "MONTIS Lemonades is a modern line of lemonades with bright fruit flavours inspired by natural fruit and berry pairings. Made with a natural compound and fruit juice, with no artificial sweeteners."
+        }
+      },
+      "items": [
+        {
+          "id": "lemon",
+          "accent": "#e4c93c",
+          "carbonated": true,
+          "badge": "soon",
+          "sugar": "4 г",
+          "variants": [
+            {
+              "volume": "",
+              "image": "/media/products/montis-lemonade-lemon.webp"
+            }
+          ],
+          "text": {
+            "ru": {
+              "name": "Lemon",
+              "description": "Освежающее сочетание лимона и лайма.",
+              "ingredients": "Газированный лимонад с соком лимона и лайма."
+            },
+            "uz": {
+              "name": "Lemon",
+              "description": "Limon va laymning tetiklashtiruvchi uyg‘unligi.",
+              "ingredients": "Limon va laym sharbatli gazlangan tabiiy limonad."
+            },
+            "en": {
+              "name": "Lemon",
+              "description": "A refreshing blend of lemon and lime.",
+              "ingredients": "Sparkling lemonade with lemon and lime juice."
+            }
+          }
+        },
+        {
+          "id": "strawberry-tangerine",
+          "accent": "#ef8f2f",
+          "carbonated": true,
+          "badge": "soon",
+          "sugar": "4 г",
+          "variants": [
+            {
+              "volume": "",
+              "image": "/media/products/montis-lemonade-strawberry.webp"
+            }
+          ],
+          "text": {
+            "ru": {
+              "name": "Strawberry & tangerine",
+              "description": "Яркий лимонад с соком клубники и мандарина.",
+              "ingredients": "Газированный лимонад с соком клубники и мандарина."
+            },
+            "uz": {
+              "name": "Strawberry & tangerine",
+              "description": "Qulupnay va mandarin sharbatli yorqin limonad.",
+              "ingredients": "Qulupnay va mandarin sharbatli gazlangan tabiiy limonad."
+            },
+            "en": {
+              "name": "Strawberry & tangerine",
+              "description": "A bright lemonade with strawberry and tangerine juice.",
+              "ingredients": "Sparkling lemonade with strawberry and tangerine juice."
+            }
+          }
+        },
+        {
+          "id": "anor",
+          "accent": "#7a1e2b",
+          "carbonated": true,
+          "badge": "soon",
+          "sugar": "4 г",
+          "variants": [
+            {
+              "volume": "",
+              "image": "/media/products/montis-lemonade-anor.webp"
+            }
+          ],
+          "text": {
+            "ru": {
+              "name": "Anor",
+              "description": "Классический гранатовый напиток.",
+              "ingredients": "Газированный лимонад с соком граната."
+            },
+            "uz": {
+              "name": "Anor",
+              "description": "Klassik anor ichimligi.",
+              "ingredients": "Anor sharbatli gazlangan tabiiy limonad."
+            },
+            "en": {
+              "name": "Anor",
+              "description": "A classic pomegranate drink.",
+              "ingredients": "Sparkling lemonade with pomegranate juice."
+            }
+          }
+        },
+        {
+          "id": "lychee",
+          "accent": "#e59a9a",
+          "carbonated": true,
+          "badge": "soon",
+          "sugar": "4 г",
+          "variants": [
+            {
+              "volume": "",
+              "image": "/media/products/montis-lemonade-lychee.webp"
+            }
+          ],
+          "text": {
+            "ru": {
+              "name": "Lychee",
+              "description": "Лимонад с соком экзотического фрукта личи.",
+              "ingredients": "Газированный лимонад с соком личи."
+            },
+            "uz": {
+              "name": "Lychee",
+              "description": "Ekzotik lichi mevasi sharbatli limonad.",
+              "ingredients": "Lichi sharbatli gazlangan tabiiy limonad."
+            },
+            "en": {
+              "name": "Lychee",
+              "description": "A lemonade with juice of the exotic lychee fruit.",
+              "ingredients": "Sparkling lemonade with lychee juice."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "id": "source",
+      "text": {
+        "ru": {
+          "q": "Откуда берётся вода MONTIS?",
+          "a": "Из артезианской скважины глубиной более 210 метров в экологически чистой пойме реки Чирчик. Скважина расположена прямо на территории завода."
+        },
+        "uz": {
+          "q": "MONTIS suvi qayerdan olinadi?",
+          "a": "Chirchiq daryosi qayirining ekologik toza hududidagi 210 metrdan chuqur artezian quduqdan. Quduq zavod hududida joylashgan."
+        },
+        "en": {
+          "q": "Where does MONTIS water come from?",
+          "a": "From an artesian well more than 210 metres deep in the ecologically clean Chirchik River floodplain. The well is located on the plant’s grounds."
+        }
+      }
+    },
+    {
+      "id": "purification",
+      "text": {
+        "ru": {
+          "q": "Как очищается вода?",
+          "a": "Вода проходит 4 ступени: фильтрацию, УФ-обработку, озонирование и осмос. Качество и микробиологию на всех этапах контролирует собственная лаборатория (ОТК)."
+        },
+        "uz": {
+          "q": "Suv qanday tozalanadi?",
+          "a": "Suv 4 bosqichdan o‘tadi: filtrlash, UB-ishlov, ozonlash va osmos. Sifat va mikrobiologiyani o‘z laboratoriyamiz nazorat qiladi."
+        },
+        "en": {
+          "q": "How is the water purified?",
+          "a": "It goes through 4 stages: filtration, UV treatment, ozonation and osmosis. Our in-house laboratory checks quality and microbiology at every stage."
+        }
+      }
+    },
+    {
+      "id": "mineralization",
+      "text": {
+        "ru": {
+          "q": "Какая минерализация у воды MONTIS?",
+          "a": "Общая минерализация — менее 90 мг/л, жёсткость — 0,1 мг-экв/л. Это столовая вода для ежедневного употребления."
+        },
+        "uz": {
+          "q": "MONTIS suvining minerallashuvi qanday?",
+          "a": "Umumiy minerallashuv — 90 mg/l dan kam, qattiqlik — 0,1 mg-ekv/l. Bu kundalik iste’mol uchun osh suvi."
+        },
+        "en": {
+          "q": "What is the mineralization of MONTIS water?",
+          "a": "Total mineralization is under 90 mg/L and hardness is 0.1 mEq/L — table water for everyday drinking."
+        }
+      }
+    },
+    {
+      "id": "formats",
+      "text": {
+        "ru": {
+          "q": "В каких форматах выпускается вода?",
+          "a": "0,5 л (блок 12 шт.), 1 л (блок 8 шт.) и 1,5 л (блок 6 шт.) — без газа и с газом, в ПЭТ-бутылках."
+        },
+        "uz": {
+          "q": "Suv qaysi formatlarda chiqariladi?",
+          "a": "0,5 l (blokda 12 dona), 1 l (8 dona) va 1,5 l (6 dona) — gazsiz va gazli, PET idishlarda."
+        },
+        "en": {
+          "q": "Which formats are available?",
+          "a": "0.5 L (pack of 12), 1 L (pack of 8) and 1.5 L (pack of 6) — still and sparkling, in PET bottles."
+        }
+      }
+    },
+    {
+      "id": "certificates",
+      "text": {
+        "ru": {
+          "q": "Есть ли сертификаты?",
+          "a": "Да: сертификат HALAL и санитарно-эпидемиологическое заключение. Продукция соответствует UzTR:861-032:2019 и O‘zDST 950:2011. Документы — на странице «Качество»."
+        },
+        "uz": {
+          "q": "Sertifikatlar bormi?",
+          "a": "Ha: HALAL sertifikati va sanitariya-epidemiologiya xulosasi. Mahsulot UzTR:861-032:2019 va O‘zDST 950:2011 talablariga javob beradi."
+        },
+        "en": {
+          "q": "Do you have certificates?",
+          "a": "Yes: a HALAL certificate and a sanitary-epidemiological conclusion. Products comply with UzTR:861-032:2019 and O‘zDST 950:2011. See the Quality page."
+        }
+      }
+    },
+    {
+      "id": "storage",
+      "text": {
+        "ru": {
+          "q": "Как хранить воду?",
+          "a": "Вдали от солнечных лучей и влаги, при температуре от +1 до +25 °C."
+        },
+        "uz": {
+          "q": "Suvni qanday saqlash kerak?",
+          "a": "Quyosh nuri va namlikdan uzoqda, +1 dan +25 °C gacha haroratda."
+        },
+        "en": {
+          "q": "How should the water be stored?",
+          "a": "Away from direct sunlight and moisture, at +1 to +25 °C."
+        }
+      }
+    },
+    {
+      "id": "partners",
+      "text": {
+        "ru": {
+          "q": "Как заказать MONTIS для магазина, офиса или ресторана?",
+          "a": "Позвоните нам или напишите в Telegram — мы работаем с магазинами, офисами, HoReCa и дистрибьюторами, возможен выпуск под собственной торговой маркой (СТМ)."
+        },
+        "uz": {
+          "q": "MONTIS ni do‘kon, ofis yoki restoran uchun qanday buyurtma qilish mumkin?",
+          "a": "Bizga qo‘ng‘iroq qiling yoki Telegram’da yozing — do‘konlar, ofislar, HoReCa va distribyutorlar bilan ishlaymiz, xususiy savdo belgisi (STM) bilan ishlab chiqarish ham mumkin."
+        },
+        "en": {
+          "q": "How can I order MONTIS for a shop, office or restaurant?",
+          "a": "Call us or message us on Telegram — we work with shops, offices, HoReCa and distributors, and can produce private-label (STM) orders."
+        }
+      }
+    }
+  ],
+  "stores": [
+    {
+      "id": "korzinka",
+      "name": "Korzinka",
+      "type": "retail",
+      "url": "",
+      "address": ""
+    },
+    {
+      "id": "makro",
+      "name": "Makro",
+      "type": "retail",
+      "url": "",
+      "address": ""
+    },
+    {
+      "id": "havas",
+      "name": "Havas",
+      "type": "retail",
+      "url": "",
+      "address": ""
+    },
+    {
+      "id": "carrefour",
+      "name": "Carrefour",
+      "type": "retail",
+      "url": "",
+      "address": ""
+    },
+    {
+      "id": "anglesey",
+      "name": "Anglesey",
+      "type": "horeca",
+      "url": "",
+      "address": ""
+    },
+    {
+      "id": "smart-deli",
+      "name": "Smart Deli",
+      "type": "retail",
+      "url": "",
+      "address": ""
+    },
+    {
+      "id": "oqtepa",
+      "name": "OqTepa",
+      "type": "horeca",
+      "url": "",
+      "address": ""
+    },
+    {
+      "id": "uzum-market",
+      "name": "Uzum Market",
+      "type": "online",
+      "url": "",
+      "address": ""
+    },
+    {
+      "id": "lebhar",
+      "name": "Lebhar",
+      "type": "horeca",
+      "url": "",
+      "address": ""
+    },
+    {
+      "id": "beeline-cafe",
+      "name": "Beeline Cafe",
+      "type": "horeca",
+      "url": "",
+      "address": ""
+    },
+    {
+      "id": "yandex-eats",
+      "name": "Yandex Eats",
+      "type": "online",
+      "url": "",
+      "address": ""
+    },
+    {
+      "id": "smartlife",
+      "name": "SmartLife",
+      "type": "retail",
+      "url": "",
+      "address": ""
+    },
+    {
+      "id": "valio",
+      "name": "Valio",
+      "type": "retail",
+      "url": "",
+      "address": ""
+    },
+    {
+      "id": "maroqand",
+      "name": "Maroqand",
+      "type": "horeca",
+      "url": "",
+      "address": ""
+    },
+    {
+      "id": "texnomart",
+      "name": "Texnomart",
+      "type": "retail",
+      "url": "",
+      "address": ""
+    },
+    {
+      "id": "osteria",
+      "name": "Osteria",
+      "type": "horeca",
+      "url": "",
+      "address": ""
+    },
+    {
+      "id": "black-bear",
+      "name": "Black Bear",
+      "type": "horeca",
+      "url": "",
+      "address": ""
+    },
+    {
+      "id": "gorod",
+      "name": "Gorod",
+      "type": "retail",
+      "url": "",
+      "address": ""
+    },
+    {
+      "id": "xiva-cafe",
+      "name": "Xiva Cafe",
+      "type": "horeca",
+      "url": "",
+      "address": ""
+    },
+    {
+      "id": "miraterra",
+      "name": "Miraterra",
+      "type": "horeca",
+      "url": "",
+      "address": ""
+    },
+    {
+      "id": "evos",
+      "name": "Evos",
+      "type": "horeca",
+      "url": "",
+      "address": ""
+    },
+    {
+      "id": "baraka",
+      "name": "Baraka",
+      "type": "retail",
+      "url": "",
+      "address": ""
+    }
+  ],
+  "documents": [
+    {
+      "id": "halal",
+      "image": "/media/docs/cert-halal.webp",
+      "file": "",
+      "text": {
+        "ru": {
+          "title": "Сертификат HALAL",
+          "note": "International Halal Certification, действует до 30.03.2029"
+        },
+        "uz": {
+          "title": "HALAL sertifikati",
+          "note": "International Halal Certification, 30.03.2029 gacha amal qiladi"
+        },
+        "en": {
+          "title": "HALAL certificate",
+          "note": "International Halal Certification, valid until 30.03.2029"
+        }
+      }
+    },
+    {
+      "id": "sanitary",
+      "image": "/media/docs/cert-sanitary.webp",
+      "file": "",
+      "text": {
+        "ru": {
+          "title": "Санитарно-эпидемиологическое заключение",
+          "note": "№ 492272, действует до 18.12.2028"
+        },
+        "uz": {
+          "title": "Sanitariya-epidemiologiya xulosasi",
+          "note": "№ 492272, 18.12.2028 gacha amal qiladi"
+        },
+        "en": {
+          "title": "Sanitary-epidemiological conclusion",
+          "note": "No. 492272, valid until 18.12.2028"
+        }
+      }
+    }
+  ]
 }

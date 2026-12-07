@@ -13,15 +13,15 @@ import { LANGUAGE_PATHS, LANGUAGES, PRIVACY_PATHS } from "../src/content/seo.js"
 const OPERATOR = {
   ru: {
     name: "Иностранное предприятие ООО «Steinbrau»",
-    address: "Республика Узбекистан, Ташкентская область, Юкоричирчикский район, Миробод, 27",
+    address: "Республика Узбекистан, Ташкентская область, Юкоричирчикский район, пос. Бордонкуль, МСГ Мирабад, 27",
   },
   uz: {
     name: "«Steinbrau» MChJ xorijiy korxonasi",
-    address: "O‘zbekiston Respublikasi, Toshkent viloyati, Yuqorichirchiq tumani, Mirobod, 27",
+    address: "O‘zbekiston Respublikasi, Toshkent viloyati, Yuqorichirchiq tumani, Bordonko‘l QFY, Mirobod MFY, 27",
   },
   en: {
     name: "Foreign Enterprise Steinbrau LLC",
-    address: "27 Mirobod, Yukorichirchik District, Tashkent Region, Republic of Uzbekistan",
+    address: "27 Mirobod, Bordonkul, Yukorichirchik District, Tashkent Region, Republic of Uzbekistan",
   },
 } as const;
 

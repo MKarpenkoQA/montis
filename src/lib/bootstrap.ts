@@ -17,7 +17,15 @@ export const getEmbeddedContent = (): SiteContent | null => {
   if (typeof window === "undefined") return null;
   const embedded = window.__MONTIS_CONTENT__;
   if (!embedded || typeof embedded !== "object" || !embedded.translations) return null;
-  return { ...embedded, media: { ...defaultSiteMedia, ...embedded.media } };
+  return {
+    ...defaultSiteContent,
+    ...embedded,
+    catalog: embedded.catalog ?? defaultSiteContent.catalog,
+    faq: embedded.faq ?? defaultSiteContent.faq,
+    stores: embedded.stores ?? defaultSiteContent.stores,
+    documents: embedded.documents ?? defaultSiteContent.documents,
+    media: { ...defaultSiteMedia, ...embedded.media },
+  };
 };
 
 export const getInitialContent = (): SiteContent => getEmbeddedContent() ?? defaultSiteContent;
