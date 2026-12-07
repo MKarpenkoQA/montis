@@ -1,5 +1,4 @@
 import { AnimatePresence, motion, type PanInfo } from "motion/react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, type KeyboardEvent } from "react";
 import { resolveMediaUrl } from "../../lib/mediaUrl";
 import type { CatalogItem, Language } from "../../content/types";
@@ -48,7 +47,7 @@ const SWIPE_VELOCITY = 400;
 
 /**
  * Карусель вкусов: банка по центру, соседние выглядывают по бокам.
- * Листается свайпом/перетаскиванием, стрелками и клавишами ← →; по кругу.
+ * Листается свайпом (на компьютере — перетаскиванием мышью), кликом по соседней банке и клавишами ← →; по кругу.
  */
 export const FlavorCarousel = ({ items, activeIndex, onChange, lang, lineName, badgeLabel, badgeColor, labels }: FlavorCarouselProps) => {
   const count = items.length;
@@ -156,22 +155,6 @@ export const FlavorCarousel = ({ items, activeIndex, onChange, lang, lineName, b
           </span>
         )}
 
-        <button
-          type="button"
-          onClick={() => go(-1)}
-          aria-label={labels.prev}
-          className="hidden md:inline-flex absolute left-0 top-1/2 -translate-y-1/2 z-10 h-12 w-12 items-center justify-center rounded-full bg-white/80 text-montis-navy shadow-md backdrop-blur hover:bg-white transition-colors"
-        >
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-        <button
-          type="button"
-          onClick={() => go(1)}
-          aria-label={labels.next}
-          className="hidden md:inline-flex absolute right-0 top-1/2 -translate-y-1/2 z-10 h-12 w-12 items-center justify-center rounded-full bg-white/80 text-montis-navy shadow-md backdrop-blur hover:bg-white transition-colors"
-        >
-          <ChevronRight className="h-5 w-5" />
-        </button>
       </div>
 
       {/* Точки-вкусы */}
@@ -200,7 +183,7 @@ export const FlavorCarousel = ({ items, activeIndex, onChange, lang, lineName, b
           );
         })}
       </div>
-      <p className="mt-2 text-center text-xs text-montis-ink/50 md:hidden">{labels.hint}</p>
+      <p className="mt-2 text-center text-xs text-montis-ink/50">{labels.hint}</p>
     </div>
   );
 };
