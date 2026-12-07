@@ -98,7 +98,11 @@ export const LineCard = ({ line, lang, index = 0, wide = false }: LineCardProps)
         </div>
 
         <span
-          className={`absolute left-6 bottom-6 ${wide ? "md:left-12 lg:left-16 md:bottom-12 lg:bottom-16" : "md:left-8 md:bottom-8"} inline-flex items-center gap-3 eyebrow-s rounded-full pl-5 pr-4 py-3 text-white`}
+          className={`${
+            isPhoto
+              ? `relative self-start m-6 ${wide ? "md:absolute md:m-0 md:left-12 lg:left-16 md:bottom-12 lg:bottom-16" : ""}`
+              : `absolute left-6 bottom-6 ${wide ? "md:left-12 lg:left-16 md:bottom-12 lg:bottom-16" : "md:left-8 md:bottom-8"}`
+          } inline-flex items-center gap-3 eyebrow-s rounded-full pl-5 pr-4 py-3 text-white`}
           style={{ backgroundColor: line.accent }}
         >
           {ui.common.more}

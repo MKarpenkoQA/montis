@@ -176,14 +176,16 @@ export const ProductPage = ({ content, lang, slug, preview }: ProductPageProps) 
                 {item.gallery.slice(0, 3).map((src, index) => (
                   <div
                     key={src}
-                    className={`relative overflow-hidden rounded-[28px] bg-montis-cream aspect-[16/10] md:aspect-auto md:min-h-[380px] ${
-                      index === 0 && item.gallery!.length > 1 ? "md:col-span-2" : ""
+                    className={`relative overflow-hidden rounded-[28px] bg-montis-cream ${
+                      item.gallery!.length > 1
+                        ? `aspect-[16/10] md:aspect-auto md:min-h-[380px] ${index === 0 ? "md:col-span-2" : ""}`
+                        : "aspect-[16/10] md:aspect-[1376/768]"
                     }`}
                   >
                     <ResponsiveImage
                       src={resolveMediaUrl(src)}
                       alt={index === 0 ? `${text.name} — ${item.text[lang].name}` : ""}
-                      sizes={index === 0 ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 100vw, 33vw"}
+                      sizes={item.gallery!.length === 1 ? "(max-width: 768px) 100vw, 1280px" : index === 0 ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 100vw, 33vw"}
                       className="absolute inset-0 h-full w-full object-cover"
                     />
                   </div>

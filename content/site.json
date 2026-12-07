@@ -1,9 +1,10 @@
 {
   "meta": {
-    "updatedAt": "2026-12-07T14:29:29.093Z",
+    "updatedAt": "2026-12-07T19:40:54.643Z",
     "migrations": [
       "2026-12-cta-footer-instagram",
-      "2026-12-kp-facts-catalog"
+      "2026-12-kp-facts-catalog",
+      "2026-12-pickles-photos"
     ]
   },
   "settings": {
@@ -694,6 +695,9 @@
               "packCount": 6
             }
           ],
+          "gallery": [
+            "/media/photos/montis-still.jpg"
+          ],
           "text": {
             "ru": {
               "name": "Негазированная",
@@ -710,11 +714,7 @@
               "description": "A soft, clean taste for every day — at home, in the office and on the go.",
               "ingredients": "Natural table drinking water, still."
             }
-          },
-          "gallery": [
-            "/media/photos/montis-still.jpg",
-            "/media/photos/montis-label-still.jpg"
-          ]
+          }
         },
         {
           "id": "sparkling",
@@ -739,6 +739,9 @@
               "packCount": 6
             }
           ],
+          "gallery": [
+            "/media/photos/montis-sparkling.jpg"
+          ],
           "text": {
             "ru": {
               "name": "Газированная",
@@ -755,11 +758,7 @@
               "description": "Refreshing bubbles on the same clean artesian base.",
               "ingredients": "Natural table drinking water, sparkling."
             }
-          },
-          "gallery": [
-            "/media/photos/montis-sparkling.jpg",
-            "/media/photos/montis-label-sparkling.jpg"
-          ]
+          }
         }
       ]
     },
