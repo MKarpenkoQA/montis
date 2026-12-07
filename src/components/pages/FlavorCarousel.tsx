@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, type PanInfo } from "motion/react";
-import { useCallback, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { Pointer } from "lucide-react";
 import { resolveMediaUrl } from "../../lib/mediaUrl";
 import type { CatalogItem, Language } from "../../content/types";
 
@@ -37,6 +38,24 @@ type FlavorCarouselProps = {
 };
 
 const SWIPE_DISTANCE = 60;
+/** Подсказку «листайте» показываем один раз — потом запоминаем в браузере. */
+const HINT_KEY = "montis:flavor-swipe-hint";
+
+const hintAlreadySeen = () => {
+  try {
+    return window.localStorage.getItem(HINT_KEY) === "1";
+  } catch {
+    return true; // хранилище недоступно — лучше не показывать, чем показывать каждый раз
+  }
+};
+
+const rememberHint = () => {
+  try {
+    window.localStorage.setItem(HINT_KEY, "1");
+  } catch {
+    /* ignore */
+  }
+};
 
 /** Размер фонового названия: короткие слова крупнее, длинные мельче — чтобы влезали целиком. */
 const watermarkSize = (word: string) => {
@@ -51,7 +70,32 @@ const SWIPE_VELOCITY = 400;
  */
 export const FlavorCarousel = ({ items, activeIndex, onChange, lang, lineName, badgeLabel, badgeColor, labels }: FlavorCarouselProps) => {
   const count = items.length;
-  const go = useCallback((step: number) => onChange((activeIndex + step + count) % count), [activeIndex, count, onChange]);
+  const [hint, setHint] = useState(false);
+  const hintTimers = useRef<number[]>([]);
+
+  const dismissHint = useCallback(() => {
+    hintTimers.current.forEach((timer) => window.clearTimeout(timer));
+    hintTimers.current = [];
+    setHint(false);
+    rememberHint();
+  }, []);
+
+  // Первое посещение: через секунду банки «качаются», поверх проезжает палец с подсказкой.
+  useEffect(() => {
+    if (count < 2 || hintAlreadySeen()) return;
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    hintTimers.current.push(window.setTimeout(() => setHint(true), 1000));
+    hintTimers.current.push(window.setTimeout(dismissHint, reduceMotion ? 4000 : 5200));
+    return () => hintTimers.current.forEach((timer) => window.clearTimeout(timer));
+  }, [count, dismissHint]);
+
+  const go = useCallback(
+    (step: number) => {
+      if (hint) dismissHint();
+      onChange((activeIndex + step + count) % count);
+    },
+    [activeIndex, count, onChange, hint, dismissHint],
+  );
 
   const handleDragEnd = (_: unknown, info: PanInfo) => {
     if (info.offset.x < -SWIPE_DISTANCE || info.velocity.x < -SWIPE_VELOCITY) go(1);
@@ -107,7 +151,10 @@ export const FlavorCarousel = ({ items, activeIndex, onChange, lang, lineName, b
           drag="x"
           dragConstraints={{ left: 0, right: 0 }}
           dragElastic={0.22}
+          onDragStart={() => hint && dismissHint()}
           onDragEnd={handleDragEnd}
+          animate={hint ? { x: [0, -44, 0, -44, 0] } : { x: 0 }}
+          transition={hint ? { duration: 2.6, times: [0, 0.22, 0.5, 0.72, 1], ease: "easeInOut", delay: 0.3 } : { duration: 0.3 }}
         >
           {items.map((item, index) => {
             // Расстояние до активного по кругу: -1 — слева, 0 — центр, 1 — справа.
@@ -146,6 +193,31 @@ export const FlavorCarousel = ({ items, activeIndex, onChange, lang, lineName, b
           })}
         </motion.div>
 
+        <AnimatePresence>
+          {hint && (
+            <motion.div
+              key="swipe-hint"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 10 }}
+              transition={{ duration: 0.35 }}
+              className="pointer-events-none absolute inset-x-0 bottom-[12%] z-20 flex flex-col items-center gap-3"
+              aria-hidden
+            >
+              <motion.span
+                className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-montis-navy shadow-lg"
+                animate={{ x: [40, -40, 40, -40, 0], rotate: [8, -8, 8, -8, 0] }}
+                transition={{ duration: 2.6, times: [0, 0.22, 0.5, 0.72, 1], ease: "easeInOut", delay: 0.3 }}
+              >
+                <Pointer className="h-6 w-6" />
+              </motion.span>
+              <span className="rounded-full bg-montis-navy/85 px-4 py-2 text-xs font-medium text-white shadow-lg backdrop-blur">
+                {labels.hint}
+              </span>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         {badge && (
           <span
             className="absolute left-1/2 -translate-x-1/2 top-2 z-10 eyebrow-s whitespace-nowrap rounded-full px-3 py-1.5 text-white shadow-md"
@@ -167,7 +239,10 @@ export const FlavorCarousel = ({ items, activeIndex, onChange, lang, lineName, b
               type="button"
               role="tab"
               aria-selected={selected}
-              onClick={() => onChange(index)}
+              onClick={() => {
+                if (hint) dismissHint();
+                onChange(index);
+              }}
               className={`group inline-flex min-h-[40px] items-center gap-2 rounded-full px-3 transition-all ${
                 selected ? "bg-white/85 shadow-sm" : "hover:bg-white/50"
               }`}
@@ -183,7 +258,6 @@ export const FlavorCarousel = ({ items, activeIndex, onChange, lang, lineName, b
           );
         })}
       </div>
-      <p className="mt-2 text-center text-xs text-montis-ink/50">{labels.hint}</p>
     </div>
   );
 };
