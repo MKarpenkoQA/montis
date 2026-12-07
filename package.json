@@ -10,6 +10,7 @@
     "build:cpanel": "node scripts/prepare-cpanel.mjs",
     "package:server": "node scripts/prepare-server.mjs",
     "deploy": "bash scripts/deploy-cpanel.sh",
+    "ship": "bash scripts/ship.sh",
     "start": "NODE_ENV=production node dist-server/index.cjs",
     "preview": "vite preview",
     "clean": "rm -rf dist",
