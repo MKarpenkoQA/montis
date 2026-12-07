@@ -36,7 +36,7 @@ const getSiteUrl = (req: express.Request): string => {
   const fromEnv = process.env.SITE_URL?.trim().replace(/\/+$/, "");
   if (fromEnv) return fromEnv;
   const proto = (req.headers["x-forwarded-proto"] as string | undefined)?.split(",")[0]?.trim() || req.protocol;
-  return `${proto}://${req.get("host")}`;
+  return `${proto}://${(req.get("host") ?? "").replace(/^www\./i, "")}`;
 };
 
 const startServer = async (): Promise<void> => {
@@ -49,6 +49,17 @@ const startServer = async (): Promise<void> => {
   const app = express();
   app.set("trust proxy", 1);
   app.disable("x-powered-by");
+
+  // Один адрес сайта для поисковиков: www.montis-beverages.uz → montis-beverages.uz (301).
+  app.use((req, res, next) => {
+    const host = req.get("host") ?? "";
+    if (/^www\./i.test(host) && (req.method === "GET" || req.method === "HEAD")) {
+      res.redirect(301, `https://${host.replace(/^www\./i, "")}${req.originalUrl}`);
+      return;
+    }
+    next();
+  });
+
   app.use(cookieParser());
   app.use(express.json({ limit: "4mb" }));
 
