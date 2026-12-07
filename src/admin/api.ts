@@ -1,5 +1,6 @@
 import type { SiteContent } from "../content/types";
 import {
+  changePassword,
   checkAuth,
   fetchSiteContent,
   login,
@@ -8,7 +9,7 @@ import {
   uploadFile,
 } from "../lib/siteContentApi";
 
-export { checkAuth, login, logout, uploadFile };
+export { changePassword, checkAuth, login, logout, uploadFile };
 
 export const fetchContent = fetchSiteContent;
 export const saveContent = saveSiteContent;

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Golos Text", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Golos Text", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Golos Text Variable", "Golos Text", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Golos Text Variable", "Golos Text", ui-sans-serif, system-ui, sans-serif;
 
   --color-montis-navy: #1A2B56;
   --color-montis-blue: #2a9fc4;
@@ -52,7 +52,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: "Golos Text", ui-sans-serif, system-ui, sans-serif;
+    font-family: "Golos Text Variable", "Golos Text", ui-sans-serif, system-ui, sans-serif;
     background-color: var(--color-montis-navy);
   }
 
@@ -63,7 +63,7 @@
   input,
   textarea,
   select {
-    font-family: "Golos Text", ui-sans-serif, system-ui, sans-serif;
+    font-family: "Golos Text Variable", "Golos Text", ui-sans-serif, system-ui, sans-serif;
     font-style: normal;
   }
 
@@ -83,7 +83,7 @@
 
   body {
     @apply bg-montis-cream text-montis-ink antialiased overflow-x-hidden;
-    font-family: "Golos Text", ui-sans-serif, system-ui, sans-serif;
+    font-family: "Golos Text Variable", "Golos Text", ui-sans-serif, system-ui, sans-serif;
     font-style: normal;
     font-optical-sizing: auto;
     font-feature-settings: "ss01", "cv11";
@@ -142,7 +142,7 @@
   h4,
   h5,
   h6 {
-    font-family: "Golos Text", ui-sans-serif, system-ui, sans-serif;
+    font-family: "Golos Text Variable", "Golos Text", ui-sans-serif, system-ui, sans-serif;
     font-style: normal;
   }
 }
@@ -184,7 +184,7 @@
 
   .font-serif,
   .font-sans {
-    font-family: "Golos Text", ui-sans-serif, system-ui, sans-serif !important;
+    font-family: "Golos Text Variable", "Golos Text", ui-sans-serif, system-ui, sans-serif !important;
     font-style: normal !important;
   }
 

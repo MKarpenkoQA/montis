@@ -1,5 +1,6 @@
 /**
- * Generates lossless WebP variants for responsive delivery.
+ * Generates lossy WebP variants (q≈80) for responsive delivery.
+ * Lossless WebP весил в 8–10 раз больше без видимой разницы на экране.
  * Run: npm run generate:images
  */
 import fs from "node:fs/promises";
@@ -20,19 +21,19 @@ const ASSETS = [
   { input: "black.png", widths: [480, 704] },
   { input: "0,5.png", widths: [640, 1024] },
   { input: "1.5l.png", widths: [640, 1024] },
-  { input: "mountain-lake-hero.jpg", widths: [828] },
+  { input: "mountain-lake-hero.jpg", widths: [828, 1920] },
 ];
 
-const losslessWebp = { lossless: true, effort: 6 };
+const webpOptions = { quality: 80, alphaQuality: 90, effort: 6, smartSubsample: true };
 
-const resizeLosslessWebp = async (inputPath, outputPath, width) => {
+const resizeWebp = async (inputPath, outputPath, width) => {
   const image = sharp(inputPath);
   const metadata = await image.metadata();
   const targetWidth = Math.min(width, metadata.width ?? width);
 
   await image
     .resize({ width: targetWidth, withoutEnlargement: true })
-    .webp(losslessWebp)
+    .webp(webpOptions)
     .toFile(outputPath);
 
   const stats = await fs.stat(outputPath);
@@ -56,13 +57,13 @@ const main = async () => {
     for (const width of asset.widths) {
       const outputName = `${base}-${width}.webp`;
       const outputPath = path.join(MEDIA_DIR, outputName);
-      const bytes = await resizeLosslessWebp(inputPath, outputPath, width);
+      const bytes = await resizeWebp(inputPath, outputPath, width);
       console.log(`✓ ${outputName} (${(bytes / 1024).toFixed(0)} KB)`);
       generated += 1;
     }
   }
 
-  console.log(`\nGenerated ${generated} lossless WebP variants in public/media/`);
+  console.log(`\nGenerated ${generated} WebP variants in public/media/`);
 };
 
 main().catch((error) => {

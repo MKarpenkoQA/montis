@@ -14,6 +14,8 @@ type ArrowPillButtonProps = {
   className?: string;
   target?: string;
   rel?: string;
+  /** Название цели для аналитики (см. src/lib/analytics.ts). */
+  goal?: string;
 };
 
 const VARIANT_STYLES: Record<ArrowPillVariant, { button: string; label: string; hover: string }> = {
@@ -44,6 +46,7 @@ export const ArrowPillButton = ({
   className = "",
   target,
   rel,
+  goal,
 }: ArrowPillButtonProps) => {
   const styles = VARIANT_STYLES[variant];
 
@@ -59,6 +62,7 @@ export const ArrowPillButton = ({
       onClick={handleClick}
       target={target}
       rel={rel}
+      data-goal={goal}
       className={`group relative inline-flex min-h-[44px] items-center gap-2 sm:gap-3 rounded-full overflow-hidden transition-transform duration-200 btn-press ${styles.button} ${className}`}
     >
       <span className={`${styles.label} relative z-10 transition-colors duration-500 group-hover:text-white ${labelClassName}`}>

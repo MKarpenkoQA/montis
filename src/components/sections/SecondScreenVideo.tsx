@@ -63,7 +63,7 @@ const MobileAdvantages = ({
             <motion.div
               initial={false}
               animate={{
-                width: expanded ? 200 : 0,
+                width: expanded ? 220 : 0,
                 opacity: expanded ? 1 : 0,
                 marginLeft: expanded ? 12 : 0,
               }}
@@ -71,9 +71,9 @@ const MobileAdvantages = ({
               className="overflow-hidden shrink-0"
               aria-hidden={!expanded}
             >
-              <div className="w-[200px] rounded-xl border border-white/15 bg-black/85 backdrop-blur-sm p-3">
-                <p className="eyebrow-s text-white mb-1 leading-tight">{advantage.title}</p>
-                <p className="text-[10px] text-white/70 leading-snug">{advantage.text}</p>
+              <div className="w-[220px] rounded-xl border border-white/15 bg-black/85 backdrop-blur-sm p-3.5">
+                <p className="eyebrow-s text-white mb-1.5 leading-tight">{advantage.title}</p>
+                <p className="text-[13px] text-white/90 leading-snug">{advantage.text}</p>
               </div>
             </motion.div>
           </button>
@@ -103,8 +103,8 @@ const DesktopAdvantages = ({
             <Icon className="w-5 h-5 text-montis-blue" />
           </span>
           <div>
-            <p className="eyebrow-s text-white mb-0.5 leading-tight">{advantage.title}</p>
-            <p className="text-[10px] md:text-[11px] text-white/70 leading-snug">{advantage.text}</p>
+            <p className="eyebrow-s text-white mb-1 leading-tight">{advantage.title}</p>
+            <p className="text-xs md:text-[13px] text-white/85 leading-snug [text-shadow:0_1px_8px_rgba(0,0,0,0.55)]">{advantage.text}</p>
           </div>
         </motion.div>
       );
@@ -175,7 +175,7 @@ export const SecondScreenVideo = ({ t, media }: SecondScreenVideoProps) => {
   };
 
   return (
-    <section ref={sectionRef} id="video" className="relative h-[320svh] w-full !bg-black">
+    <section ref={sectionRef} id="video" className="relative h-[170svh] md:h-[320svh] w-full !bg-black">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div className="section-motion-layer absolute inset-0 !bg-black" style={{ backgroundColor: "#000" }} aria-hidden="true">
           {isMobile ? (
@@ -283,7 +283,7 @@ export const SecondScreenVideo = ({ t, media }: SecondScreenVideoProps) => {
                         style={{ bottom: `${percent}%`, transform: "translate(-50%, 50%)" }}
                       >
                         <span
-                          className={`eyebrow-s tabular-nums text-[9px] md:text-[10px] ${
+                          className={`eyebrow-s tabular-nums text-[10px] md:text-[11px] ${
                             active ? "text-white" : "text-white/45"
                           }`}
                         >

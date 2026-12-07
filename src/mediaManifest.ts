@@ -15,9 +15,8 @@ export type MediaHint = {
 
 /** Second-screen assets — prefetched after hero is ready. */
 const NEAR_FOLD_HINTS: MediaHint[] = [
-  { href: "/media/montis-bottle-poster.jpg", rel: "prefetch", as: "image" },
-  { href: "/media/black-480.webp", rel: "prefetch", as: "image" },
-  { href: "/media/black-704.webp", rel: "prefetch", as: "image" },
+  { href: "/media/montis-bottle-poster.jpg", rel: "prefetch", as: "image", media: "(min-width: 768px)" },
+  { href: "/media/black-480.webp", rel: "prefetch", as: "image", media: "(max-width: 767px)" },
   { href: "/media/montis-bottle.mp4", rel: "prefetch", as: "video", type: "video/mp4", media: "(min-width: 768px)" },
 ];
 
@@ -34,7 +33,7 @@ export const SECTION_HINTS: Record<string, MediaHint[]> = {
   ],
   formats: [
     { href: "/media/0,5-640.webp", rel: "prefetch", as: "image" },
-    { href: "/media/1.5-640.webp", rel: "prefetch", as: "image" },
+    { href: "/media/1.5l-640.webp", rel: "prefetch", as: "image" },
     { href: "/media/gaz-0.5.png", rel: "prefetch", as: "image" },
     { href: "/media/gaz-1l.png", rel: "prefetch", as: "image" },
     { href: "/media/gaz-1.5l.png", rel: "prefetch", as: "image" },
@@ -59,6 +58,9 @@ const injectHints = (hints: MediaHint[]) => {
   );
 
   for (const hint of hints) {
+    // prefetch не учитывает атрибут media — фильтруем сами, чтобы телефон не качал
+    // десктопное видео, а компьютер — мобильные картинки.
+    if (hint.media && !window.matchMedia(hint.media).matches) continue;
     const token = dedupeToken(hint);
     if (existing.has(token)) continue;
 

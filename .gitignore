@@ -6,3 +6,11 @@ coverage/
 *.log
 .env*
 !.env.example
+_backup/
+dist-server/
+cpanel-deploy/
+server-deploy/
+content/backups/
+content/admin-auth.json
+startup.log
+tmp/

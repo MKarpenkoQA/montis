@@ -3,6 +3,7 @@ import siteJson from "../../content/site.json";
 
 export const defaultSiteMedia: SiteMedia = {
   heroVideo: "/media/montis-hero.mp4",
+  heroVideoMobile: "/media/montis-hero-mobile.mp4",
   heroPoster: "/media/mountain-lake-hero.jpg",
   logo: "/media/logo-montis.png",
   logoIcon: "/media/logo-montis-icon.png",

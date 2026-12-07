@@ -39,7 +39,7 @@ const FormatProductCard = ({ card, index, stillLabel }: FormatProductCardProps) 
         <div className="mt-auto flex justify-center items-end">
           <ResponsiveImage
             src={image}
-            alt=""
+            alt={`MONTIS ${volume} — ${label}`}
             loading="lazy"
             sizes="(max-width: 640px) 70vw, 300px"
             className="max-h-[min(300px,50vh)] sm:max-h-[min(420px,55vh)] md:max-h-[min(500px,60vh)] w-auto object-contain drop-shadow-[0_18px_45px_rgba(10,18,45,0.24)]"

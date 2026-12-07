@@ -14,7 +14,7 @@ export const LoginPage = ({ onSuccess }: { onSuccess: () => void }) => {
       await login(password);
       onSuccess();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Login failed");
+      setError(err instanceof Error ? err.message : "Ошибка входа");
     } finally {
       setLoading(false);
     }

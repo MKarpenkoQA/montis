@@ -1,11 +1,8 @@
 import { motion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import { RevealLines } from "../ui/RevealLines";
-import { getPreloadedHeroVideoSrc } from "../../preloadContent";
 import { useMutedAutoplayVideo } from "../../hooks/useMutedAutoplayVideo";
-import { isDesktopViewport } from "../../lib/networkAware";
-import { getOptimalMediaUrl, normalizeMediaPath } from "../../lib/responsiveMedia";
-import { resolveMediaUrl } from "../../lib/mediaUrl";
+import { getHeroPosterSrc, getHeroVideoSrc, shouldPlayHeroVideo } from "../../lib/heroMedia";
 import type { SiteMedia, TranslationBundle } from "../../content/types";
 
 type HeroProps = {
@@ -16,14 +13,13 @@ type HeroProps = {
 export const Hero = ({ t, media }: HeroProps) => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const videoSrc = getPreloadedHeroVideoSrc(resolveMediaUrl(media.heroVideo));
-  const posterPath = normalizeMediaPath(media.heroPoster) ?? "media/mountain-lake-hero.jpg";
-  const posterSrc =
-    typeof window !== "undefined"
-      ? getOptimalMediaUrl(posterPath)
-      : resolveMediaUrl(`${posterPath.replace(/\.[^.]+$/, "")}-828.webp`);
+  const playVideo = useMemo(() => shouldPlayHeroVideo(), []);
+  const videoSrc = useMemo(() => (playVideo ? getHeroVideoSrc(media) : ""), [media, playVideo]);
+  const posterSrc = useMemo(() => getHeroPosterSrc(media), [media]);
+
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
-  const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
+  // Небольшой параллакс. Раньше масштаб доходил до 1.15 и дополнительно «размывал» видео.
+  const mediaY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
   const textY = useTransform(scrollYProgress, [0, 1], [0, 60]);
   const overlay = useTransform(scrollYProgress, [0, 1], [0.25, 0.6]);
 
@@ -35,22 +31,34 @@ export const Hero = ({ t, media }: HeroProps) => {
       id="top"
       className="relative min-h-[100dvh] w-full overflow-hidden bg-montis-navy text-white"
     >
-      <motion.div style={{ scale: imageScale }} className="absolute inset-0">
-        <video
-          ref={videoRef}
-          className="w-full h-full object-cover object-[56%_center]"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload={isDesktopViewport() ? "auto" : "metadata"}
-          poster={posterSrc}
-          width={1920}
-          height={1080}
-          aria-hidden
-        >
-          <source src={videoSrc} type="video/mp4" />
-        </video>
+      <motion.div style={{ y: mediaY }} className="absolute inset-0 will-change-transform">
+        {playVideo && videoSrc ? (
+          <video
+            ref={videoRef}
+            key={videoSrc}
+            className="w-full h-full object-cover object-center md:object-[56%_center]"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster={posterSrc}
+            disablePictureInPicture
+            disableRemotePlayback
+            aria-hidden
+          >
+            <source src={videoSrc} type="video/mp4" />
+          </video>
+        ) : (
+          <img
+            src={posterSrc}
+            alt=""
+            aria-hidden
+            className="w-full h-full object-cover object-center md:object-[56%_center]"
+            fetchPriority="high"
+            decoding="async"
+          />
+        )}
         <motion.div
           style={{ opacity: overlay }}
           className="absolute inset-0 bg-gradient-to-b from-montis-navy/40 via-montis-navy/10 to-montis-navy"

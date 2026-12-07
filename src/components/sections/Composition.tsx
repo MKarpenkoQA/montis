@@ -88,7 +88,7 @@ export const Composition = ({ t }: CompositionProps) => {
             >
               <ResponsiveImage
                 src={bottleSrc}
-                alt="MONTIS"
+                alt={`MONTIS — ${t.composition.mineralization}, ${t.composition.mineralizationValue} ${t.composition.mineralizationUnit}`}
                 loading="lazy"
                 sizes="(max-width: 640px) 90vw, (max-width: 1024px) 50vw, 400px"
                 className="w-full h-full object-cover transform hover:scale-110 transition-transform duration-1000"

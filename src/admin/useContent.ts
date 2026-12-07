@@ -14,7 +14,7 @@ export const useAdminContent = () => {
       const data = await fetchContent();
       setContent(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load content");
+      setError(err instanceof Error ? err.message : "Не удалось загрузить контент");
     } finally {
       setLoading(false);
     }

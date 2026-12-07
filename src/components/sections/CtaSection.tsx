@@ -3,14 +3,16 @@ import { ArrowPillButton } from "../ui/ArrowPillButton";
 import { RevealLines } from "../ui/RevealLines";
 import { ResponsiveImage } from "../ui/ResponsiveImage";
 import { resolveMediaUrl } from "../../lib/mediaUrl";
-import type { SiteMedia, TranslationBundle } from "../../content/types";
+import type { SiteMedia, SiteSettings, TranslationBundle } from "../../content/types";
 
 type CtaSectionProps = {
   t: TranslationBundle;
   media: SiteMedia;
+  settings?: SiteSettings;
 };
 
-export const CtaSection = ({ t, media }: CtaSectionProps) => (
+/** «Сотрудничать с нами»: Telegram для связи, если он указан в админке, иначе — к контактам. */
+export const CtaSection = ({ t, media, settings }: CtaSectionProps) => (
   <section id="cta" className="relative py-[clamp(5rem,12vh,9rem)] bg-montis-navy overflow-hidden">
     <div className="absolute inset-0 bg-gradient-to-br from-montis-navy via-[#1e3568] to-montis-charcoal" />
     <div className="absolute inset-0 opacity-20">
@@ -32,7 +34,10 @@ export const CtaSection = ({ t, media }: CtaSectionProps) => (
         text={t.cta.title}
       />
       <ArrowPillButton
-        scrollToId="contact"
+        {...(settings?.telegramUrl
+          ? { href: settings.telegramUrl, target: "_blank", rel: "noopener noreferrer" }
+          : { scrollToId: "contact" })}
+        goal="cta_partner"
         label={t.cta.button}
         variant="light"
         className="pl-6 sm:pl-8 pr-5 sm:pr-6 py-3.5 sm:py-5 gap-3 sm:gap-4"

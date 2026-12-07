@@ -1,58 +1,27 @@
-const MEDIA_CACHE = "montis-media-v4";
+/*
+ * MONTIS service worker.
+ *
+ * Что изменилось (v5):
+ *  - больше НЕ скачивает в фоне видео (9,6 + 1,8 МБ) и PNG-оригиналы (~15 МБ):
+ *    раньше это происходило у каждого посетителя, включая мобильный интернет;
+ *  - видео не перехватывается вообще (Range-запросы обслуживает браузер);
+ *  - картинки и хэшированные файлы сборки (/assets/) отдаются из кэша
+ *    мгновенно, а картинки при этом обновляются в фоне (stale-while-revalidate);
+ *  - HTML и /api/ не кэшируются — контент из админки виден сразу.
+ */
+const VERSION = "v5";
+const ASSET_CACHE = `montis-assets-${VERSION}`;
+const IMAGE_CACHE = `montis-images-${VERSION}`;
+const MAX_IMAGES = 80;
 
-/** Always cached on install — LCP assets only. */
-const CRITICAL_ASSETS = [
-  "/media/mountain-lake-hero-828.webp",
-  "/media/mountain-lake-hero.jpg",
-  "/media/logo-montis-icon.png",
-  "/media/logo-montis.png",
-];
-
-/** Cached after hero is ready — second screen. */
-const NEAR_FOLD_ASSETS = [
-  "/media/montis-bottle-poster.jpg",
-  "/media/black-480.webp",
-  "/media/black-704.webp",
-  "/media/black.png",
-  "/media/montis-bottle.mp4",
-  "/media/montis-hero.mp4",
-];
-
-/** Cached in background — below-the-fold sections. */
-const BELOW_FOLD_ASSETS = [
-  "/media/0,5-640.webp",
-  "/media/1.5l-640.webp",
-  "/media/0,5.png",
-  "/media/1.5l.png",
-  "/media/1l.png",
-  "/media/gaz-0.5.png",
-  "/media/gaz-1l.png",
-  "/media/gaz-1.5l.png",
-  "/media/back-768.webp",
-  "/media/back.png",
-  "/media/filtration-640.webp",
-  "/media/uv-640.webp",
-  "/media/ozone-640.webp",
-  "/media/osmos-640.webp",
-  "/media/filtration.png",
-  "/media/osmos.png",
-  "/media/ozone.png",
-  "/media/uv.png",
-];
-
-const cacheInBackground = (urls) => {
-  void caches.open(MEDIA_CACHE).then((cache) => {
-    for (const url of urls) {
-      void cache.add(url).catch(() => {});
-    }
-  });
-};
+const CRITICAL_ASSETS = ["/media/logo-montis.png", "/media/logo-montis-icon.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
-      .open(MEDIA_CACHE)
+      .open(IMAGE_CACHE)
       .then((cache) => cache.addAll(CRITICAL_ASSETS))
+      .catch(() => undefined)
       .then(() => self.skipWaiting()),
   );
 });
@@ -62,44 +31,64 @@ self.addEventListener("activate", (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((key) => key !== MEDIA_CACHE).map((key) => caches.delete(key))),
+        Promise.all(
+          keys.filter((key) => key !== ASSET_CACHE && key !== IMAGE_CACHE).map((key) => caches.delete(key)),
+        ),
       )
-      .then(() => self.clients.claim())
-      .then(() => cacheInBackground(NEAR_FOLD_ASSETS))
-      .then(() => {
-        setTimeout(() => cacheInBackground(BELOW_FOLD_ASSETS), 3000);
-      }),
+      .then(() => self.clients.claim()),
   );
 });
 
+const trimCache = async (cacheName, maxEntries) => {
+  const cache = await caches.open(cacheName);
+  const keys = await cache.keys();
+  for (const key of keys.slice(0, Math.max(0, keys.length - maxEntries))) {
+    await cache.delete(key);
+  }
+};
+
+const cacheFirst = async (request, cacheName) => {
+  const cache = await caches.open(cacheName);
+  const cached = await cache.match(request);
+  if (cached) return cached;
+  const response = await fetch(request);
+  if (response.ok && response.status === 200) {
+    void cache.put(request, response.clone()).then(() => trimCache(cacheName, 40));
+  }
+  return response;
+};
+
+const staleWhileRevalidate = async (request, cacheName) => {
+  const cache = await caches.open(cacheName);
+  const cached = await cache.match(request, { ignoreVary: true });
+  const network = fetch(request)
+    .then((response) => {
+      if (response.ok && response.status === 200) {
+        void cache.put(request, response.clone()).then(() => trimCache(cacheName, MAX_IMAGES));
+      }
+      return response;
+    })
+    .catch(() => cached);
+  return cached ?? network;
+};
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
+  if (request.method !== "GET") return;
+
   const url = new URL(request.url);
-
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/admin")) return;
 
-  const isMediaRequest =
-    request.destination === "image" ||
-    request.destination === "video" ||
-    request.destination === "audio" ||
-    /\.(png|jpe?g|webp|avif|svg|gif|mp4|webm|mp3|wav|ogg|woff2?|ttf|otf)$/i.test(url.pathname);
+  // Видео и аудио — без перехвата (частичные Range-ответы нельзя класть в Cache API).
+  if (request.headers.has("range") || /\.(mp4|webm|mov|mp3|wav|ogg)$/i.test(url.pathname)) return;
 
-  if (!isMediaRequest) return;
+  if (url.pathname.startsWith("/assets/")) {
+    event.respondWith(cacheFirst(request, ASSET_CACHE));
+    return;
+  }
 
-  event.respondWith(
-    caches.open(MEDIA_CACHE).then(async (cache) => {
-      const cached = await cache.match(request, { ignoreVary: true });
-
-      try {
-        const response = await fetch(request);
-        if (response.ok) {
-          void cache.put(request, response.clone());
-        }
-        return response;
-      } catch {
-        if (cached) return cached;
-        return fetch(request);
-      }
-    }),
-  );
+  if (request.destination === "image" || /\.(png|jpe?g|webp|avif|gif|svg)$/i.test(url.pathname)) {
+    event.respondWith(staleWhileRevalidate(request, IMAGE_CACHE));
+  }
 });

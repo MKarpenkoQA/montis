@@ -4,7 +4,7 @@
  */
 
 import { AnimatePresence } from "motion/react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { Preloader } from "./components/Preloader";
@@ -19,28 +19,84 @@ import { prefetchSecondaryContent } from "./preloadContent";
 import { initSectionPrefetch } from "./mediaManifest";
 import { registerServiceWorker } from "./serviceWorkerRegistration";
 import type { Language } from "./content/types";
+import { getSeo, LANGUAGE_PATHS, languageFromPath } from "./content/seo";
 import { useSiteContent } from "./hooks/useSiteContent";
+import { getInitialLanguage } from "./lib/bootstrap";
 import { scrollToSection } from "./lib/scrollToSection";
+import { initAnalytics, trackGoal, trackPageView } from "./lib/analytics";
+
+const SKIP_LINK: Record<Language, string> = {
+  ru: "Перейти к содержимому",
+  uz: "Asosiy kontentga o'tish",
+  en: "Skip to content",
+};
+
+const setMeta = (selector: string, value: string) => {
+  document.querySelector(selector)?.setAttribute("content", value);
+};
 
 export default function App() {
-  const [lang, setLang] = useState<Language>("ru");
+  const [lang, setLangState] = useState<Language>(getInitialLanguage);
   const [loading, setLoading] = useState(true);
   const { content } = useSiteContent();
 
   const t = content.translations[lang];
+
+  // Язык живёт в адресе (/, /uz/, /en/) — у каждого языка своя страница в поиске.
+  const setLang = useCallback((next: Language) => {
+    setLangState(next);
+    trackGoal(`language_${next}`);
+    const target = LANGUAGE_PATHS[next];
+    if (window.location.pathname !== target) {
+      window.history.pushState({ lang: next }, "", `${target}${window.location.search}`);
+    }
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => setLangState(languageFromPath(window.location.pathname) ?? "ru");
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  useEffect(() => {
+    const { title, description } = getSeo(content, lang);
+    document.documentElement.lang = lang;
+    document.title = title;
+    setMeta('meta[name="description"]', description);
+    setMeta('meta[property="og:title"]', title);
+    setMeta('meta[property="og:description"]', description);
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) canonical.href = `${window.location.origin}${LANGUAGE_PATHS[lang]}`;
+  }, [content, lang]);
+
+  // Новый адрес после смены языка — отдельный просмотр страницы в аналитике.
+  const firstLangRender = useRef(true);
+  useEffect(() => {
+    if (firstLangRender.current) {
+      firstLangRender.current = false;
+      return;
+    }
+    trackPageView();
+  }, [lang]);
+
+  const settingsRef = useRef(content.settings);
+  settingsRef.current = content.settings;
 
   const handlePreloaderDone = useCallback(() => {
     setLoading(false);
     prefetchSecondaryContent();
     registerServiceWorker();
     initSectionPrefetch();
+    const startAnalytics = () => initAnalytics(settingsRef.current);
+    if ("requestIdleCallback" in window) window.requestIdleCallback(startAnalytics, { timeout: 3000 });
+    else setTimeout(startAnalytics, 1500);
   }, []);
 
   useEffect(() => {
-    if (window.location.hash === "#contact") {
-      scrollToSection("contact");
-    }
-  }, []);
+    if (loading) return;
+    const id = window.location.hash.slice(1);
+    if (id) window.requestAnimationFrame(() => scrollToSection(id));
+  }, [loading]);
 
   useEffect(() => {
     document.body.style.overflow = loading ? "hidden" : "";
@@ -52,7 +108,7 @@ export default function App() {
   return (
     <div className="relative min-h-screen">
       <a href="#main-content" className="skip-link">
-        Перейти к содержимому
+        {SKIP_LINK[lang]}
       </a>
 
       <AnimatePresence>
@@ -61,12 +117,7 @@ export default function App() {
 
       {!loading && (
         <>
-          <Header
-            t={t}
-            lang={lang}
-            setLang={setLang}
-            media={content.media}
-          />
+          <Header t={t} lang={lang} setLang={setLang} media={content.media} />
 
           <main id="main-content">
             <Hero t={t} media={content.media} />
@@ -75,10 +126,10 @@ export default function App() {
             <Purification t={t} media={content.media} />
             <Formats t={t} />
             <Distributors t={t} settings={content.settings} />
-            <CtaSection t={t} media={content.media} />
+            <CtaSection t={t} media={content.media} settings={content.settings} />
           </main>
 
-          <Footer t={t} settings={content.settings} lang={lang} setLang={setLang} />
+          <Footer t={t} settings={content.settings} media={content.media} lang={lang} setLang={setLang} />
         </>
       )}
     </div>

@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, Globe } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Language } from "../../content/types";
+import { LANGUAGE_PATHS } from "../../content/seo";
 
 const LANGUAGES: Language[] = ["ru", "uz", "en"];
 
@@ -49,12 +50,15 @@ export const LanguageSwitcher = ({ lang, setLang, dropUp = false, className = ""
             }`}
           >
             {LANGUAGES.map((language) => (
-              <button
+              <a
                 key={language}
-                type="button"
+                href={LANGUAGE_PATHS[language]}
+                hrefLang={language}
                 role="option"
                 aria-selected={lang === language}
-                onClick={() => {
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+                  event.preventDefault();
                   setLang(language);
                   setIsOpen(false);
                 }}
@@ -63,7 +67,7 @@ export const LanguageSwitcher = ({ lang, setLang, dropUp = false, className = ""
                 }`}
               >
                 {language}
-              </button>
+              </a>
             ))}
           </motion.div>
         )}

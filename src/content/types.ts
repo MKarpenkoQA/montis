@@ -11,7 +11,15 @@ export type FormatCard = {
 };
 export type MineralItem = { label: string; value: string; desc: string };
 
+export type SeoMeta = {
+  /** Заголовок вкладки и сниппета в поиске (до ~60 символов). */
+  title: string;
+  /** Описание для поиска и превью ссылок (до ~160 символов). */
+  description: string;
+};
+
 export type TranslationBundle = {
+  seo?: SeoMeta;
   nav: { source: string; composition: string; purification: string; contact: string };
   buy: string;
   hero: { eyebrow: string; title: string; subtitle: string };
@@ -80,10 +88,16 @@ export type SiteSettings = {
   instagramUrl: string;
   telegramUrl: string;
   distributorMarquee: string[][];
+  /** Номер счётчика Яндекс.Метрики (только цифры). Пусто — Метрика не подключается. */
+  yandexMetrikaId?: string;
+  /** Идентификатор Google Analytics 4 (G-XXXXXXX). Пусто — GA4 не подключается. */
+  ga4Id?: string;
 };
 
 export type SiteMedia = {
   heroVideo: string;
+  /** Вертикальная облегчённая версия hero-видео для телефонов (720×1080). */
+  heroVideoMobile: string;
   heroPoster: string;
   logo: string;
   logoIcon: string;
@@ -95,7 +109,7 @@ export type SiteMedia = {
 };
 
 export type SiteContent = {
-  meta: { updatedAt: string };
+  meta: { updatedAt: string; migrations?: string[] };
   settings: SiteSettings;
   media: SiteMedia;
   translations: Record<Language, TranslationBundle>;

@@ -3,59 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#1A2B56" />
+    <meta name="theme-color" content="#f4f1ec" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>MONTIS — Crystal pure artesian water from the mountains</title>
-    <meta name="description" content="MONTIS is a new brand of natural artesian drinking water, drawn from a deep spring in the Chirchik river valley." />
+    <meta name="format-detection" content="telephone=no" />
+    <!-- seo:start — на Node-сервере этот блок заменяется мета-тегами нужного языка (server/seo.ts) -->
+    <title>MONTIS — натуральная артезианская вода с глубины 430 м | Ташкент</title>
+    <meta name="description" content="Артезианская питьевая вода MONTIS из защищённого источника с глубины 430 метров. Слабоминерализованная (до 0,2 г/л), газированная и негазированная, 0,5 / 1 / 1,5 л. Где купить в Ташкенте." />
+    <link rel="canonical" href="https://montis-beverages.uz/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MONTIS" />
+    <meta property="og:title" content="MONTIS — натуральная артезианская вода с глубины 430 м" />
+    <meta property="og:description" content="Артезианская питьевая вода MONTIS из защищённого источника с глубины 430 метров." />
+    <meta property="og:image" content="https://montis-beverages.uz/media/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- seo:end -->
     <link rel="icon" type="image/png" href="/media/logo-montis-icon.png" />
     <link rel="apple-touch-icon" href="/media/logo-montis-icon.png" />
 
-    <!-- LCP: hero poster WebP (viewport-aware) + logo -->
-    <link
-      rel="preload"
-      href="/media/mountain-lake-hero-828.webp"
-      as="image"
-      type="image/webp"
-      fetchpriority="high"
-      media="(max-width: 828px)"
-    />
-    <link
-      rel="preload"
-      href="/media/mountain-lake-hero.jpg"
-      as="image"
-      fetchpriority="high"
-      media="(min-width: 829px)"
-    />
+    <!-- LCP: постер hero под размер экрана (телефон — вертикальный кадр видео) -->
+    <link rel="preload" href="/media/montis-hero-mobile-poster.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width: 767px)" />
+    <link rel="preload" href="/media/mountain-lake-hero-828.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 768px) and (max-width: 828px)" />
+    <link rel="preload" href="/media/mountain-lake-hero-1920.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 829px)" />
     <link rel="preload" href="/media/logo-montis.png" as="image" />
-    <!-- Hero video: desktop only — mobile loads on demand -->
-    <link
-      rel="preload"
-      href="/media/montis-hero.mp4"
-      as="video"
-      type="video/mp4"
-      fetchpriority="high"
-      media="(min-width: 768px)"
-    />
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&display=swap"
-      as="style"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&display=swap"
-      rel="stylesheet"
-    />
-
-    <meta property="og:title" content="MONTIS — Crystal pure artesian water" />
-    <meta property="og:description" content="Natural artesian drinking water from a deep spring in the Chirchik river valley." />
-    <meta property="og:type" content="website" />
+    <!-- Критичный CSS: экран загрузки виден сразу, ещё до загрузки JS -->
+    <style>
+      html, body { margin: 0; background: #f4f1ec; }
+      .boot { position: fixed; inset: 0; z-index: 99; display: flex; align-items: center; justify-content: center; background: #f4f1ec; }
+      .boot img { height: 88px; width: auto; opacity: .25; }
+      .seo-snapshot { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="boot" aria-hidden="true"><img src="/media/logo-montis.png" alt="" /></div><!--app-snapshot--></div>
+    <noscript><p style="padding:2rem;font-family:sans-serif">MONTIS — натуральная артезианская вода. Для работы сайта включите JavaScript.</p></noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

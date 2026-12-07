@@ -1,8 +1,10 @@
 {
   "meta": {
-    "updatedAt": "2026-06-25T14:28:40.203Z"
+    "updatedAt": "2026-07-07T15:08:23.757Z"
   },
   "settings": {
+    "instagramUrl": "https://www.instagram.com/montis_uz/",
+    "telegramUrl": "",
     "phones": [
       "+998(88) 141-09-80",
       "+998(97) 155-22-66"
@@ -10,8 +12,6 @@
     "address": "Ташкент, Узбекистан",
     "mapEmbedUrl": "https://umap.openstreetmap.de/ru/map/map_124569?scaleControl=false&miniMap=false&scrollWheelZoom=false&zoomControl=true&editMode=disabled&moreControl=true&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=true&onLoadPanel=none&captionBar=false",
     "mapExternalUrl": "https://umap.openstreetmap.de/ru/map/map_124569",
-    "instagramUrl": "",
-    "telegramUrl": "",
     "distributorMarquee": [
       [
         "Korzinka",
@@ -45,10 +45,13 @@
         "Evos",
         "Baraka"
       ]
-    ]
+    ],
+    "yandexMetrikaId": "",
+    "ga4Id": ""
   },
   "media": {
     "heroVideo": "/media/montis-hero.mp4",
+    "heroVideoMobile": "/media/montis-hero-mobile.mp4",
     "heroPoster": "/media/mountain-lake-hero.jpg",
     "logo": "/media/logo-montis.png",
     "logoIcon": "/media/logo-montis-icon.png",
@@ -388,13 +391,13 @@
       "cta": {
         "eyebrow": "✦ Muvozanatni saqlash",
         "title": "Tog'lar\nenergiyasini his eting",
-        "button": "Yetkazib berishga buyurtma"
+        "button": "Hamkorlik qilish"
       },
       "footer": {
         "desc": "Tabiiy suvning yangi standarti. Biz sizning sog'lig'ingiz haqida qayg'uramiz.",
         "contacts": "Kontaktlar",
         "nav": "Navigatsiya",
-        "brand": "Brend haqida",
+        "brand": "Qayerdan sotib olish",
         "rights": "Barcha huquqlar himoyalangan.",
         "privacy": "Maxfiylik siyosati",
         "terms": "Foydalanish shartlari"
@@ -556,13 +559,13 @@
       "cta": {
         "eyebrow": "✦ Stay balanced",
         "title": "Feel the energy\nof pure mountains",
-        "button": "Order delivery"
+        "button": "Partner with us"
       },
       "footer": {
         "desc": "A new standard of natural water. We care about your health by providing a product of the highest quality.",
         "contacts": "Contacts",
         "nav": "Navigation",
-        "brand": "About brand",
+        "brand": "Where to buy",
         "rights": "All rights reserved.",
         "privacy": "Privacy policy",
         "terms": "Terms of use"

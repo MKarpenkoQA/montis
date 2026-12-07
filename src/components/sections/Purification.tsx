@@ -51,7 +51,7 @@ export const Purification = ({ t, media }: PurificationProps) => {
                     <div className="relative h-full bg-montis-navy overflow-hidden">
                       <ResponsiveImage
                         src={resolveMediaUrl(media.purificationSteps[index])}
-                        alt=""
+                        alt={step.title}
                         loading={index === 0 ? "eager" : "lazy"}
                         sizes="(max-width: 640px) 100vw, 50vw"
                         className="absolute inset-0 w-full h-full object-cover"
