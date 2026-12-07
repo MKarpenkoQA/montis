@@ -1,17 +1,22 @@
 {
   "meta": {
-    "updatedAt": "2026-07-07T15:08:23.757Z"
+    "updatedAt": "2026-12-07T09:42:13.106Z",
+    "migrations": [
+      "2026-12-cta-footer-instagram"
+    ]
   },
   "settings": {
-    "instagramUrl": "https://www.instagram.com/montis_uz/",
-    "telegramUrl": "",
     "phones": [
       "+998(88) 141-09-80",
       "+998(97) 155-22-66"
     ],
+    "yandexMetrikaId": "",
+    "ga4Id": "",
     "address": "Ташкент, Узбекистан",
     "mapEmbedUrl": "https://umap.openstreetmap.de/ru/map/map_124569?scaleControl=false&miniMap=false&scrollWheelZoom=false&zoomControl=true&editMode=disabled&moreControl=true&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=true&onLoadPanel=none&captionBar=false",
     "mapExternalUrl": "https://umap.openstreetmap.de/ru/map/map_124569",
+    "instagramUrl": "https://www.instagram.com/montis_uz/",
+    "telegramUrl": "",
     "distributorMarquee": [
       [
         "Korzinka",
@@ -45,9 +50,7 @@
         "Evos",
         "Baraka"
       ]
-    ],
-    "yandexMetrikaId": "",
-    "ga4Id": ""
+    ]
   },
   "media": {
     "heroVideo": "/media/montis-hero.mp4",
