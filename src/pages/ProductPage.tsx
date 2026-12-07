@@ -162,6 +162,36 @@ export const ProductPage = ({ content, lang, slug, preview }: ProductPageProps) 
       </section>
 
       <section className="bg-white py-[clamp(4rem,10vh,6rem)]">
+        {item?.gallery && item.gallery.length > 0 && (
+          <div className="site-container mb-5">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                className={`grid grid-cols-1 gap-5 ${item.gallery.length > 1 ? "md:grid-cols-3" : ""}`}
+              >
+                {item.gallery.slice(0, 3).map((src, index) => (
+                  <div
+                    key={src}
+                    className={`relative overflow-hidden rounded-[28px] bg-montis-cream aspect-[16/10] md:aspect-auto md:min-h-[380px] ${
+                      index === 0 && item.gallery!.length > 1 ? "md:col-span-2" : ""
+                    }`}
+                  >
+                    <ResponsiveImage
+                      src={resolveMediaUrl(src)}
+                      alt={index === 0 ? `${text.name} — ${item.text[lang].name}` : ""}
+                      sizes={index === 0 ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 100vw, 33vw"}
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                  </div>
+                ))}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        )}
         <div className="site-container grid md:grid-cols-3 gap-5">
           <InfoCard title={item?.text[lang].name ?? text.name} accent={accent}>
             <p className="text-montis-ink/75 leading-relaxed">{item?.text[lang].description}</p>

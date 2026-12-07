@@ -14,6 +14,7 @@ import { SecondScreenVideo } from "./components/sections/SecondScreenVideo";
 import { Composition } from "./components/sections/Composition";
 import { Purification } from "./components/sections/Purification";
 import { Formats } from "./components/sections/Formats";
+import { LifestyleBand } from "./components/sections/LifestyleBand";
 import { ProductLinesTeaser } from "./components/sections/ProductLinesTeaser";
 import { Distributors } from "./components/sections/Distributors";
 import { CtaSection } from "./components/sections/CtaSection";
@@ -180,6 +181,7 @@ export default function App() {
             <Composition t={t} />
             <Purification t={t} media={content.media} />
             <Formats t={t} lang={lang} />
+            <LifestyleBand t={t} media={content.media} lang={lang} />
             <ProductLinesTeaser content={content} lang={lang} preview={location.preview} />
             <Distributors t={t} settings={content.settings} lang={lang} />
             <CtaSection t={t} media={content.media} settings={content.settings} />

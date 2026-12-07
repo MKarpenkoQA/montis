@@ -23,7 +23,7 @@ const NEAR_FOLD_HINTS: MediaHint[] = [
 /** Section-specific assets — prefetched when section enters viewport. */
 export const SECTION_HINTS: Record<string, MediaHint[]> = {
   composition: [
-    { href: "/media/1.5l-640.webp", rel: "prefetch", as: "image" },
+    { href: "/media/photos/montis-label-still-640.webp", rel: "prefetch", as: "image" },
   ],
   purification: [
     { href: "/media/filtration-640.webp", rel: "prefetch", as: "image" },

@@ -22,6 +22,8 @@ export const LineCard = ({ line, lang, index = 0, wide = false }: LineCardProps)
   const text = line.text[lang];
   const ui = UI[lang];
   const badge = line.items.find((item) => item.badge)?.badge;
+  // Обложка-фотография (JPG) заполняет свою часть карточки; вырезанные PNG/WebP стоят «на полу».
+  const isPhoto = /\.jpe?g(\?|$)/i.test(line.cover);
   const covers = line.items.length > 1 && line.packaging === "can" ? line.items.slice(0, 4) : [];
 
   return (
@@ -61,7 +63,13 @@ export const LineCard = ({ line, lang, index = 0, wide = false }: LineCardProps)
           )}
         </div>
 
-        <div className={`relative flex-1 flex items-end justify-center px-6 pb-20 ${wide ? "md:items-center md:py-10 md:pr-10" : ""}`}>
+        <div
+          className={
+            isPhoto
+              ? `relative flex-1 min-h-[260px] overflow-hidden ${wide ? "md:w-1/2 md:min-h-0" : ""}`
+              : `relative flex-1 flex items-end justify-center px-6 pb-20 ${wide ? "md:items-center md:py-10 md:pr-10" : ""}`
+          }
+        >
           {covers.length ? (
             <div className="flex items-end justify-center -space-x-6 sm:-space-x-8">
               {covers.map((item, i) => (
@@ -81,8 +89,10 @@ export const LineCard = ({ line, lang, index = 0, wide = false }: LineCardProps)
             <ResponsiveImage
               src={resolveMediaUrl(line.cover)}
               alt={text.name}
-              sizes="(max-width: 768px) 70vw, 360px"
-              className="max-h-[300px] md:max-h-[340px] w-auto object-contain rounded-[20px] drop-shadow-[0_18px_45px_rgba(10,18,45,0.24)] transition-transform duration-700 group-hover:-translate-y-2"
+              sizes={isPhoto ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 70vw, 360px"}
+              className={isPhoto
+                ? "absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                : "max-h-[300px] md:max-h-[340px] w-auto max-w-full object-contain rounded-[20px] drop-shadow-[0_18px_45px_rgba(10,18,45,0.24)] transition-transform duration-700 group-hover:-translate-y-2"}
             />
           )}
         </div>

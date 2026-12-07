@@ -110,6 +110,9 @@ export type SiteMedia = {
   sourceMobileImage: string;
   purificationSteps: [string, string, string, string];
   ctaBackground: string;
+  /** Фото-блок на главной: большое фото и фото сбоку. */
+  lifestyleMain: string;
+  lifestyleSide: string;
 };
 
 /* ---------- Каталог ---------- */
@@ -135,6 +138,8 @@ export type CatalogItem = {
   /** Сахар на 100 мл, например «4 г». Пусто — не показывается (для воды). */
   sugar: string;
   variants: CatalogVariant[];
+  /** Фото для галереи на странице продукта (широкие кадры). */
+  gallery?: string[];
   text: Localized<{ name: string; description: string; ingredients: string }>;
 };
 

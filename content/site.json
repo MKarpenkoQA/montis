@@ -68,7 +68,9 @@
       "/media/ozone.png",
       "/media/osmos.png"
     ],
-    "ctaBackground": "/media/back.png"
+    "ctaBackground": "/media/back.png",
+    "lifestyleMain": "/media/photos/montis-ice.jpg",
+    "lifestyleSide": "/media/photos/montis-lifestyle.jpg"
   },
   "translations": {
     "ru": {
@@ -130,7 +132,7 @@
         "mineralizationValue": "< 90",
         "mineralizationUnit": "мг/л",
         "tableTitle": "Общая минерализация",
-        "bottleImage": "/media/1.5l.png",
+        "bottleImage": "/media/photos/montis-label-still.jpg",
         "items": {
           "ca": {
             "label": "Ca",
@@ -320,7 +322,7 @@
         "mineralizationValue": "< 90",
         "mineralizationUnit": "mg/l",
         "tableTitle": "Umumiy minerallashuv",
-        "bottleImage": "/media/1.5l.png",
+        "bottleImage": "/media/photos/montis-label-still.jpg",
         "items": {
           "ca": {
             "label": "Ca",
@@ -510,7 +512,7 @@
         "mineralizationValue": "< 90",
         "mineralizationUnit": "mg/L",
         "tableTitle": "Total mineralization",
-        "bottleImage": "/media/1.5l.png",
+        "bottleImage": "/media/photos/montis-label-still.jpg",
         "items": {
           "ca": {
             "label": "Ca",
@@ -649,7 +651,7 @@
       "published": true,
       "accent": "#1A2B56",
       "surface": "#e8f1f7",
-      "cover": "/media/1.5l.png",
+      "cover": "/media/photos/montis-lineup.jpg",
       "packaging": "pet",
       "text": {
         "ru": {
@@ -708,7 +710,11 @@
               "description": "A soft, clean taste for every day — at home, in the office and on the go.",
               "ingredients": "Natural table drinking water, still."
             }
-          }
+          },
+          "gallery": [
+            "/media/photos/montis-still.jpg",
+            "/media/photos/montis-label-still.jpg"
+          ]
         },
         {
           "id": "sparkling",
@@ -749,7 +755,11 @@
               "description": "Refreshing bubbles on the same clean artesian base.",
               "ingredients": "Natural table drinking water, sparkling."
             }
-          }
+          },
+          "gallery": [
+            "/media/photos/montis-sparkling.jpg",
+            "/media/photos/montis-label-sparkling.jpg"
+          ]
         }
       ]
     },

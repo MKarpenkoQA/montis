@@ -14,3 +14,6 @@ content/backups/
 content/admin-auth.json
 startup.log
 tmp/
+
+# Исходники дизайна (большие файлы, на сайт идут только обработанные копии)
+design-assets/

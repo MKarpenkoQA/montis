@@ -409,6 +409,23 @@ export const EditorPage = ({
                 onUpload={(f) => handleUpload((url) => updateMedia((m) => { m.ctaBackground = url; }), f)}
               />
             </div>
+            <div className="rounded-2xl border border-montis-ink/10 p-4 grid gap-4 bg-white/70">
+              <div className="eyebrow-s text-montis-navy">Фото-блок на главной (после форматов)</div>
+              <ImageField
+                label="Большое фото (пусто — блок скрыт)"
+                value={content.media.lifestyleMain}
+                accept="image/*"
+                onChange={(v) => updateMedia((m) => { m.lifestyleMain = v; })}
+                onUpload={(f) => handleUpload((url) => updateMedia((m) => { m.lifestyleMain = url; }), f)}
+              />
+              <ImageField
+                label="Фото сбоку (пусто — большое фото на всю ширину)"
+                value={content.media.lifestyleSide}
+                accept="image/*"
+                onChange={(v) => updateMedia((m) => { m.lifestyleSide = v; })}
+                onUpload={(f) => handleUpload((url) => updateMedia((m) => { m.lifestyleSide = url; }), f)}
+              />
+            </div>
           </div>
         );
       case "Настройки": {

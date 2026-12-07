@@ -148,6 +148,27 @@ const MIGRATIONS: Migration[] = [
       if (!Array.isArray(content.documents) || !content.documents.length) content.documents = structuredClone(defaults.documents);
     },
   },
+  {
+    // Фото из кейса Pickles: обложка воды в каталоге, галереи «без газа / с газом», фото в «Составе».
+    // Меняем только то, что ещё стоит по умолчанию — правки из админки не трогаем.
+    id: "2026-12-pickles-photos",
+    apply: (content) => {
+      const defaults = defaultSiteContent as SiteContent;
+      for (const lang of ["ru", "uz", "en"] as const) {
+        const composition = content.translations[lang]?.composition;
+        if (composition) replaceIf(composition, "bottleImage", ["/media/1.5l.png"], defaults.translations[lang].composition.bottleImage);
+      }
+      const water = content.catalog?.find((line) => line.slug === "water");
+      const defaultWater = defaults.catalog.find((line) => line.slug === "water");
+      if (water && defaultWater) {
+        replaceIf(water, "cover", ["/media/1.5l.png"], defaultWater.cover);
+        for (const item of water.items) {
+          const source = defaultWater.items.find((candidate) => candidate.id === item.id);
+          if (source?.gallery && !item.gallery?.length) item.gallery = structuredClone(source.gallery);
+        }
+      }
+    },
+  },
 ];
 
 export const applyContentMigrations = async (): Promise<void> => {

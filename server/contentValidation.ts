@@ -43,6 +43,8 @@ const mergeMedia = (value: unknown): SiteMedia => {
     if (key === "purificationSteps") continue;
     const candidate = value[key];
     if (isSafeMediaUrl(candidate)) (merged[key] as string) = candidate;
+    // Фото-блок можно отключить, очистив поле в админке.
+    else if (candidate === "" && (key === "lifestyleMain" || key === "lifestyleSide")) merged[key] = "";
   }
 
   const steps = Array.isArray(value.purificationSteps) ? value.purificationSteps.filter(isSafeMediaUrl) : [];
@@ -126,6 +128,7 @@ const parseItem = (value: unknown, index: number): CatalogItem => {
         ? { packCount: Math.round(Number(variant.packCount)) }
         : {}),
     })),
+    ...(Array.isArray(item.gallery) ? { gallery: item.gallery.filter(isSafeMediaUrl).slice(0, 6) } : {}),
     text: localized<{ name: string; description: string; ingredients: string }>(item.text, ["name", "description", "ingredients"]),
   };
 };

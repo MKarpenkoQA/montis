@@ -17,6 +17,8 @@ export const defaultSiteMedia: SiteMedia = {
     "/media/osmos.png",
   ],
   ctaBackground: "/media/back.png",
+  lifestyleMain: "/media/photos/montis-ice.jpg",
+  lifestyleSide: "/media/photos/montis-lifestyle.jpg",
 };
 
 const bundled = siteJson as unknown as SiteContent;

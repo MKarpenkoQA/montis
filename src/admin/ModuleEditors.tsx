@@ -304,6 +304,24 @@ export const CatalogEditor = ({ content, setContent, lang, upload }: EditorProps
                     + Объём
                   </AddButton>
                 </div>
+                <div className="grid gap-3">
+                  <div className="eyebrow-s text-montis-ink/60">Галерея на странице продукта (широкие фото, первое — крупное)</div>
+                  {(item.gallery ?? []).map((src, galleryIndex) => (
+                    <div key={galleryIndex} className="grid sm:grid-cols-[1fr_auto] gap-3 items-end">
+                      <ImageField
+                        label={`Фото ${galleryIndex + 1}`}
+                        value={src}
+                        accept="image/*"
+                        onChange={(value) => updateItem((d) => { d.gallery![galleryIndex] = value; })}
+                        onUpload={(file) => upload((url) => updateItem((d) => { d.gallery![galleryIndex] = url; }), file)}
+                      />
+                      <SmallButton danger onClick={() => updateItem((d) => { d.gallery!.splice(galleryIndex, 1); })}>Удалить</SmallButton>
+                    </div>
+                  ))}
+                  {(item.gallery?.length ?? 0) < 3 && (
+                    <AddButton onClick={() => updateItem((d) => { d.gallery = [...(d.gallery ?? []), ""]; })}>+ Фото в галерею</AddButton>
+                  )}
+                </div>
               </Box>
             );
           })}
