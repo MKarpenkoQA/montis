@@ -99,6 +99,23 @@ const Checkbox = ({ label, checked, onChange, hint }: { label: string; checked: 
   </label>
 );
 
+/** Крупный переключатель «вкл / выкл» для главных настроек линейки. */
+const Toggle = ({ label, checked, onChange, hint }: { label: string; checked: boolean; onChange: (value: boolean) => void; hint?: string }) => (
+  <label className={`flex items-center justify-between gap-4 rounded-2xl border p-4 cursor-pointer transition-colors ${checked ? "border-emerald-300 bg-emerald-50" : "border-montis-ink/15 bg-white"}`}>
+    <span>
+      <span className="block text-sm font-medium text-montis-navy">{label}</span>
+      {hint && <span className="block text-xs text-montis-ink/55 mt-0.5">{hint}</span>}
+    </span>
+    <span className="flex items-center gap-2 shrink-0">
+      <span className={`text-xs font-semibold ${checked ? "text-emerald-700" : "text-montis-ink/50"}`}>{checked ? "Вкл" : "Выкл"}</span>
+      <input type="checkbox" role="switch" checked={checked} onChange={(e) => onChange(e.target.checked)} className="sr-only peer" />
+      <span className={`relative h-6 w-11 rounded-full transition-colors ${checked ? "bg-emerald-500" : "bg-montis-ink/20"}`}>
+        <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${checked ? "left-[22px]" : "left-0.5"}`} />
+      </span>
+    </span>
+  </label>
+);
+
 /* ---------- Каталог ---------- */
 
 const newItem = (accent: string): CatalogItem => ({
@@ -176,12 +193,31 @@ export const CatalogEditor = ({ content, setContent, lang, upload }: EditorProps
               </SmallButton>
             }
           >
-            <Checkbox
-              label="Опубликована на сайте"
-              checked={line.published}
-              onChange={(value) => updateLine((d) => (d.published = value))}
-              hint="Появится в каталоге, меню, sitemap; линейки «Напитки» — ещё и блоком на главной"
-            />
+            <div className="grid sm:grid-cols-2 gap-3">
+              <Toggle
+                label="Показывать на сайте"
+                checked={line.published}
+                onChange={(value) => updateLine((d) => (d.published = value))}
+                hint={
+                  line.published
+                    ? "Видна всем: каталог, страница, sitemap; «Напитки» — ещё и блоком на главной"
+                    : `Скрыта. Посмотреть: /products/${line.slug}/?preview`
+                }
+              />
+              <Toggle
+                label="Метка «Скоро в продаже»"
+                checked={line.items.length > 0 && line.items.every((candidate) => candidate.badge === "soon")}
+                onChange={(value) =>
+                  updateLine((d) => {
+                    d.items.forEach((candidate) => {
+                      if (value) candidate.badge = "soon";
+                      else if (candidate.badge === "soon") candidate.badge = "";
+                    });
+                  })
+                }
+                hint="Сразу у всех вкусов. Другие метки — у каждого вкуса ниже"
+              />
+            </div>
             <div className="grid sm:grid-cols-3 gap-3">
               <Field
                 label="Адрес (slug)"
