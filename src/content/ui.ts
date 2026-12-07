@@ -12,6 +12,8 @@ export type UiText = {
     source: string;
     quality: string;
     where: string;
+    /** Короткий вариант «Где купить» для кнопки в шапке на телефоне. */
+    whereShort: string;
     partners: string;
     faq: string;
     contacts: string;
@@ -89,6 +91,7 @@ export const UI: Record<Language, UiText> = {
       source: "Источник",
       quality: "Качество",
       where: "Где купить",
+      whereShort: "Где купить",
       partners: "Партнёрам",
       faq: "Вопросы",
       contacts: "Контакты",
@@ -208,6 +211,7 @@ export const UI: Record<Language, UiText> = {
       source: "Manba",
       quality: "Sifat",
       where: "Qayerdan sotib olish",
+      whereShort: "Sotib olish",
       partners: "Hamkorlarga",
       faq: "Savollar",
       contacts: "Kontaktlar",
@@ -327,6 +331,7 @@ export const UI: Record<Language, UiText> = {
       source: "Source",
       quality: "Quality",
       where: "Where to buy",
+      whereShort: "Where to buy",
       partners: "For partners",
       faq: "FAQ",
       contacts: "Contacts",

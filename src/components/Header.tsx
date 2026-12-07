@@ -75,7 +75,7 @@ export const Header = ({ t, lang, setLang, media, settings }: HeaderProps) => {
           <MontisLogoLink
             href={LANGUAGE_PATHS[lang]}
             iconSize={36}
-            className="max-w-[130px] sm:max-w-[160px] md:max-w-none"
+            className="max-w-[clamp(96px,30vw,130px)] sm:max-w-[160px] md:max-w-none"
             logoSrc={media.logo}
           />
 
@@ -92,26 +92,26 @@ export const Header = ({ t, lang, setLang, media, settings }: HeaderProps) => {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <LanguageSwitcher lang={lang} setLang={setLang} hrefFor={hrefForLang} className="hidden lg:block" />
-            {/* Обёртка нужна: собственный inline-flex кнопки перебивает `hidden`. */}
-            <div className="hidden sm:block">
-              <ArrowPillButton
-                href={pagePath(lang, "where")}
-                goal="header_where_to_buy"
-                label={t.buy}
-                className="pl-5 pr-4 py-3 gap-1.5"
-                labelClassName="whitespace-nowrap"
-                arrowStyle={{ animation: "arrow-loop 1.6s ease-in-out infinite" }}
-              />
-            </div>
+            {/* На телефоне кнопка компактнее: меньше отступы и разрядка, короткая подпись, на самых узких экранах без стрелки. */}
+            <ArrowPillButton
+              href={pagePath(lang, "where")}
+              goal="header_where_to_buy"
+              label={t.buy}
+              shortLabel={t.buy.length <= 12 ? t.buy : ui.nav.whereShort}
+              className="min-h-[40px] sm:min-h-[44px] pl-3.5 pr-3 py-2 sm:pl-5 sm:pr-4 sm:py-3 gap-1.5"
+              labelClassName="whitespace-nowrap tracking-[0.16em] min-[400px]:tracking-[0.22em] sm:tracking-[0.28em]"
+              arrowClassName="max-[359px]:hidden"
+              arrowStyle={{ animation: "arrow-loop 1.6s ease-in-out infinite" }}
+            />
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
               aria-expanded={menuOpen}
               aria-controls="site-menu"
               aria-label={menuOpen ? ui.nav.close : ui.nav.menu}
-              className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-montis-ink/15 text-montis-navy bg-white/60"
+              className="lg:hidden inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-montis-ink/15 text-montis-navy bg-white/60"
             >
               {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>

@@ -9,6 +9,9 @@ type ArrowPillButtonProps = {
   href?: string;
   scrollToId?: string;
   label: string;
+  /** Короткая подпись для телефонов (< 640px). Если не задана, показывается label. */
+  shortLabel?: string;
+  arrowClassName?: string;
   variant?: ArrowPillVariant;
   labelClassName?: string;
   arrowStyle?: CSSProperties;
@@ -41,6 +44,8 @@ export const ArrowPillButton = ({
   href,
   scrollToId,
   label,
+  shortLabel,
+  arrowClassName = "",
   variant = "filled",
   labelClassName = "",
   arrowStyle,
@@ -67,10 +72,17 @@ export const ArrowPillButton = ({
       className={`group relative inline-flex min-h-[44px] items-center gap-2 sm:gap-3 rounded-full overflow-hidden transition-transform duration-200 btn-press ${styles.button} ${className}`}
     >
       <span className={`${styles.label} relative z-10 transition-colors duration-500 group-hover:text-white ${labelClassName}`}>
-        {label}
+        {shortLabel && shortLabel !== label ? (
+          <>
+            <span className="sm:hidden">{shortLabel}</span>
+            <span className="hidden sm:inline">{label}</span>
+          </>
+        ) : (
+          label
+        )}
       </span>
       <ArrowGlyph
-        className="relative z-10 shrink-0 transition-transform duration-500 group-hover:translate-x-1 group-hover:text-white"
+        className={`relative z-10 shrink-0 transition-transform duration-500 group-hover:translate-x-1 group-hover:text-white ${arrowClassName}`}
         style={arrowStyle}
       />
       <span
