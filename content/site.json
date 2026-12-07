@@ -1,8 +1,9 @@
 {
   "meta": {
-    "updatedAt": "2026-12-07T09:42:13.106Z",
+    "updatedAt": "2026-12-07T14:29:29.093Z",
     "migrations": [
-      "2026-12-cta-footer-instagram"
+      "2026-12-cta-footer-instagram",
+      "2026-12-kp-facts-catalog"
     ]
   },
   "settings": {

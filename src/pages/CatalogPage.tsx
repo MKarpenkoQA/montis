@@ -39,9 +39,9 @@ export const CatalogPage = ({ content, lang, preview }: CatalogPageProps) => {
               ))}
             </div>
           )}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className={`grid grid-cols-1 gap-5 ${shown.length > 1 ? "md:grid-cols-2" : ""}`}>
             {shown.map((line, index) => (
-              <LineCard key={line.slug} line={line} lang={lang} index={index} />
+              <LineCard key={line.slug} line={line} lang={lang} index={index} wide={shown.length === 1} />
             ))}
           </div>
         </div>

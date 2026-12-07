@@ -9,10 +9,16 @@ import type { CatalogLine, Language } from "../../content/types";
 
 const DRAFT_LABEL: Record<Language, string> = { ru: "черновик", uz: "qoralama", en: "draft" };
 
-type LineCardProps = { line: CatalogLine; lang: Language; index?: number };
+type LineCardProps = {
+  line: CatalogLine;
+  lang: Language;
+  index?: number;
+  /** Единственная линейка: карточка во всю ширину, текст слева, фото справа. */
+  wide?: boolean;
+};
 
 /** Карточка линейки продукции: цвет фона и акцент берутся из настроек линейки. */
-export const LineCard = ({ line, lang, index = 0 }: LineCardProps) => {
+export const LineCard = ({ line, lang, index = 0, wide = false }: LineCardProps) => {
   const text = line.text[lang];
   const ui = UI[lang];
   const badge = line.items.find((item) => item.badge)?.badge;
@@ -27,10 +33,10 @@ export const LineCard = ({ line, lang, index = 0 }: LineCardProps) => {
     >
       <AppLink
         href={pagePath(lang, "product", line.slug)}
-        className="group relative flex h-full min-h-[440px] md:min-h-[520px] flex-col overflow-hidden rounded-[28px] border border-montis-ink/10 shadow-[0_12px_40px_rgba(15,29,61,0.08)] transition-shadow hover:shadow-[0_18px_60px_rgba(15,29,61,0.14)]"
+        className={`group relative flex h-full min-h-[440px] md:min-h-[520px] flex-col overflow-hidden ${wide ? "md:flex-row md:min-h-[460px]" : ""} rounded-[28px] border border-montis-ink/10 shadow-[0_12px_40px_rgba(15,29,61,0.08)] transition-shadow hover:shadow-[0_18px_60px_rgba(15,29,61,0.14)]`}
         style={{ backgroundColor: line.surface }}
       >
-        <div className="relative z-10 p-6 md:p-8">
+        <div className={`relative z-10 p-6 md:p-8 ${wide ? "md:w-1/2 md:p-12 lg:p-16 md:self-center md:pb-28" : ""}`}>
           <div className="flex items-center gap-2 flex-wrap">
             <span className="eyebrow-s" style={{ color: line.accent }}>
               {line.category === "water" ? ui.catalog.water : ui.catalog.drinks}
@@ -46,13 +52,16 @@ export const LineCard = ({ line, lang, index = 0 }: LineCardProps) => {
               </span>
             )}
           </div>
-          <h3 className="font-sans not-italic text-3xl md:text-4xl leading-tight mt-3" style={{ color: line.accent }}>
+          <h3 className={`font-sans not-italic leading-tight mt-3 ${wide ? "text-3xl md:text-5xl" : "text-3xl md:text-4xl"}`} style={{ color: line.accent }}>
             {text.name}
           </h3>
           <p className="mt-2 text-montis-ink/70 max-w-sm">{text.tagline}</p>
+          {wide && text.description && (
+            <p className="hidden md:block mt-5 text-montis-ink/70 max-w-md leading-relaxed">{text.description}</p>
+          )}
         </div>
 
-        <div className="relative flex-1 flex items-end justify-center px-6 pb-20">
+        <div className={`relative flex-1 flex items-end justify-center px-6 pb-20 ${wide ? "md:items-center md:py-10 md:pr-10" : ""}`}>
           {covers.length ? (
             <div className="flex items-end justify-center -space-x-6 sm:-space-x-8">
               {covers.map((item, i) => (
@@ -73,13 +82,13 @@ export const LineCard = ({ line, lang, index = 0 }: LineCardProps) => {
               src={resolveMediaUrl(line.cover)}
               alt={text.name}
               sizes="(max-width: 768px) 70vw, 360px"
-              className="max-h-[300px] md:max-h-[340px] w-auto object-contain drop-shadow-[0_18px_45px_rgba(10,18,45,0.24)] transition-transform duration-700 group-hover:-translate-y-2"
+              className="max-h-[300px] md:max-h-[340px] w-auto object-contain rounded-[20px] drop-shadow-[0_18px_45px_rgba(10,18,45,0.24)] transition-transform duration-700 group-hover:-translate-y-2"
             />
           )}
         </div>
 
         <span
-          className="absolute left-6 md:left-8 bottom-6 md:bottom-8 inline-flex items-center gap-3 eyebrow-s rounded-full pl-5 pr-4 py-3 text-white"
+          className={`absolute left-6 bottom-6 ${wide ? "md:left-12 lg:left-16 md:bottom-12 lg:bottom-16" : "md:left-8 md:bottom-8"} inline-flex items-center gap-3 eyebrow-s rounded-full pl-5 pr-4 py-3 text-white`}
           style={{ backgroundColor: line.accent }}
         >
           {ui.common.more}

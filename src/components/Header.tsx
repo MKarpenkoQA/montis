@@ -94,14 +94,17 @@ export const Header = ({ t, lang, setLang, media, settings }: HeaderProps) => {
 
           <div className="flex items-center gap-2 sm:gap-3">
             <LanguageSwitcher lang={lang} setLang={setLang} hrefFor={hrefForLang} className="hidden lg:block" />
-            <ArrowPillButton
-              href={pagePath(lang, "where")}
-              goal="header_where_to_buy"
-              label={t.buy}
-              className="hidden sm:inline-flex pl-5 pr-4 py-3 gap-1.5"
-              labelClassName="whitespace-nowrap"
-              arrowStyle={{ animation: "arrow-loop 1.6s ease-in-out infinite" }}
-            />
+            {/* Обёртка нужна: собственный inline-flex кнопки перебивает `hidden`. */}
+            <div className="hidden sm:block">
+              <ArrowPillButton
+                href={pagePath(lang, "where")}
+                goal="header_where_to_buy"
+                label={t.buy}
+                className="pl-5 pr-4 py-3 gap-1.5"
+                labelClassName="whitespace-nowrap"
+                arrowStyle={{ animation: "arrow-loop 1.6s ease-in-out infinite" }}
+              />
+            </div>
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}

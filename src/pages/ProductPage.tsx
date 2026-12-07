@@ -153,7 +153,7 @@ export const ProductPage = ({ content, lang, slug, preview }: ProductPageProps) 
                   loading="eager"
                   fetchPriority="high"
                   sizes="(max-width: 768px) 80vw, 480px"
-                  className="h-[min(56vh,520px)] w-auto object-contain drop-shadow-[0_24px_50px_rgba(10,18,45,0.28)]"
+                  className="h-[min(56vh,520px)] w-auto object-contain rounded-[24px] drop-shadow-[0_24px_50px_rgba(10,18,45,0.28)]"
                 />
               </motion.div>
             </AnimatePresence>
