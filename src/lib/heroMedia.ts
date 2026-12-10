@@ -42,6 +42,18 @@ export const getHeroPosterSrc = (media: SiteMedia): string => {
   return posterPath ? getOptimalMediaUrl(posterPath) : resolveMediaUrl(media.heroPoster);
 };
 
+/** С какой ширины вместо видео показываем картинку для компьютера (на планшете она обрезалась бы по бутылке). */
+const DESKTOP_IMAGE_QUERY = "(min-width: 1024px)";
+
+/** Картинка hero для компьютера или null, если её нет / экран узкий — тогда работает видео. */
+export const getHeroDesktopImage = (media: SiteMedia): { src: string; light: boolean } | null => {
+  if (typeof window === "undefined") return null;
+  const image = media.heroDesktopImage?.trim();
+  if (!image || !window.matchMedia(DESKTOP_IMAGE_QUERY).matches) return null;
+  const path = normalizeMediaPath(image);
+  return { src: path ? getOptimalMediaUrl(path) : resolveMediaUrl(image), light: media.heroDesktopTone !== "dark" };
+};
+
 /** Не грузим фоновое видео при «Экономии трафика», медленной сети и prefers-reduced-motion. */
 export const shouldPlayHeroVideo = (): boolean => {
   if (typeof window === "undefined") return false;

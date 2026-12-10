@@ -40,12 +40,14 @@ const mergeMedia = (value: unknown): SiteMedia => {
 
   const merged: SiteMedia = { ...defaultSiteMedia };
   for (const key of Object.keys(defaultSiteMedia) as (keyof SiteMedia)[]) {
-    if (key === "purificationSteps") continue;
+    if (key === "purificationSteps" || key === "heroDesktopTone") continue;
     const candidate = value[key];
     if (isSafeMediaUrl(candidate)) (merged[key] as string) = candidate;
     // Фото-блок можно отключить, очистив поле в админке.
-    else if (candidate === "" && (key === "lifestyleMain" || key === "lifestyleSide")) merged[key] = "";
+    else if (candidate === "" && (key === "lifestyleMain" || key === "lifestyleSide" || key === "heroDesktopImage")) merged[key] = "";
   }
+
+  if (value.heroDesktopTone === "light" || value.heroDesktopTone === "dark") merged.heroDesktopTone = value.heroDesktopTone;
 
   const steps = Array.isArray(value.purificationSteps) ? value.purificationSteps.filter(isSafeMediaUrl) : [];
   merged.purificationSteps =

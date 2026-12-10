@@ -107,6 +107,13 @@ export type SiteMedia = {
   /** Вертикальная облегчённая версия hero-видео для телефонов (720×1080). */
   heroVideoMobile: string;
   heroPoster: string;
+  /**
+   * Картинка вместо видео на компьютере (экраны от 1024 px). Пустая строка —
+   * показываем видео. Телефоны и планшеты всегда видят видео.
+   */
+  heroDesktopImage: string;
+  /** Тон картинки: "light" — светлый фон, текст hero тёмно-синий; "dark" — белый текст. */
+  heroDesktopTone: "light" | "dark";
   logo: string;
   logoIcon: string;
   sourceVideo: string;

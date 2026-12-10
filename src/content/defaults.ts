@@ -5,6 +5,8 @@ export const defaultSiteMedia: SiteMedia = {
   heroVideo: "/media/montis-hero.mp4",
   heroVideoMobile: "/media/montis-hero-mobile.mp4",
   heroPoster: "/media/mountain-lake-hero.jpg",
+  heroDesktopImage: "/media/montis-hero-desktop.jpg",
+  heroDesktopTone: "light",
   logo: "/media/logo-montis.png",
   logoIcon: "/media/logo-montis-icon.png",
   sourceVideo: "/media/montis-bottle.mp4",

@@ -346,6 +346,28 @@ export const EditorPage = ({
                 телефоне будет то же видео). Видео: MP4 (H.264), без звука, до 25 МБ.
               </p>
               <ImageField
+                label="Картинка вместо видео на компьютере (от 1024 px, 16:9, от 1920 px в ширину)"
+                value={content.media.heroDesktopImage ?? ""}
+                onChange={(v) => updateMedia((m) => { m.heroDesktopImage = v; })}
+                onUpload={(f) => handleUpload((url) => updateMedia((m) => { m.heroDesktopImage = url; }), f)}
+                accept="image/*"
+              />
+              <label className="block">
+                <span className="eyebrow-s text-montis-ink/70 mb-1.5 block">Цвет текста поверх картинки</span>
+                <select
+                  value={content.media.heroDesktopTone ?? "light"}
+                  onChange={(e) => updateMedia((m) => { m.heroDesktopTone = e.target.value === "dark" ? "dark" : "light"; })}
+                  className="w-full rounded-xl border border-montis-ink/15 px-3 py-2.5 bg-white text-sm"
+                >
+                  <option value="light">Светлая картинка — тёмно-синий текст</option>
+                  <option value="dark">Тёмная картинка — белый текст</option>
+                </select>
+              </label>
+              <p className="text-xs text-montis-ink/50 -mt-2">
+                Пока поле с картинкой заполнено, на компьютере показывается она, а видео — только на телефоне и планшете.
+                Очистите поле, чтобы вернуть видео на компьютере.
+              </p>
+              <ImageField
                 label="Постер видео"
                 value={content.media.heroPoster}
                 onChange={(v) => updateMedia((m) => { m.heroPoster = v; })}

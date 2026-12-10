@@ -15,6 +15,7 @@ export const RESPONSIVE_VARIANTS: Record<string, ResponsiveVariant> = {
   "media/0,5.png": { widths: [640, 1024] },
   "media/1.5l.png": { widths: [640, 1024] },
   "media/mountain-lake-hero.jpg": { widths: [828, 1920] },
+  "media/montis-hero-desktop.jpg": { widths: [1280, 1920, 2560] },
   // Фото из кейса Pickles (исходники в design-assets/pickles/)
   "media/photos/montis-lineup.jpg": { widths: [960, 1600] },
   "media/photos/montis-lifestyle.jpg": { widths: [960, 1600] },
