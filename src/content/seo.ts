@@ -21,17 +21,17 @@ export const DEFAULT_SEO: Record<Language, SeoMeta> = {
   ru: {
     title: "Питьевая вода MONTIS — артезианская вода 210 м | Ташкент",
     description:
-      "Питьевая столовая вода MONTIS из артезианской скважины глубиной более 210 м (пойма реки Чирчик, Ташкентская область). Без газа и с газом, 0,5 / 1 / 1,5 л, 4 ступени очистки, минерализация менее 90 мг/л.",
+      "Питьевая вода MONTIS из артезианской скважины 210 м в пойме Чирчика (Ташкентская обл.). Без газа и с газом, 0,5 / 1 / 1,5 л, минерализация менее 90 мг/л.",
   },
   uz: {
     title: "MONTIS ichimlik suvi — 210 m artezian suv | Toshkent",
     description:
-      "MONTIS ichimlik suvi — Chirchiq daryosi qayiridagi (Toshkent viloyati) 210 metrdan chuqur artezian quduqdan. Gazsiz va gazli, 0,5 / 1 / 1,5 l, 4 bosqichli tozalash, minerallashuv 90 mg/l dan kam.",
+      "MONTIS ichimlik suvi — Chirchiq qayiridagi 210 m artezian quduqdan (Toshkent vil.). Gazsiz va gazli, 0,5 / 1 / 1,5 l, minerallashuv 90 mg/l dan kam.",
   },
   en: {
     title: "MONTIS Drinking Water — Artesian Water from 210 m | Tashkent",
     description:
-      "MONTIS drinking water from an artesian well over 210 m deep in the Chirchik River floodplain near Tashkent, Uzbekistan. Still and sparkling, 0.5 / 1 / 1.5 L, 4-stage purification, mineralization under 90 mg/L.",
+      "MONTIS drinking water from a 210 m artesian well in the Chirchik River floodplain near Tashkent. Still and sparkling, 0.5 / 1 / 1.5 L, minerals under 90 mg/L.",
   },
 };
 

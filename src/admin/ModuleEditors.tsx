@@ -66,11 +66,11 @@ const ColorField = ({ label, value, onChange }: { label: string; value: string; 
   <label className="block">
     <span className="eyebrow-s text-montis-ink/70 mb-1.5 block">{label}</span>
     <span className="flex items-center gap-2">
-      <input type="color" value={value} onChange={(e) => onChange(e.target.value)} className="h-10 w-12 rounded-lg border border-montis-ink/15 bg-white" />
+      <input type="color" value={value} onChange={(e) => onChange(e.target.value)} className="h-10 w-12 shrink-0 cursor-pointer rounded-lg border border-montis-ink/15 bg-white" />
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="flex-1 rounded-xl border border-montis-ink/15 px-3 py-2.5 bg-white font-mono text-sm"
+        className="min-w-0 flex-1 rounded-xl border border-montis-ink/15 px-3 py-2.5 bg-white font-mono text-sm"
       />
     </span>
   </label>
@@ -445,7 +445,7 @@ export const StoresEditor = ({ content, setContent }: Omit<EditorProps, "upload"
       Список на странице «Где купить». Ссылка (https://…) — например, на страницу MONTIS в Uzum Market. Общий для всех языков.
     </p>
     {content.stores.map((store, index) => (
-      <div key={store.id} className="rounded-2xl border border-montis-ink/10 p-3 grid sm:grid-cols-[1.2fr_0.8fr_1.5fr_1.5fr_auto] gap-2 items-end bg-white/70">
+      <div key={store.id} className="rounded-2xl border border-montis-ink/10 p-3 grid sm:grid-cols-[1.2fr_minmax(8.5rem,0.9fr)_1.4fr_1.4fr_auto] gap-2 items-end bg-white/70">
         <Field label="Название" value={store.name} onChange={(value) => mutate(setContent, (d) => (d.stores[index].name = value))} />
         <Select<StoreType>
           label="Тип"

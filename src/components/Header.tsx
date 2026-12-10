@@ -45,7 +45,7 @@ export const Header = ({ t, lang, setLang, media, settings }: HeaderProps) => {
 
   const desktopNav = [
     { href: pagePath(lang, "catalog"), label: ui.nav.products, active: route.page === "catalog" || route.page === "product" },
-    { href: homeAnchor(lang, "video"), label: ui.nav.source, active: false },
+    { href: homeAnchor(lang, "video"), label: ui.nav.source, active: false, wideOnly: true },
     { href: pagePath(lang, "quality"), label: ui.nav.quality, active: route.page === "quality" },
     { href: pagePath(lang, "partners"), label: ui.nav.partners, active: route.page === "partners" },
     { href: pagePath(lang, "faq"), label: ui.nav.faq, active: route.page === "faq" },
@@ -79,13 +79,14 @@ export const Header = ({ t, lang, setLang, media, settings }: HeaderProps) => {
             logoSrc={media.logo}
           />
 
-          <nav className="hidden lg:flex items-center gap-8 xl:gap-10" aria-label={ui.nav.menu}>
+          {/* 1024–1279 px: пункты плотнее, «Источник» прячем (он есть в меню и на главной) — иначе кнопка «Где купить» уходит за край. */}
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-10" aria-label={ui.nav.menu}>
             {desktopNav.map((item) => (
               <AppLink
                 key={item.href}
                 href={item.href}
                 aria-current={item.active ? "page" : undefined}
-                className={`eyebrow transition-colors ${item.active ? "text-montis-navy" : "text-montis-ink/70 hover:text-montis-navy"}`}
+                className={`eyebrow transition-colors ${"wideOnly" in item && item.wideOnly ? "hidden xl:inline" : ""} ${item.active ? "text-montis-navy" : "text-montis-ink/70 hover:text-montis-navy"}`}
               >
                 {item.label}
               </AppLink>
