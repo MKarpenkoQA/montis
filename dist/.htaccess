@@ -1,0 +1,23 @@
+# MIME types for Vite build assets (fixes "Failed to load module script")
+AddType application/javascript .js
+AddType application/javascript .mjs
+AddType text/css .css
+AddType image/webp .webp
+AddType video/mp4 .mp4
+AddType video/webm .webm
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Leave real files and folders as-is (assets/, media/, sw.js, etc.)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Admin panel (static build)
+  RewriteRule ^admin/?$ /admin.html [L]
+
+  # SPA fallback for the public site
+  RewriteRule ^ /index.html [L]
+</IfModule>
