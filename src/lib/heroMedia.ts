@@ -4,10 +4,17 @@ import { isDesktopViewport, shouldPrefetch } from "./networkAware";
 import { resolveMediaUrl } from "./mediaUrl";
 import { getOptimalMediaUrl, normalizeMediaPath } from "./responsiveMedia";
 
-const DEFAULT_MOBILE_POSTER = "/media/montis-hero-mobile-poster.webp";
+/**
+ * Версия мобильного ролика: файлы /media/* кешируются у посетителей на неделю,
+ * поэтому при замене ролика под тем же именем меняем ?v=, чтобы новый ролик
+ * показался сразу. Менять вместе с preload в index.html.
+ */
+const MOBILE_HERO_VERSION = "2";
+const withVersion = (url: string) => `${url}${url.includes("?") ? "&" : "?"}v=${MOBILE_HERO_VERSION}`;
+const DEFAULT_MOBILE_POSTER = withVersion("/media/montis-hero-mobile-poster.webp");
 
 /**
- * Видео для телефона: вертикальная версия (720×1080, ~3,6 МБ) вместо 1080p
+ * Видео для телефона: вертикальная версия (720×1280, ~3,4 МБ) вместо 1080p
  * на 9,6 МБ. Если в админке заменили основное видео, а мобильное оставили
  * прежним — показываем основное, чтобы на телефоне не было старого ролика.
  */
@@ -21,8 +28,11 @@ const getMobileVideo = (media: SiteMedia): string => {
 
 const usesDefaultMobileVideo = (media: SiteMedia): boolean => getMobileVideo(media) === defaultSiteMedia.heroVideoMobile;
 
-export const getHeroVideoSrc = (media: SiteMedia): string =>
-  resolveMediaUrl(isDesktopViewport() ? media.heroVideo : getMobileVideo(media));
+export const getHeroVideoSrc = (media: SiteMedia): string => {
+  if (isDesktopViewport()) return resolveMediaUrl(media.heroVideo);
+  const mobile = getMobileVideo(media);
+  return mobile === defaultSiteMedia.heroVideoMobile ? withVersion(resolveMediaUrl(mobile)) : resolveMediaUrl(mobile);
+};
 
 export const getHeroPosterSrc = (media: SiteMedia): string => {
   if (!isDesktopViewport() && usesDefaultMobileVideo(media) && media.heroPoster === defaultSiteMedia.heroPoster) {
